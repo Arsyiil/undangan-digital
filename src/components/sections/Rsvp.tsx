@@ -1,0 +1,153 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Minus, Plus, Send } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useToast } from "@/components/ui/Toast";
+import { useWedding } from "@/context/WeddingContext";
+
+type Status = "hadir" | "tidak" | "ragu";
+
+const OPTIONS: { value: Status; label: string }[] = [
+  { value: "hadir", label: "Hadir" },
+  { value: "tidak", label: "Tidak Hadir" },
+  { value: "ragu", label: "Masih Ragu" },
+];
+
+export function Rsvp() {
+  const { config, guestName } = useWedding();
+  const toast = useToast();
+  const isDefaultGuest = guestName === config.defaultGuestName;
+  const [name, setName] = useState<string | null>(null);
+  const [count, setCount] = useState(1);
+  const [status, setStatus] = useState<Status>("hadir");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState<{ name: string; count: number; status: Status } | null>(null);
+
+  // Nama tamu dari ?to= menjadi nilai awal sampai pengguna mengetik sendiri.
+  const nameValue = name ?? (isDefaultGuest ? "" : guestName);
+
+  if (!config.rsvpEnabled) return null;
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!nameValue.trim()) {
+      toast("Mohon isi nama Anda", "info");
+      return;
+    }
+    setSending(true);
+    // Simulasi pengiriman — sambungkan ke API/Google Sheet sesuai kebutuhan.
+    setTimeout(() => {
+      setSending(false);
+      setSent({ name: nameValue.trim(), count, status });
+      toast("Konfirmasi kehadiran terkirim. Terima kasih!");
+    }, 900);
+  };
+
+  return (
+    <section id="rsvp" className="textured relative bg-bg2 px-6 py-24">
+      <SectionHeading
+        eyebrow="Konfirmasi Kehadiran"
+        title="RSVP"
+        subtitle="Mohon konfirmasi kehadiran Anda untuk membantu kami mempersiapkan acara dengan baik."
+      />
+
+      <div data-reveal className="card-paper relative mt-10 overflow-hidden rounded-3xl p-6">
+        <AnimatePresence mode="wait" initial={false}>
+          {sent ? (
+            <motion.div
+              key="done"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              className="py-6 text-center"
+            >
+              <motion.span
+                initial={{ scale: 0, rotate: -45 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.1 }}
+                className="mx-auto grid size-16 place-items-center rounded-full bg-btn1 text-btn1-ink"
+              >
+                <Check className="size-7" />
+              </motion.span>
+              <h3 className="t-h2 mt-5 text-ink">Terima kasih, {sent.name}!</h3>
+              <p className="t-body mt-2 text-ink2">
+                {sent.status === "hadir"
+                  ? `Kami menantikan kehadiran Anda (${sent.count} orang).`
+                  : sent.status === "tidak"
+                    ? "Doa dan restu Anda tetap sangat berarti bagi kami."
+                    : "Semoga Anda dapat bergabung bersama kami."}
+              </p>
+              <button type="button" className="btn btn-secondary mt-6" onClick={() => setSent(null)}>
+                Ubah Konfirmasi
+              </button>
+            </motion.div>
+          ) : (
+            <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
+              <label className="block">
+                <span className="t-eyebrow text-ink2">Nama</span>
+                <input
+                  className="field mt-2"
+                  value={nameValue}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Nama lengkap Anda"
+                  autoComplete="name"
+                  maxLength={80}
+                />
+              </label>
+
+              <fieldset>
+                <legend className="t-eyebrow text-ink2">Kehadiran</legend>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {OPTIONS.map((o) => (
+                    <button
+                      key={o.value}
+                      type="button"
+                      onClick={() => setStatus(o.value)}
+                      aria-pressed={status === o.value}
+                      className={`t-small relative rounded-xl border px-2 py-3 font-medium transition ${
+                        status === o.value ? "border-btn1 text-btn1-ink" : "border-gold/30 text-ink"
+                      }`}
+                    >
+                      {status === o.value && (
+                        <motion.span layoutId="rsvp-pill" className="absolute inset-0 rounded-[0.7rem] bg-btn1" transition={{ type: "spring", stiffness: 300, damping: 28 }} />
+                      )}
+                      <span className="relative">{o.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <AnimatePresence initial={false}>
+                {status !== "tidak" && (
+                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                    <span className="t-eyebrow text-ink2">Jumlah Tamu</span>
+                    <div className="mt-2 flex items-center justify-between rounded-xl border border-gold/30 p-1.5">
+                      <button type="button" aria-label="Kurangi" onClick={() => setCount((c) => Math.max(1, c - 1))} className="grid size-10 place-items-center rounded-lg bg-bg2 text-ink">
+                        <Minus className="size-4" />
+                      </button>
+                      <span className="tabular t-h3 text-ink">{count} orang</span>
+                      <button type="button" aria-label="Tambah" onClick={() => setCount((c) => Math.min(5, c + 1))} className="grid size-10 place-items-center rounded-lg bg-bg2 text-ink">
+                        <Plus className="size-4" />
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <button type="submit" className="btn btn-primary w-full" disabled={sending}>
+                {sending ? (
+                  <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                ) : (
+                  <Send className="size-4" />
+                )}
+                {sending ? "Sending..." : "Send"}
+              </button>
+            </motion.form>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}

@@ -1,26 +1,343 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Variabel tema — nilai awal sama dengan DEFAULT_THEME di wedding.config.ts.
+   WeddingContext menulis variabel ini di <html> dari config.theme.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #f5f2e4;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #700f06;
+  --text-primary: #700f06;
+  --text-secondary: #8a643c;
+  --text-tertiary: #8a643c;
+  --text-on-tertiary: #f5f2e4;
+  --btn-primary-bg: #700f06;
+  --btn-primary-text: #e8e1d1;
+  --btn-secondary-bg: #f5f2e4;
+  --btn-secondary-text: #700f06;
+  --font-heading: var(--font-cormorant-upright);
+  --font-body: var(--font-ovo);
+  --heading-scale: 1;
+  --body-scale: 1;
+  --case-cover: uppercase;
+  --case-groom: none;
+  --case-bride: none;
+
+  --ease-luxe: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg1: var(--bg-primary);
+  --color-bg2: var(--bg-secondary);
+  --color-bg3: var(--bg-tertiary);
+  --color-ink: var(--text-primary);
+  --color-ink2: var(--text-secondary);
+  --color-gold: var(--text-tertiary);
+  --color-btn1: var(--btn-primary-bg);
+  --color-btn1-ink: var(--btn-primary-text);
+  --color-btn2: var(--btn-secondary-bg);
+  --color-btn2-ink: var(--btn-secondary-text);
+
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-body);
+  --font-script: var(--font-script-face);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================================================
+   Dasar
+   ========================================================================== */
+html {
+  background: var(--bg-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.5s var(--ease-soft),
+    color 0.5s var(--ease-soft);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--text-tertiary) 35%, transparent);
+  color: var(--text-primary);
+}
+
+/* Lenis: iframe di dalam modal tetap bisa diklik */
+.lenis.lenis-smooth [data-lenis-prevent] iframe {
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Tipografi editorial (ikut headingScale / bodyScale di config.theme)
+   ========================================================================== */
+.t-display {
+  font-family: var(--font-heading), serif;
+  font-weight: 500;
+  font-size: calc(3.4rem * var(--heading-scale));
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.t-h1 {
+  font-family: var(--font-heading), serif;
+  font-weight: 500;
+  font-size: calc(2.6rem * var(--heading-scale));
+  line-height: 1.05;
+}
+.t-h2 {
+  font-family: var(--font-heading), serif;
+  font-weight: 500;
+  font-size: calc(2.05rem * var(--heading-scale));
+  line-height: 1.1;
+}
+.t-h3 {
+  font-family: var(--font-heading), serif;
+  font-weight: 600;
+  font-size: calc(1.45rem * var(--heading-scale));
+  line-height: 1.2;
+}
+.t-script {
+  font-family: var(--font-script-face), cursive;
+  font-weight: 400;
+  font-size: calc(1.9rem * var(--heading-scale));
+  line-height: 1.1;
+}
+.t-body {
+  font-size: calc(0.9rem * var(--body-scale));
+  line-height: 1.75;
+}
+.t-small {
+  font-size: calc(0.8rem * var(--body-scale));
+  line-height: 1.6;
+}
+.t-eyebrow {
+  font-size: calc(0.66rem * var(--body-scale));
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.t-serif-italic {
+  font-family: var(--font-heading), serif;
+  font-style: italic;
+}
+
+.case-cover {
+  text-transform: var(--case-cover);
+}
+.case-groom {
+  text-transform: var(--case-groom);
+}
+.case-bride {
+  text-transform: var(--case-bride);
+}
+
+/* Angka hitung mundur & jam tidak bergeser */
+.tabular,
+.tabular * {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==========================================================================
+   Tombol tema
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-size: calc(0.72rem * var(--body-scale));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition:
+    transform 0.4s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft),
+    background-color 0.4s var(--ease-soft),
+    color 0.4s var(--ease-soft);
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--text-tertiary);
+  outline-offset: 3px;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--btn-primary-bg) 70%, transparent);
+}
+.btn-primary:hover {
+  box-shadow: 0 16px 36px -14px color-mix(in srgb, var(--btn-primary-bg) 85%, transparent);
+}
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+  color: var(--text-primary);
+}
+
+/* Field form */
+.field {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--text-tertiary) 35%, transparent);
+  background: color-mix(in srgb, var(--bg-primary) 75%, white 25%);
+  color: var(--text-primary);
+  padding: 0.8rem 1rem;
+  font-size: calc(0.88rem * var(--body-scale));
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--text-secondary) 70%, transparent);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--text-tertiary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--text-tertiary) 18%, transparent);
+}
+
+/* ==========================================================================
+   Tekstur & dekorasi
+   ========================================================================== */
+
+/* Serat kertas katun — SVG feTurbulence yang sangat halus */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ==========================================================================
+   Tekstur latar: kertas cat air antik (dibangkitkan SVG/CSS, tanpa file gambar)
+     1. serat kertas halus      (noise frekuensi tinggi)
+     2. bercak warna samar      (noise frekuensi rendah → noda kertas tua)
+     3. anyaman linen tipis     (garis horizontal & vertikal)
+   .textured       → untuk latar terang (bintik coklat hangat)
+   .textured-dark  → untuk latar merah tua (bintik krem)
+   ========================================================================== */
+:root {
+  --tex-fiber: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.40  0 0 0 0 0.28  0 0 0 0 0.18  0.42 0 0 0 -0.13'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --tex-mottle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.38  0 0 0 0 0.22  0.32 0 0 0 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  --tex-fiber-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.98  0 0 0 0 0.93  0 0 0 0 0.84  0.5 0 0 0 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --tex-mottle-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='3' seed='19' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.01  0 0 0 0 0.02  0.45 0 0 0 -0.15'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  --tex-linen: repeating-linear-gradient(0deg, rgba(110, 80, 50, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(110, 80, 50, 0.028) 0 1px, transparent 1px 4px);
+  --tex-linen-light: repeating-linear-gradient(0deg, rgba(255, 240, 220, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 240, 220, 0.03) 0 1px, transparent 1px 4px);
+}
+.textured {
+  background-image: var(--tex-fiber), var(--tex-mottle), var(--tex-linen);
+  background-size: 220px 220px, 900px 900px, auto, auto;
+}
+.textured-dark {
+  background-image: var(--tex-fiber-light), var(--tex-mottle-dark), var(--tex-linen-light);
+  background-size: 220px 220px, 900px 900px, auto, auto;
+}
+
+/* Lapisan grain global (fixed) */
+.grain-overlay {
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Garis tipis bergaya cetak */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--text-tertiary) 70%, transparent),
+    transparent
+  );
+}
+
+/* Bingkai ganda editorial */
+.frame-double {
+  position: relative;
+}
+.frame-double::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--text-tertiary) 45%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Lengkung jendela (arch) untuk foto */
+.arch {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+}
+
+.card-paper {
+  background: color-mix(in srgb, var(--bg-primary) 82%, white 18%);
+  border: 1px solid color-mix(in srgb, var(--text-tertiary) 22%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
+    0 24px 48px -32px color-mix(in srgb, var(--text-primary) 45%, transparent);
+}
+
+.on-dark {
+  color: var(--text-on-tertiary);
+}
+
+/* Aksen di atas latar gelap (merah tua): coklat emas dicampur krem agar kontras,
+   seperti template yang memakai krem #E8E1D1 di atas merah. Berlaku untuk
+   text-gold, border-gold, dan garis aksen di dalamnya. */
+:root {
+  --text-tertiary-on-dark: color-mix(in srgb, var(--text-tertiary) 42%, var(--text-on-tertiary));
+}
+.dark-scope {
+  --text-tertiary: var(--text-tertiary-on-dark);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gerak minimal untuk pengguna yang memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

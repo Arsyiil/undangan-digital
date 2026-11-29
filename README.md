@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Undangan Digital — Luxury Editorial & Tactile Motion
 
-## Getting Started
+Undangan pernikahan digital berbasis **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · GSAP ScrollTrigger · Lenis · Lucide React**.
 
-First, run the development server:
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # pengembangan → http://localhost:3000
+npm run build    # build produksi
+npm run start    # jalankan hasil build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Nama tamu personal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tambahkan `?to=` di URL:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+https://domain-anda.com/?to=Budi+Santoso
+https://domain-anda.com/?to=Keluarga%20Pratama
+```
 
-## Learn More
+Tanpa parameter, tampil `defaultGuestName` ("Tamu Undangan"). Nama tamu juga mengisi otomatis form RSVP & ucapan.
 
-To learn more about Next.js, take a look at the following resources:
+## Undangan untuk klien berikutnya
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cukup ubah **`src/config/wedding.config.ts`**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Bagian | Field |
+| --- | --- |
+| Mempelai & keluarga | `groom*`, `bride*`, `coupleTitle`, `hashtag` |
+| Pembuka & ayat | `greeting`, `introText`, `verseText`, `verseSource` |
+| Musik | `musicUrl` (taruh mp3 di `public/audio/`). Jika gagal dimuat/diblokir → musik ambient Web Audio otomatis |
+| Kisah cinta | `story[]` |
+| Waktu & lokasi | `eventDateIso` (countdown + kalender), `calendar*`, `events[]` |
+| Dresscode & rundown | `dresscode`, `rundown[]` |
+| Foto & video | `photos` (gerbang, cover, pria, wanita), `gallery[]` (9 slot), `coupleVideos` (video mempelai, opsional) |
+| Footage / filter / live | `footage` (mp4 atau tautan YouTube), `weddingFilter`, `liveStream` (`embedUrl` opsional) |
+| Hadiah, RSVP, ucapan | `gifts[]`, `giftAddress`, `rsvpEnabled`, `initialWishes[]` |
+| Tema | `theme` (10 warna, font, skala, letter case) |
 
-## Deploy on Vercel
+Font dimuat di `src/lib/fonts.ts`; hanya font tema yang dimuat agar halaman ringan.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> Form RSVP, konfirmasi hadiah, dan ucapan saat ini tersimpan di state browser (simulasi). Sambungkan ke API/Google Sheet/database bila diperlukan — titik sambungnya ditandai komentar "Simulasi" di `Rsvp.tsx` dan `Gift.tsx`, serta fungsi `submit` di `Wishes.tsx`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Struktur
+
+```
+src/
+├─ app/                     layout.tsx (font & metadata), page.tsx, globals.css (variabel tema), icon.svg
+├─ config/                  wedding.config.ts (DATA), theme.presets.ts (preset warna, font, CSS vars)
+├─ context/                 WeddingContext.tsx (config, nama tamu, status gerbang, variabel tema)
+├─ lib/                     calendar.ts (.ics & Google Calendar), fonts.ts, format.ts, useNow.ts, useIsClient.ts
+└─ components/
+   ├─ WeddingApp.tsx        susunan provider + gerbang + konten
+   ├─ audio/                MusicProvider (fade-in + fallback Web Audio), MusicToggle
+   ├─ motion/               SmoothScrollProvider (Lenis↔GSAP), PaperGrain (tekstur kertas)
+   ├─ sections/             EnvelopeGate, InvitationContent, DesktopCover + 15 seksi
+   └─ ui/                   Modal, Toast, Reveal (pop up), MagneticButton, SectionHeading, ArchPhoto, icons
+```
+
+## Catatan lingkungan
+
+Proyek ini sengaja diletakkan di `~/Projects`, di luar folder yang disinkronkan iCloud. Di dalam `~/Documents` (iCloud Drive), iCloud mengosongkan file `node_modules` sehingga Node dan `next dev` macet. Jangan pindahkan proyek kembali ke folder iCloud.
+
+## Ornamen
+
+Ornamen (WebP transparan) ada di `public/ornaments/` dan didaftarkan di `src/config/ornaments.ts`. Semuanya dipotong dari lembar ornamen milik klien. Untuk mengganti, timpa file dengan nama yang sama.
+
+| File | Posisi |
+|---|---|
+| `side-left.webp`, `side-right.webp` | Kolom bunga + lengkung emas di sudut atas cover & penutup |
+| `gold-corner-left.webp`, `gold-corner-right.webp` | Sudut emas di seksi ayat (4 sudut), footage, dan panel cover desktop |
+| `lily.webp` | Pemisah di bawah setiap judul seksi |
+| `peony-buds.webp` | Di atas "Save the Date" |
+| `sprig-pink.webp`, `flowers-pink.webp` | Sudut kartu Akad / Resepsi |
+| `leaf-*.webp`, `fern*.webp`, `twig.webp`, `babys-breath.webp` | Cadangan (belum dipakai) |
+
+Semua ornamen memakai komponen `Ornament` (pop up setiap kali terlihat, lalu bergoyang perlahan).
