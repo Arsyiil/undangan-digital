@@ -11,6 +11,8 @@ interface MagneticButtonProps {
   type?: "button" | "submit";
   ariaLabel?: string;
   disabled?: boolean;
+  /** -1 untuk salinan dekoratif yang tidak boleh difokus. */
+  tabIndex?: number;
 }
 
 /** Tombol yang "menarik" kursor/jari dengan pegas, lalu kembali saat dilepas. */
@@ -22,6 +24,7 @@ export function MagneticButton({
   type = "button",
   ariaLabel,
   disabled,
+  tabIndex,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
@@ -49,6 +52,7 @@ export function MagneticButton({
       type={type}
       aria-label={ariaLabel}
       disabled={disabled}
+      tabIndex={tabIndex}
       onClick={onClick}
       onPointerMove={onMove}
       onPointerLeave={reset}

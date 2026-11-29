@@ -159,14 +159,17 @@ export function Gift() {
           </div>
         ))}
 
-        <div data-reveal className="card-paper rounded-3xl p-6 text-center">
-          <MapPin className="mx-auto size-5 text-gold" />
-          <p className="t-h3 mt-2 text-ink">Kirim Kado</p>
-          <p className="t-small mt-2 text-ink2">{config.giftAddress}</p>
-          <div className="mt-4">
-            <CopyButton text={config.giftAddress} label="Alamat" />
+        {/* Kartu alamat kirim kado hanya tampil bila giftAddress diisi. */}
+        {config.giftAddress.trim() && (
+          <div data-reveal className="card-paper rounded-3xl p-6 text-center">
+            <MapPin className="mx-auto size-5 text-gold" />
+            <p className="t-h3 mt-2 text-ink">Kirim Kado</p>
+            <p className="t-small mt-2 text-ink2">{config.giftAddress}</p>
+            <div className="mt-4">
+              <CopyButton text={config.giftAddress} label="Alamat" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="mt-8 text-center">

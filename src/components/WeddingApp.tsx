@@ -5,7 +5,8 @@ import { MusicProvider, useMusic } from "@/components/audio/MusicProvider";
 import { MusicToggle } from "@/components/audio/MusicToggle";
 import { SmoothScrollProvider, useLenis } from "@/components/motion/SmoothScrollProvider";
 import { PaperGrain } from "@/components/motion/PaperGrain";
-import { EnvelopeGate, GuestNameSync } from "@/components/sections/EnvelopeGate";
+import { CoverGate } from "@/components/sections/CoverGate";
+import { GuestNameSync } from "@/components/sections/EnvelopeGate";
 import { InvitationContent } from "@/components/sections/InvitationContent";
 import { ToastProvider } from "@/components/ui/Toast";
 import { WeddingProvider, useWedding } from "@/context/WeddingContext";
@@ -29,7 +30,8 @@ function Experience() {
         <GuestNameSync />
       </Suspense>
       <InvitationContent />
-      <EnvelopeGate onOpen={open} />
+      {/* Sampul gaya Crimson. Gerbang lama (EnvelopeGate) masih ada bila ingin kembali. */}
+      <CoverGate onOpen={open} />
       <PaperGrain />
       <MusicToggle />
     </>

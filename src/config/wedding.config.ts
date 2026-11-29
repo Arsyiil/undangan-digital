@@ -326,7 +326,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   calendarTitle: "Pernikahan Caessa & Arsyiil",
   calendarDetails:
     "Akad Nikah pukul 07.00 WIB dan Resepsi pukul 10.00 WIB. Kehadiran dan doa restu Anda sangat berarti bagi kami.",
-  calendarLocation: "Gedung Serbaguna Pusri, Jl. Komp. Pusri, Sei Selayur, Kec. Kalidoni, Kota Palembang, Sumatera Selatan",
+  calendarLocation: "Pusri Grand Ballroom, Jl. Komp. Pusri, Sei Selayur, Kec. Kalidoni, Kota Palembang, Sumatera Selatan",
   calendarDurationHours: 6,
   events: [
     {
@@ -334,20 +334,20 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       name: "Akad Nikah",
       dateLabel: "Minggu, 3 Januari 2027",
       time: "07.00 WIB – Selesai",
-      venue: "Gedung Serbaguna Pusri",
+      venue: "Pusri Grand Ballroom",
       address: "Jl. Komp. Pusri, Sei Selayur, Kec. Kalidoni",
       city: "Kota Palembang, Sumatera Selatan",
-      mapUrl: "https://share.google/NTC2n0e7l56ormRoc",
+      mapUrl: "https://share.google/m6hlh1Sp1jCufNYDu",
     },
     {
       id: "resepsi",
       name: "Resepsi",
       dateLabel: "Minggu, 3 Januari 2027",
       time: "10.00 WIB – Selesai",
-      venue: "Gedung Serbaguna Pusri",
+      venue: "Pusri Grand Ballroom",
       address: "Jl. Komp. Pusri, Sei Selayur, Kec. Kalidoni",
       city: "Kota Palembang, Sumatera Selatan",
-      mapUrl: "https://share.google/NTC2n0e7l56ormRoc",
+      mapUrl: "https://share.google/m6hlh1Sp1jCufNYDu",
     },
   ],
 
@@ -437,7 +437,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       accountHolder: "Arsyiil Shiddik",
     },
   ],
-  giftAddress: "Jl. Palagan Tentara Pelajar No. 21, Ngaglik, Sleman, Yogyakarta 55581",
+  giftAddress: "", // kosong = kartu "Kirim Kado" disembunyikan
   rsvpEnabled: true,
   initialWishes: [
     {
