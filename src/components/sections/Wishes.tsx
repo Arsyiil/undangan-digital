@@ -53,7 +53,7 @@ export function Wishes() {
   };
 
   return (
-    <section id="wishes" className="textured relative bg-bg2 px-6 py-24">
+    <section id="wishes" className="relative px-6 py-24">
       <SectionHeading eyebrow="Ucapan & Doa" title="Wedding Wish" subtitle="Kirimkan doa dan ucapan terbaik untuk kami." />
 
       <div className="tabular mt-8 grid grid-cols-2 gap-3 text-center" data-reveal>

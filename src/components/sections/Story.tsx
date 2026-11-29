@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
+import { BungaTanjungIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
 
@@ -12,7 +13,7 @@ export function Story() {
   const line = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
 
   return (
-    <section id="story" className="textured relative bg-bg2 px-6 py-24">
+    <section id="story" className="relative px-6 py-24">
       <SectionHeading eyebrow="Kisah Kami" title="Our Story" subtitle="Setiap langkah kecil yang membawa kami ke hari ini." />
 
       <ol ref={listRef} className="relative mt-14 space-y-12 pl-10">
@@ -25,8 +26,8 @@ export function Story() {
         />
         {config.story.map((s, i) => (
           <li key={s.id} data-reveal className="relative">
-            <span className="absolute top-1.5 -left-10 grid size-[23px] place-items-center rounded-full border border-gold bg-bg2">
-              <span className="size-2 rounded-full bg-gold" />
+            <span className="absolute top-1.5 -left-10 grid size-[23px] place-items-center rounded-full border border-gold/60 bg-bg2 shadow-xs">
+              <BungaTanjungIcon className="size-3.5" />
             </span>
             <p className="t-eyebrow text-gold">
               {String(i + 1).padStart(2, "0")} — {s.dateLabel}

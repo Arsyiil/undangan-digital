@@ -12,9 +12,11 @@ if (typeof window !== "undefined") {
 
 const LenisContext = createContext<RefObject<Lenis | null> | null>(null);
 
+const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
 /**
- * Lenis smooth scroll yang disinkronkan dengan gsap.ticker sehingga
- * ScrollTrigger dan Lenis memakai satu loop animasi yang sama.
+ * Lenis smooth scroll yang disinkronkan dengan gsap.ticker (1 loop animasi tunggal)
+ * dengan durasi 1.05s & easing out-expo agar guliran terasa halus namun tetap responsif.
  */
 export function SmoothScrollProvider({ children, locked = false }: { children: ReactNode; locked?: boolean }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -22,8 +24,10 @@ export function SmoothScrollProvider({ children, locked = false }: { children: R
   useEffect(() => {
     const lenis = new Lenis({
       smoothWheel: true,
-      lerp: 0.085,
+      duration: 1.05,
+      easing: easeOutExpo,
       wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
       autoRaf: false,
       anchors: true,
       respectReducedMotion: true,
@@ -35,14 +39,28 @@ export function SmoothScrollProvider({ children, locked = false }: { children: R
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Hitung ulang ScrollTrigger bila tinggi dokumen berubah (gambar selesai muat / form dibuka).
+    let timer: number | null = null;
+    const scheduleRefresh = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    };
+
+    const ro = new ResizeObserver(scheduleRefresh);
+    ro.observe(document.body);
+    window.addEventListener("load", scheduleRefresh);
+
     return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      ro.disconnect();
+      window.removeEventListener("load", scheduleRefresh);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
 
-  // Kunci scroll (mis. selama amplop pembuka masih tertutup).
+  // Kunci scroll (mis. selama sampul pembuka masih tertutup).
   useEffect(() => {
     const lenis = lenisRef.current;
     const html = document.documentElement;

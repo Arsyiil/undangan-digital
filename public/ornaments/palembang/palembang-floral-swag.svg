@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" fill="none">
+  <defs>
+    <radialGradient id="pfs-rose" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#BB6666"/>
+      <stop offset="55%" stop-color="#8A3737"/>
+      <stop offset="100%" stop-color="#662020"/>
+    </radialGradient>
+    <radialGradient id="pfs-blush" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FCF2EC"/>
+      <stop offset="60%" stop-color="#E5C0B8"/>
+      <stop offset="100%" stop-color="#C68C87"/>
+    </radialGradient>
+    <radialGradient id="pfs-jasmine" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F6EDE1"/>
+      <stop offset="100%" stop-color="#E2CEB3"/>
+    </radialGradient>
+    <linearGradient id="pfs-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#96A682"/>
+      <stop offset="100%" stop-color="#5B6B4C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Delicate gold sulur arc cradling the bottom of the arch frame -->
+  <path d="M52 74 C122 146 210 176 280 176 C350 176 438 146 508 74" stroke="#C5A059" stroke-width="1.15" stroke-opacity="0.8" stroke-linecap="round"/>
+  <path d="M78 106 C144 162 222 186 280 186 C338 186 416 162 482 106" stroke="#C5A059" stroke-width="0.65" stroke-opacity="0.6" stroke-linecap="round"/>
+
+  <!-- Left & Right Olive-Sage Foliage -->
+  <g fill="url(#pfs-leaf)" fill-opacity="0.88">
+    <!-- Left wing -->
+    <path d="M126 116 C88 94 56 68 38 42 C72 52 104 78 126 116 Z"/>
+    <path d="M158 134 C124 128 90 132 64 146 C96 154 130 150 158 134 Z" fill-opacity="0.78"/>
+    <path d="M206 144 C178 122 156 96 146 72 C176 86 196 114 206 144 Z" fill-opacity="0.82"/>
+    <path d="M244 156 C214 164 184 180 166 200 C198 196 226 180 244 156 Z" fill-opacity="0.75"/>
+    <!-- Right wing -->
+    <path d="M434 116 C472 94 504 68 522 42 C488 52 456 78 434 116 Z"/>
+    <path d="M402 134 C436 128 470 132 496 146 C464 154 430 150 402 134 Z" fill-opacity="0.78"/>
+    <path d="M354 144 C382 122 404 96 414 72 C384 86 364 114 354 144 Z" fill-opacity="0.82"/>
+    <path d="M316 156 C346 164 376 180 394 200 C362 196 334 180 316 156 Z" fill-opacity="0.75"/>
+  </g>
+
+  <!-- Left Dusty Burgundy Rose -->
+  <g transform="translate(174, 134)">
+    <circle cx="0" cy="0" r="28" fill="url(#pfs-rose)" fill-opacity="0.94"/>
+    <path d="M-21 -7 C-16 -23 5 -27 18 -15 C25 -4 20 16 4 23 C-12 25 -25 11 -21 -7 Z" fill="#7A2E2E" fill-opacity="0.72"/>
+    <path d="M-13 -9 C-4 -18 11 -15 15 -3 C15 9 4 16 -7 13 C-17 9 -18 -2 -13 -9 Z" fill="#9E4A4A" fill-opacity="0.84"/>
+    <path d="M-7 -5 C-2 -11 8 -9 9 0 C8 7 -1 10 -7 5 C-11 2 -9 -2 -7 -5 Z" fill="#BE6E6E" fill-opacity="0.88"/>
+    <circle cx="0" cy="0" r="3.5" fill="#EAD0C9" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Right Dusty Burgundy Rose -->
+  <g transform="translate(386, 134)">
+    <circle cx="0" cy="0" r="28" fill="url(#pfs-rose)" fill-opacity="0.94"/>
+    <path d="M-21 -7 C-16 -23 5 -27 18 -15 C25 -4 20 16 4 23 C-12 25 -25 11 -21 -7 Z" fill="#7A2E2E" fill-opacity="0.72"/>
+    <path d="M-13 -9 C-4 -18 11 -15 15 -3 C15 9 4 16 -7 13 C-17 9 -18 -2 -13 -9 Z" fill="#9E4A4A" fill-opacity="0.84"/>
+    <path d="M-7 -5 C-2 -11 8 -9 9 0 C8 7 -1 10 -7 5 C-11 2 -9 -2 -7 -5 Z" fill="#BE6E6E" fill-opacity="0.88"/>
+    <circle cx="0" cy="0" r="3.5" fill="#EAD0C9" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Centerpiece Blush & Burgundy Bouquet -->
+  <g transform="translate(242, 152)">
+    <circle cx="0" cy="0" r="23" fill="url(#pfs-blush)" fill-opacity="0.95"/>
+    <path d="M-16 -5 C-10 -18 7 -19 16 -7 C19 4 10 16 -4 16 C-15 14 -19 4 -16 -5 Z" fill="#DCB2AB" fill-opacity="0.78"/>
+    <path d="M-8 -4 C-3 -10 6 -9 9 -1 C8 7 -1 10 -7 5 C-11 2 -10 -1 -8 -4 Z" fill="#C4837D" fill-opacity="0.8"/>
+    <circle cx="0" cy="0" r="3.6" fill="#8A3B3B" fill-opacity="0.65"/>
+  </g>
+
+  <g transform="translate(318, 152)">
+    <circle cx="0" cy="0" r="23" fill="url(#pfs-blush)" fill-opacity="0.95"/>
+    <path d="M-16 -5 C-10 -18 7 -19 16 -7 C19 4 10 16 -4 16 C-15 14 -19 4 -16 -5 Z" fill="#DCB2AB" fill-opacity="0.78"/>
+    <path d="M-8 -4 C-3 -10 6 -9 9 -1 C8 7 -1 10 -7 5 C-11 2 -10 -1 -8 -4 Z" fill="#C4837D" fill-opacity="0.8"/>
+    <circle cx="0" cy="0" r="3.6" fill="#8A3B3B" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Center Hero Rose + Melati + Gold Bunga Tanjung Knot -->
+  <g transform="translate(280, 146)">
+    <circle cx="0" cy="0" r="32" fill="url(#pfs-rose)" fill-opacity="0.96"/>
+    <path d="M-24 -8 C-18 -26 6 -31 21 -17 C29 -5 22 18 5 26 C-13 28 -29 13 -24 -8 Z" fill="#7A2E2E" fill-opacity="0.75"/>
+    <path d="M-15 -10 C-5 -20 13 -17 17 -4 C17 10 5 18 -8 14 C-19 10 -20 -2 -15 -10 Z" fill="#A04B4B" fill-opacity="0.85"/>
+    <path d="M-8 -5 C-2 -12 9 -10 10 0 C9 8 -1 11 -8 6 C-12 2 -11 -2 -8 -5 Z" fill="#C27272" fill-opacity="0.9"/>
+    <circle cx="0" cy="0" r="4" fill="#F2D7D0" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Melati Jasmine accents -->
+  <g transform="translate(216, 126)">
+    <g fill="url(#pfs-jasmine)" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.65">
+      <ellipse cx="0" cy="-9.5" rx="4.2" ry="7.8"/>
+      <ellipse cx="9" cy="-3" rx="4.2" ry="7.8" transform="rotate(72)"/>
+      <ellipse cx="5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(144)"/>
+      <ellipse cx="-5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(216)"/>
+      <ellipse cx="-9" cy="-3" rx="4.2" ry="7.8" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.6" fill="#C5A059"/>
+  </g>
+  <g transform="translate(344, 126)">
+    <g fill="url(#pfs-jasmine)" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.65">
+      <ellipse cx="0" cy="-9.5" rx="4.2" ry="7.8"/>
+      <ellipse cx="9" cy="-3" rx="4.2" ry="7.8" transform="rotate(72)"/>
+      <ellipse cx="5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(144)"/>
+      <ellipse cx="-5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(216)"/>
+      <ellipse cx="-9" cy="-3" rx="4.2" ry="7.8" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.6" fill="#C5A059"/>
+  </g>
+  <g transform="translate(124, 114) scale(0.85)">
+    <g fill="url(#pfs-jasmine)" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.65">
+      <ellipse cx="0" cy="-9.5" rx="4.2" ry="7.8"/>
+      <ellipse cx="9" cy="-3" rx="4.2" ry="7.8" transform="rotate(72)"/>
+      <ellipse cx="5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(144)"/>
+      <ellipse cx="-5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(216)"/>
+      <ellipse cx="-9" cy="-3" rx="4.2" ry="7.8" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.5" fill="#C5A059"/>
+  </g>
+  <g transform="translate(436, 114) scale(0.85)">
+    <g fill="url(#pfs-jasmine)" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.65">
+      <ellipse cx="0" cy="-9.5" rx="4.2" ry="7.8"/>
+      <ellipse cx="9" cy="-3" rx="4.2" ry="7.8" transform="rotate(72)"/>
+      <ellipse cx="5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(144)"/>
+      <ellipse cx="-5.5" cy="7.6" rx="4.2" ry="7.8" transform="rotate(216)"/>
+      <ellipse cx="-9" cy="-3" rx="4.2" ry="7.8" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.5" fill="#C5A059"/>
+  </g>
+
+  <!-- Hanging center Bunga Tanjung gold charm -->
+  <g transform="translate(280, 190)">
+    <g fill="#C5A059" fill-opacity="0.92">
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(45)"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(90)"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(135)"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(180)"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(225)"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(270)"/>
+      <path d="M0 -10 Q2.2 -3.5 0 0 Q-2.2 -3.5 0 -10 Z" transform="rotate(315)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.2" fill="#7A2E2E"/>
+  </g>
+</svg>

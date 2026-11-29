@@ -6,7 +6,15 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import type { PalembangBackgroundKey } from "@/config/wedding.config";
 import { useWedding } from "@/context/WeddingContext";
+
+const VALID_BACKGROUNDS = new Set<PalembangBackgroundKey>([
+  "songketGading",
+  "limasKencana",
+  "lakuerKesumba",
+  "songketMalam",
+]);
 
 const LUXE = [0.76, 0, 0.24, 1] as const;
 const SOFT = [0.22, 1, 0.36, 1] as const;
@@ -33,13 +41,20 @@ const item: Variants = {
  */
 export function GuestNameSync() {
   const params = useSearchParams();
-  const { setGuestName, config } = useWedding();
+  const { setGuestName, setBackgroundStyle, config } = useWedding();
   const to = params.get("to");
+  const bg = params.get("bg");
 
   useEffect(() => {
     const name = to?.trim();
     setGuestName(name ? name.slice(0, 80) : config.defaultGuestName);
   }, [to, setGuestName, config.defaultGuestName]);
+
+  useEffect(() => {
+    if (bg && VALID_BACKGROUNDS.has(bg as PalembangBackgroundKey)) {
+      setBackgroundStyle(bg as PalembangBackgroundKey);
+    }
+  }, [bg, setBackgroundStyle]);
 
   return null;
 }

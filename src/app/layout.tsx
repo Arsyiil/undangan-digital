@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DEFAULT_WEDDING_CONFIG as C } from "@/config/wedding.config";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
+import "./neo-adat.css";
 
 export const metadata: Metadata = {
   // Alamat situs (diisi workflow deploy) agar pratinjau tautan WhatsApp memakai URL lengkap.

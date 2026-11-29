@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="plc-gold" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4C684"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#9A7839"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer & inner Lakuer double frame lines -->
+  <path d="M10 184 V22 C10 15 15 10 22 10 H184" stroke="url(#plc-gold)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M18 164 V26 C18 21 21 18 26 18 H164" stroke="url(#plc-gold)" stroke-width="0.75" stroke-opacity="0.8" stroke-linecap="round"/>
+
+  <!-- Pucuk rebung (tumpal) geometric band -->
+  <path d="M44 18 L51 27 L58 18 L65 27 L72 18 L79 27 L86 18 L93 27 L100 18 L107 27 L114 18 L121 27 L128 18" stroke="url(#plc-gold)" stroke-width="0.85" stroke-opacity="0.8" stroke-linejoin="round"/>
+  <path d="M18 44 L27 51 L18 58 L27 65 L18 72 L27 79 L18 86 L27 93 L18 100 L27 107 L18 114 L27 121 L18 128" stroke="url(#plc-gold)" stroke-width="0.85" stroke-opacity="0.8" stroke-linejoin="round"/>
+
+  <!-- Curling Lakuer sulur tendrils -->
+  <path d="M42 42 C66 42 86 52 96 68 C104 80 94 94 82 88 C74 84 78 72 87 75" stroke="url(#plc-gold)" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M42 42 C42 66 52 86 68 96 C80 104 94 94 88 82 C84 74 72 78 75 87" stroke="url(#plc-gold)" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- Leaf flourishes along sulur -->
+  <path d="M62 47 C68 39 76 38 80 43 C73 48 66 49 62 47 Z" fill="url(#plc-gold)" fill-opacity="0.55"/>
+  <path d="M47 62 C39 68 38 76 43 80 C48 73 49 66 47 62 Z" fill="url(#plc-gold)" fill-opacity="0.55"/>
+
+  <!-- Bunga tanjung 8-petal corner flower -->
+  <g transform="translate(30, 30)">
+    <g fill="url(#plc-gold)" fill-opacity="0.92">
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(45)"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(90)"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(135)"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(180)"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(225)"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(270)"/>
+      <path d="M0 -15 Q3.2 -5.5 0 0 Q-3.2 -5.5 0 -15 Z" transform="rotate(315)"/>
+    </g>
+    <circle cx="0" cy="0" r="3.4" fill="#7A2E2E" stroke="#E6D5C1" stroke-width="0.75"/>
+  </g>
+
+  <!-- Subtle gold dust dots -->
+  <circle cx="114" cy="40" r="1.5" fill="url(#plc-gold)" fill-opacity="0.7"/>
+  <circle cx="40" cy="114" r="1.5" fill="url(#plc-gold)" fill-opacity="0.7"/>
+  <circle cx="142" cy="18" r="1.2" fill="url(#plc-gold)" fill-opacity="0.55"/>
+  <circle cx="18" cy="142" r="1.2" fill="url(#plc-gold)" fill-opacity="0.55"/>
+</svg>

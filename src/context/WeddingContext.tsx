@@ -1,7 +1,11 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { DEFAULT_WEDDING_CONFIG, type WeddingConfig } from "@/config/wedding.config";
+import {
+  DEFAULT_WEDDING_CONFIG,
+  type PalembangBackgroundKey,
+  type WeddingConfig,
+} from "@/config/wedding.config";
 import { themeToCssVars } from "@/config/theme.presets";
 
 interface WeddingContextValue {
@@ -11,6 +15,9 @@ interface WeddingContextValue {
   /** Gerbang pembuka sudah dibuka. */
   opened: boolean;
   setOpened: (v: boolean) => void;
+  /** Gaya latar Adat Palembang yang aktif. */
+  backgroundStyle: PalembangBackgroundKey;
+  setBackgroundStyle: (bg: PalembangBackgroundKey) => void;
 }
 
 const WeddingContext = createContext<WeddingContextValue | null>(null);
@@ -24,6 +31,9 @@ export function WeddingProvider({
 }) {
   const [guestName, setGuestName] = useState(config.defaultGuestName);
   const [opened, setOpened] = useState(false);
+  const [backgroundStyle, setBackgroundStyle] = useState<PalembangBackgroundKey>(
+    config.theme.backgroundStyle ?? "songketGading",
+  );
 
   // Terapkan variabel tema ke <html> agar seluruh halaman (termasuk body) ikut.
   useEffect(() => {
@@ -33,8 +43,8 @@ export function WeddingProvider({
   }, [config.theme]);
 
   const value = useMemo<WeddingContextValue>(
-    () => ({ config, guestName, setGuestName, opened, setOpened }),
-    [config, guestName, opened],
+    () => ({ config, guestName, setGuestName, opened, setOpened, backgroundStyle, setBackgroundStyle }),
+    [config, guestName, opened, backgroundStyle],
   );
 
   return <WeddingContext.Provider value={value}>{children}</WeddingContext.Provider>;

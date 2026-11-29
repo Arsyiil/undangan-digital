@@ -1,0 +1,66 @@
+{
+  "rumah-limas-watercolor": {
+    "w": 900,
+    "h": 647,
+    "kb": 96
+  },
+  "aesan-gede-crown": {
+    "w": 700,
+    "h": 424,
+    "kb": 127
+  },
+  "floral-songket-border": {
+    "w": 382,
+    "h": 1100,
+    "kb": 132
+  },
+  "limas-carved-frame": {
+    "w": 622,
+    "h": 900,
+    "kb": 149,
+    "hole": {
+      "left": 21.65,
+      "top": 27.47,
+      "width": 56.71,
+      "height": 54.94
+    }
+  },
+  "floral-crescent": {
+    "w": 900,
+    "h": 458,
+    "kb": 101
+  },
+  "oval-floral-frame": {
+    "w": 556,
+    "h": 820,
+    "kb": 83,
+    "hole": {
+      "left": 16.47,
+      "top": 15.11,
+      "width": 74.32,
+      "height": 73.11
+    }
+  },
+  "songket-pediment": {
+    "w": 700,
+    "h": 326,
+    "kb": 49,
+    "hole": {
+      "left": -3.66,
+      "top": -17.76,
+      "width": 107.25,
+      "height": 128.64
+    }
+  },
+  "limas-arch-frame": {
+    "w": 689,
+    "h": 900,
+    "kb": 106,
+    "hole": {
+      "left": 18.33,
+      "top": 16.91,
+      "width": 63.23,
+      "height": 78
+    }
+  }
+}

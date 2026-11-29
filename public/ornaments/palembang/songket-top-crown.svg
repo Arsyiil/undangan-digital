@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 112" fill="none">
+  <defs>
+    <linearGradient id="stc-gold" x1="0" y1="56" x2="480" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.15"/>
+      <stop offset="20%" stop-color="#D7B772" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#B78E43"/>
+      <stop offset="80%" stop-color="#D7B772" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="stc-fade" x1="240" y1="0" x2="240" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7A2E2E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7A2E2E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Songket burgundy-gold top veil -->
+  <path d="M24 0 H456 C410 38 330 62 240 66 C150 62 70 38 24 0 Z" fill="url(#stc-fade)"/>
+
+  <!-- Top woven Songket double border -->
+  <path d="M24 10 H456" stroke="url(#stc-gold)" stroke-width="1.2"/>
+  <path d="M44 16 H436" stroke="url(#stc-gold)" stroke-width="0.65" stroke-opacity="0.75"/>
+
+  <!-- Pucuk Rebung (tumpal) woven triangle frieze pointing downward -->
+  <g stroke="url(#stc-gold)" stroke-width="0.9" stroke-linejoin="round" fill="#C5A059" fill-opacity="0.14">
+    <path d="M84 16 L96 34 L108 16 L120 34 L132 16 L144 34 L156 16 L168 34 L180 16 L192 34 L204 16"/>
+    <path d="M276 16 L288 34 L300 16 L312 34 L324 16 L336 34 L348 16 L360 34 L372 16 L384 34 L396 16"/>
+  </g>
+  <!-- Inner gold thread dots inside pucuk rebung -->
+  <g fill="#7A2E2E" fill-opacity="0.45">
+    <circle cx="96" cy="23" r="1.4"/><circle cx="120" cy="23" r="1.4"/><circle cx="144" cy="23" r="1.4"/>
+    <circle cx="168" cy="23" r="1.4"/><circle cx="192" cy="23" r="1.4"/>
+    <circle cx="288" cy="23" r="1.4"/><circle cx="312" cy="23" r="1.4"/><circle cx="336" cy="23" r="1.4"/>
+    <circle cx="360" cy="23" r="1.4"/><circle cx="384" cy="23" r="1.4"/>
+  </g>
+
+  <!-- Central Songket Lepus Diamond & Rumah Limas Crest -->
+  <path d="M188 16 L240 68 L292 16" stroke="url(#stc-gold)" stroke-width="1.25" fill="#7A2E2E" fill-opacity="0.08" stroke-linejoin="round"/>
+  <path d="M204 16 L240 54 L276 16" stroke="url(#stc-gold)" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Symmetrical Songket Sulur tendrils -->
+  <path d="M206 38 C176 46 154 38 136 48 C122 56 126 68 138 64 C146 61 143 52 135 55" stroke="url(#stc-gold)" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M274 38 C304 46 326 38 344 48 C358 56 354 68 342 64 C334 61 337 52 345 55" stroke="url(#stc-gold)" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Center Bunga Tanjung Songket Star Medallion -->
+  <g transform="translate(240, 38)">
+    <circle cx="0" cy="0" r="18" fill="#FAF6F0" fill-opacity="0.88" stroke="#C5A059" stroke-width="0.9"/>
+    <g fill="#C5A059">
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(45)"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(90)"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(135)"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(180)"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(225)"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(270)"/>
+      <path d="M0 -14 Q3 -5 0 0 Q-3 -5 0 -14 Z" transform="rotate(315)"/>
+    </g>
+    <circle cx="0" cy="0" r="3.6" fill="#7A2E2E" stroke="#FAF6F0" stroke-width="0.8"/>
+  </g>
+
+  <!-- Hanging gold diamond drop -->
+  <path d="M240 70 L245 79 L240 88 L235 79 Z" fill="#C5A059" fill-opacity="0.85"/>
+  <circle cx="240" cy="96" r="2" fill="#7A2E2E" fill-opacity="0.65"/>
+
+  <!-- Tabur Melati scattered stars -->
+  <g fill="#C5A059" fill-opacity="0.7">
+    <path d="M62 24 L65 27 L62 30 L59 27 Z"/>
+    <path d="M418 24 L421 27 L418 30 L415 27 Z"/>
+    <circle cx="164" cy="54" r="1.5"/>
+    <circle cx="316" cy="54" r="1.5"/>
+  </g>
+</svg>

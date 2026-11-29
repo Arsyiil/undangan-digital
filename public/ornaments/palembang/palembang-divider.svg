@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none">
+  <defs>
+    <linearGradient id="pdv-gold" x1="0" y1="24" x2="260" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.25"/>
+      <stop offset="25%" stop-color="#C5A059"/>
+      <stop offset="50%" stop-color="#A8823E"/>
+      <stop offset="75%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left & Right Sulur Tendrils -->
+  <path d="M110 24 C86 24 72 13 54 14 C40 15 36 27 45 31 C52 34 57 26 51 22" stroke="url(#pdv-gold)" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M150 24 C174 24 188 13 206 14 C220 15 224 27 215 31 C208 34 203 26 209 22" stroke="url(#pdv-gold)" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- Delicate leaves -->
+  <path d="M84 21 C80 13 71 11 66 15 C73 20 80 22 84 21 Z" fill="#C5A059" fill-opacity="0.55"/>
+  <path d="M96 26 C92 33 83 35 78 31 C85 26 92 25 96 26 Z" fill="#C5A059" fill-opacity="0.45"/>
+  <path d="M176 21 C180 13 189 11 194 15 C187 20 180 22 176 21 Z" fill="#C5A059" fill-opacity="0.55"/>
+  <path d="M164 26 C168 33 177 35 182 31 C175 26 168 25 164 26 Z" fill="#C5A059" fill-opacity="0.45"/>
+
+  <!-- Outer pucuk rebung diamond tips -->
+  <path d="M16 24 L23 20 L30 24 L23 28 Z" fill="#C5A059" fill-opacity="0.65"/>
+  <path d="M244 24 L237 20 L230 24 L237 28 Z" fill="#C5A059" fill-opacity="0.65"/>
+  <circle cx="8" cy="24" r="1.4" fill="#C5A059" fill-opacity="0.55"/>
+  <circle cx="252" cy="24" r="1.4" fill="#C5A059" fill-opacity="0.55"/>
+
+  <!-- Center Bunga Tanjung 8-petal rosette -->
+  <g transform="translate(130, 24)">
+    <g fill="#C5A059">
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(45)"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(90)"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(135)"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(180)"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(225)"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(270)"/>
+      <path d="M0 -16 Q3.4 -6 0 0 Q-3.4 -6 0 -16 Z" transform="rotate(315)"/>
+    </g>
+    <circle cx="0" cy="0" r="3.6" fill="#7A2E2E" stroke="#FAF6F0" stroke-width="0.8"/>
+  </g>
+</svg>

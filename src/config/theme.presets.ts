@@ -2,11 +2,11 @@ import type { BodyFontKey, HeadingFontKey, LetterCase, ThemeConfig } from "./wed
 
 /** Peta kunci font tema → variabel CSS dari next/font (lihat src/lib/fonts.ts). */
 const HEADING_FONTS: Record<HeadingFontKey, string> = {
-  cormorantUpright: "var(--font-cormorant-upright)",
+  cormorantGaramond: "var(--font-cormorant-garamond)",
 };
 
 const BODY_FONTS: Record<BodyFontKey, string> = {
-  ovo: "var(--font-ovo)",
+  lora: "var(--font-lora)",
 };
 
 const CASE_CSS: Record<LetterCase, string> = {
@@ -42,8 +42,8 @@ export function textOnTertiary(theme: ThemeConfig) {
 
 /** Ubah ThemeConfig menjadi CSS custom properties. */
 export function themeToCssVars(theme: ThemeConfig): Record<string, string> {
-  const heading = HEADING_FONTS[theme.headingFont] ?? HEADING_FONTS.cormorantUpright;
-  const body = BODY_FONTS[theme.bodyFont] ?? BODY_FONTS.ovo;
+  const heading = HEADING_FONTS[theme.headingFont] ?? HEADING_FONTS.cormorantGaramond;
+  const body = BODY_FONTS[theme.bodyFont] ?? BODY_FONTS.lora;
   return {
     "--bg-primary": theme.bgPrimary,
     "--bg-secondary": theme.bgSecondary,

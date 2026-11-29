@@ -1,25 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { Carousel3D } from "@/components/motion/Carousel3D";
 import { Modal } from "@/components/ui/Modal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
-
-// Pola grid editorial untuk 9 foto (kolom 6).
-const SPANS = [
-  "col-span-4 row-span-2",
-  "col-span-2",
-  "col-span-2",
-  "col-span-3 row-span-2",
-  "col-span-3",
-  "col-span-3",
-  "col-span-2",
-  "col-span-2",
-  "col-span-2",
-];
 
 export function Gallery() {
   const { config } = useWedding();
@@ -57,33 +45,16 @@ export function Gallery() {
     <section id="gallery" className="relative px-4 py-24">
       <SectionHeading eyebrow="Galeri" title="Portraits of Us" subtitle="Potongan cerita yang ingin kami bagikan." />
 
-      <div className="mt-10 grid auto-rows-[7.5rem] grid-cols-6 gap-2">
-        {photos.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            data-reveal
-            onClick={() => {
-              setDir(0);
-              setIndex(i);
-            }}
-            className={`group relative overflow-hidden rounded-2xl bg-bg2 ${SPANS[i % SPANS.length]}`}
-            aria-label={`Lihat foto: ${p.caption}`}
-          >
-            <Image
-              src={p.url}
-              alt={p.caption}
-              fill
-              sizes="(max-width: 480px) 66vw, 320px"
-              className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-            />
-            <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <span className="absolute right-2 bottom-2 left-2 flex translate-y-2 items-center justify-between text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-              <span className="t-small truncate text-left">{p.caption}</span>
-              <Expand className="size-3.5 shrink-0" />
-            </span>
-          </button>
-        ))}
+      {/* Potret dalam bingkai emas lengkung, berdiri melingkar & berputar pelan */}
+      <div className="-mx-4 mt-10 overflow-hidden">
+        <Carousel3D
+          slides={photos.map((p) => ({ id: p.id, src: p.url, caption: p.caption }))}
+          paused={index !== null}
+          onOpen={(i) => {
+            setDir(0);
+            setIndex(i);
+          }}
+        />
       </div>
 
       <Modal open={index !== null} onClose={close} label="Galeri foto" className="max-w-3xl">

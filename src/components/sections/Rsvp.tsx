@@ -46,7 +46,7 @@ export function Rsvp() {
   };
 
   return (
-    <section id="rsvp" className="textured relative bg-bg2 px-6 py-24">
+    <section id="rsvp" className="relative px-6 py-24">
       <SectionHeading
         eyebrow="Konfirmasi Kehadiran"
         title="RSVP"
@@ -63,14 +63,15 @@ export function Rsvp() {
               exit={{ opacity: 0 }}
               className="py-6 text-center"
             >
-              <motion.span
-                initial={{ scale: 0, rotate: -45 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.1 }}
-                className="mx-auto grid size-16 place-items-center rounded-full bg-btn1 text-btn1-ink"
+              <motion.div
+                initial={{ scale: 1.5, rotate: -24, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+                className="relative mx-auto grid size-16 place-items-center rounded-full border-2 border-gold/80 bg-btn1 text-btn1-ink shadow-[0_8px_22px_-8px_rgba(122,46,46,0.65)] ring-4 ring-gold/15"
               >
-                <Check className="size-7" />
-              </motion.span>
+                <span className="absolute inset-1 rounded-full border border-dashed border-gold/55" aria-hidden />
+                <Check className="relative size-6" />
+              </motion.div>
               <h3 className="t-h2 mt-5 text-ink">Terima kasih, {sent.name}!</h3>
               <p className="t-body mt-2 text-ink2">
                 {sent.status === "hadir"

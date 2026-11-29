@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" fill="none">
+  <defs>
+    <linearGradient id="ppc-gold" x1="10" y1="26" x2="210" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.2"/>
+      <stop offset="30%" stop-color="#C5A059"/>
+      <stop offset="50%" stop-color="#A57E3B"/>
+      <stop offset="70%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <!-- Pucuk Rebung (tumpal) stepped roof crest -->
+  <path d="M22 40 H78 L92 26 L110 8 L128 26 L142 40 H198" stroke="url(#ppc-gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 40 L52 32 L60 40 L68 32 L76 40" stroke="url(#ppc-gold)" stroke-width="0.8" stroke-opacity="0.7" stroke-linejoin="round"/>
+  <path d="M144 40 L152 32 L160 40 L168 32 L176 40" stroke="url(#ppc-gold)" stroke-width="0.8" stroke-opacity="0.7" stroke-linejoin="round"/>
+  <!-- Symmetrical sulur curls -->
+  <path d="M96 34 C86 24 72 22 64 28 C58 32 62 39 68 36" stroke="url(#ppc-gold)" stroke-width="1" stroke-linecap="round"/>
+  <path d="M124 34 C134 24 148 22 156 28 C162 32 158 39 152 36" stroke="url(#ppc-gold)" stroke-width="1" stroke-linecap="round"/>
+  <!-- Center Bunga Tanjung -->
+  <g transform="translate(110, 27)">
+    <g fill="#C5A059">
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(45)"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(90)"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(135)"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(180)"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(225)"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(270)"/>
+      <path d="M0 -11 Q2.4 -4 0 0 Q-2.4 -4 0 -11 Z" transform="rotate(315)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.6" fill="#7A2E2E" stroke="#FAF6F0" stroke-width="0.65"/>
+  </g>
+</svg>

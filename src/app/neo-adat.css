@@ -1,0 +1,211 @@
+/* ==========================================================================
+   "Neo-Adat": lapisan gaya segar di atas tema Palembang.
+   Dimuat setelah globals.css (lihat layout.tsx). Hapus impornya untuk kembali ke gaya lama.
+   1. Label modern (Manrope) untuk eyebrow & tombol
+   2. Kilau emas berjalan pada nama & garis tipis
+   3. Kartu kaca-lakuer (frosted) menggantikan kartu kertas
+   4. Cahaya aurora burgundi-sampanye-emas yang bergerak pelan
+   5. Ubin bento untuk detail acara
+   ========================================================================== */
+
+/* 1. Label modern ---------------------------------------------------------- */
+.t-eyebrow,
+.btn {
+  font-family: var(--font-label), ui-sans-serif, system-ui, sans-serif;
+}
+.t-eyebrow {
+  font-size: calc(0.62rem * var(--body-scale));
+  letter-spacing: 0.3em;
+  font-weight: 600;
+}
+
+/* 3. Kartu kaca-lakuer: semi-transparan, buram di belakangnya, tepi emas + kilap atas */
+.card-paper {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, white 66%, transparent) 0%,
+    color-mix(in srgb, var(--bg-primary) 42%, transparent) 55%,
+    color-mix(in srgb, var(--bg-tertiary) 6%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--text-tertiary) 40%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 color-mix(in srgb, var(--text-tertiary) 18%, transparent),
+    0 1px 2px color-mix(in srgb, var(--text-secondary) 8%, transparent),
+    0 26px 50px -30px color-mix(in srgb, var(--text-primary) 50%, transparent);
+}
+
+/* 2b. Garis tipis emas dengan kilau yang lewat sesekali (latar 1px, sangat ringan) */
+.hairline {
+  background-image:
+    linear-gradient(90deg, transparent 42%, #fff6dc 50%, transparent 58%),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-tertiary) 75%, transparent), transparent);
+  background-size:
+    300% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-position:
+    110% 0,
+    0 0;
+  animation: neo-hairline 7s var(--ease-soft) infinite;
+}
+@keyframes neo-hairline {
+  0%,
+  45% {
+    background-position:
+      110% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      -10% 0,
+      0 0;
+  }
+}
+
+@layer components {
+  /* 2a. Kilau emas berjalan pada teks. Warna dasar = --shimmer-base. */
+  .gold-shimmer,
+  .gold-shimmer-gold {
+    --shimmer-base: var(--text-primary);
+    background-image: linear-gradient(
+      100deg,
+      var(--shimmer-base) 0%,
+      var(--shimmer-base) 40%,
+      #d9b56c 46%,
+      #fff3d2 50%,
+      #d9b56c 54%,
+      var(--shimmer-base) 60%,
+      var(--shimmer-base) 100%
+    );
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* Ruang ekstra agar ekor huruf sambung tidak terpotong oleh background-clip */
+    padding-inline: 0.08em;
+    animation: neo-shimmer 8s ease-in-out 1.6s infinite;
+  }
+  .gold-shimmer-gold {
+    --shimmer-base: var(--gold-ink);
+  }
+
+  /* 4. Aurora: dua sapuan cahaya lembut yang berkeliling pelan (transform saja) */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    width: 120%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .aurora::before {
+    top: -18%;
+    left: -40%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--bg-tertiary) 16%, transparent) 0%,
+      color-mix(in srgb, var(--bg-tertiary) 6%, transparent) 38%,
+      transparent 68%
+    );
+    animation: neo-aurora-a 22s ease-in-out infinite alternate;
+  }
+  .aurora::after {
+    top: 22%;
+    right: -45%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--text-tertiary) 26%, transparent) 0%,
+      color-mix(in srgb, #e6d5c1 30%, transparent) 40%,
+      transparent 68%
+    );
+    animation: neo-aurora-b 26s ease-in-out infinite alternate;
+  }
+
+  /* 5. Ubin bento */
+  .bento-tile {
+    border-radius: 1.35rem;
+    background: color-mix(in srgb, white 46%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-tertiary) 24%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    padding: 1rem 1.1rem;
+  }
+  .t-label {
+    font-family: var(--font-label), ui-sans-serif, system-ui, sans-serif;
+    font-size: calc(0.6rem * var(--body-scale));
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+}
+
+@keyframes neo-shimmer {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+@keyframes neo-aurora-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(18%, 10%, 0) scale(1.12);
+  }
+}
+@keyframes neo-aurora-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-20%, -12%, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer,
+  .gold-shimmer-gold,
+  .hairline,
+  .aurora::before,
+  .aurora::after {
+    animation: none !important;
+  }
+}
+
+/* 6. Kilau emas yang melintas di atas bingkai ukir (dibatasi bentuk bingkai lewat mask) */
+.frame-glint {
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 244, 205, 0.85) 50%, transparent 60%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: soft-light;
+  animation: neo-frame-glint 6.5s ease-in-out 1.8s infinite;
+}
+@keyframes neo-frame-glint {
+  0%,
+  60% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-glint {
+    animation: none !important;
+  }
+}

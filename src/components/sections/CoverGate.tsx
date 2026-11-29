@@ -18,7 +18,7 @@ const LUXE = [0.76, 0, 0.24, 1] as const;
 const SOFT = [0.22, 1, 0.36, 1] as const;
 
 /** Urutan buka (detik): garis cahaya → sampul terbelah → lapisan memudar. */
-const T = { split: 0.35, splitDur: 1.6, end: 1.9 };
+const T = { split: 0.3, splitDur: 1.75, end: 2.05 };
 
 const ART = {
   // Satu ilustrasi rumah limas untuk ponsel & desktop.
@@ -29,11 +29,11 @@ const ART = {
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.35 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
 };
 const item: Variants = {
-  hidden: { opacity: 0, y: 22, filter: "blur(8px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1, ease: SOFT } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: SOFT } },
 };
 /** Segel lilin "dicap": jatuh dari atas, berputar, lalu memantul. */
 const seal: Variants = {
@@ -96,24 +96,23 @@ function Bloom({
   cover?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const hidden = { opacity: 0, scale: 0.35, y: 18 };
+  const hidden = { opacity: 0, scale: 0.92, y: 10 };
+  const clampedSway = Math.min(Math.abs(sway), 1.4);
+  const angleKeyframes = mirror ? [clampedSway, -clampedSway, clampedSway] : [-clampedSway, clampedSway, -clampedSway];
+
   return (
     <motion.div
       aria-hidden
-      className={`pointer-events-none absolute z-0 select-none ${className}`}
+      className={`pointer-events-none absolute z-0 select-none will-change-transform ${className}`}
       style={{ transformOrigin: origin }}
       initial={reduce ? false : hidden}
       animate={{ opacity: 0.95, scale: 1, y: 0 }}
-      transition={{
-        scale: { type: "spring", stiffness: 210, damping: 12, mass: 0.85, delay },
-        y: { type: "spring", stiffness: 170, damping: 16, delay },
-        opacity: { duration: 0.4, delay },
-      }}
+      transition={{ duration: 0.9, delay, ease: SOFT }}
     >
       <motion.div
         className="h-full w-full"
         style={{ transformOrigin: origin }}
-        animate={reduce ? undefined : { rotate: [-sway, sway, -sway], scale: [1, 1.035, 1], y: [0, -3, 0] }}
+        animate={reduce ? undefined : { rotate: angleKeyframes, scale: [1, 1.016, 1], y: [0, -2, 0] }}
         transition={{ duration, ease: "easeInOut", repeat: Infinity }}
       >
         <img
@@ -131,9 +130,9 @@ function Bloom({
 function FloralBlooms({ delay, left, right, bottom }: { delay: number; left: string; right: string; bottom: string }) {
   return (
     <>
-      <Bloom src={ART.floralBottom} cover origin="50% 100%" sway={0.8} duration={7} delay={delay} className={`bottom-0 ${bottom}`} />
-      <Bloom src={ART.floralCorner} origin="0% 100%" sway={2.4} duration={5.2} delay={delay + 0.15} className={left} />
-      <Bloom src={ART.floralCorner} mirror origin="100% 100%" sway={2} duration={6.1} delay={delay + 0.25} className={right} />
+      <Bloom src={ART.floralBottom} cover origin="50% 100%" sway={0.6} duration={7.2} delay={delay} className={`bottom-0 ${bottom}`} />
+      <Bloom src={ART.floralCorner} origin="0% 100%" sway={1.3} duration={7.2} delay={delay + 0.12} className={left} />
+      <Bloom src={ART.floralCorner} mirror origin="100% 100%" sway={1.3} duration={7.2} delay={delay + 0.12} className={right} />
     </>
   );
 }

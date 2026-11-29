@@ -1,8 +1,7 @@
 "use client";
 
-import { FloralFrame } from "@/components/motion/FloralFrame";
-import { ArchPhoto } from "@/components/ui/ArchPhoto";
-import { InstagramIcon } from "@/components/ui/icons";
+import { OrnateFrame } from "@/components/motion/OrnateFrame";
+import { BungaTanjungIcon, InstagramIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { useWedding } from "@/context/WeddingContext";
 import type { SocialLink } from "@/config/wedding.config";
@@ -30,12 +29,9 @@ function Person({
 }) {
   return (
     <div className="flex flex-col items-center text-center">
-      <div data-reveal className="mt-2 w-[54%] max-w-[13.5rem]">
-        <FloralFrame mirror={align === "right"}>
-          <ArchPhoto photo={photo} video={video} alt={fullName} drift={align} />
-        </FloralFrame>
-      </div>
-      <Reveal className="mt-14">
+      {/* Potret di bingkai oval emas bermahkota; buket bunga di kiri (pria) / kanan (wanita) */}
+      <OrnateFrame frame="ovalFloral" photo={photo} video={video} alt={fullName} mirror={align === "right"} className="mt-2 w-[68%] max-w-[16.5rem]" />
+      <Reveal className="mt-6">
         <p className="t-eyebrow text-gold">{role}</p>
       </Reveal>
       <h3 className={`t-h1 mt-2 text-ink ${caseClass}`}>
@@ -88,10 +84,12 @@ export function Couple() {
           caseClass="case-groom"
           align="left"
         />
-        <div className="flex items-center justify-center gap-4" aria-hidden>
-          <span className="hairline w-16" />
-          <span className="t-script text-[calc(3rem*var(--heading-scale))] text-gold">&amp;</span>
-          <span className="hairline w-16" />
+        <div className="flex items-center justify-center gap-3" aria-hidden>
+          <span className="hairline w-14" />
+          <BungaTanjungIcon className="size-4 opacity-80" />
+          <span className="t-script px-1 text-[calc(2.8rem*var(--heading-scale))] text-gold">&amp;</span>
+          <BungaTanjungIcon className="size-4 opacity-80" />
+          <span className="hairline w-14" />
         </div>
         <Person
           role="The Bride"

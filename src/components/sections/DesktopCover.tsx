@@ -33,8 +33,8 @@ export function DesktopCover() {
         <Image src={config.photos.cover} alt="Foto pasangan" fill sizes="60vw" className="object-cover" loading="eager" fetchPriority="high" />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-bg3/95 via-bg3/25 to-bg3/40" />
-      <Ornament name="goldCornerLeft" origin="0% 0%" sway={1} duration={6.4} className="absolute top-6 left-6 z-[1] w-40" sizes="180px" />
-      <Ornament name="goldCornerRight" origin="100% 0%" sway={1} duration={7} delay={0.1} className="absolute top-6 right-6 z-[1] w-40" sizes="180px" />
+      <Ornament name="lakuerCorner" origin="0% 0%" sway={0.8} duration={7.2} className="absolute top-6 left-6 z-[1] w-36 opacity-85" sizes="160px" />
+      <Ornament name="lakuerCorner" mirror origin="100% 0%" sway={0.8} duration={7.2} delay={0.1} className="absolute top-6 right-6 z-[1] w-36 opacity-85" sizes="160px" />
       <div className="absolute inset-8 rounded-[2rem] border border-white/20" />
 
       <div className="absolute inset-x-0 bottom-0 p-14 text-white xl:p-20">

@@ -2,10 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarPlus } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
+import { PopOrnament } from "@/components/motion/PopOrnament";
 import { Reveal } from "@/components/ui/Reveal";
-import { Ornament } from "@/components/motion/Ornament";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
 import { downloadIcs, googleCalendarUrl } from "@/lib/calendar";
@@ -16,14 +15,15 @@ function Digit({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
       <div className="card-paper relative grid h-20 w-[4.4rem] place-items-center overflow-hidden rounded-2xl">
+        <span className="pointer-events-none absolute inset-1.5 rounded-xl border border-gold/20" aria-hidden />
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={value}
-            initial={{ y: "-60%", opacity: 0, filter: "blur(4px)" }}
-            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: "60%", opacity: 0, filter: "blur(4px)" }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="tabular font-display text-[calc(2.3rem*var(--heading-scale))] leading-none font-medium text-ink"
+            initial={{ y: "-55%", opacity: 0 }}
+            animate={{ y: "0%", opacity: 1 }}
+            exit={{ y: "55%", opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="tabular font-display text-[calc(2.3rem*var(--heading-scale))] leading-none font-medium text-ink will-change-transform"
           >
             {value}
           </motion.span>
@@ -59,10 +59,15 @@ export function Countdown() {
 
   return (
     <section id="countdown" className="relative isolate overflow-hidden px-6 py-24 text-center">
-      <div className="absolute inset-0 -z-10 opacity-[0.14]">
-        <Image src={config.photos.cover} alt="" fill sizes="480px" className="object-cover grayscale" />
-      </div>
-      <Ornament name="peonyBuds" origin="50% 100%" sway={3} duration={4.8} className="mx-auto w-14" sizes="80px" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 55% at 50% 48%, rgba(197, 160, 89, 0.1) 0%, transparent 72%)",
+        }}
+      />
+      <PopOrnament name="songketPediment" origin="50% 100%" sway={0.5} className="mx-auto w-60" sizes="260px" />
       <Reveal>
         <p className="t-eyebrow mt-4 text-gold">Menuju Hari Bahagia</p>
         <h2 className="t-h1 mt-3 text-ink">Save the Date</h2>

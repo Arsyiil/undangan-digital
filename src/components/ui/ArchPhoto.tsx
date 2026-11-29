@@ -9,29 +9,30 @@ interface ArchPhotoProps {
   /** Video mp4/webm opsional; tanpa suara, diputar berulang. */
   video?: string;
   className?: string;
-  /** Arah gerak perlahan foto. */
+  /** Arah gerak perlahan foto (dipertahankan untuk kompatibilitas API). */
   drift?: "left" | "right";
   /** Muat segera (untuk foto di layar pertama). */
   eager?: boolean;
 }
 
-/** Foto/video dalam bingkai lengkung bergaris ganda, dengan gerak perlahan. */
-export function ArchPhoto({ photo, alt, video, className = "", drift = "left", eager = false }: ArchPhotoProps) {
+/** Foto/video dalam bingkai lengkung Rumah Limas bergaris ganda, tenang saat di-scroll. */
+export function ArchPhoto({ photo, alt, video, className = "", eager = false }: ArchPhotoProps) {
   const reduce = useReducedMotion();
-  const dx = drift === "left" ? -3 : 3;
   const load = eager ? ({ loading: "eager", fetchPriority: "high" } as const) : {};
 
   return (
     <div
-      className={`arch frame-double relative aspect-[3/4] overflow-hidden bg-bg2 shadow-[0_30px_60px_-35px_rgba(0,0,0,0.55)] ${className}`}
+      className={`arch-limas frame-double relative aspect-[3/4] overflow-hidden border border-gold/35 bg-bg2 shadow-[0_24px_50px_-30px_rgba(61,43,31,0.45)] ${className}`}
     >
       {video ? (
         <video src={video} poster={photo} autoPlay muted loop playsInline className="absolute inset-0 size-full object-cover" />
       ) : (
         <motion.div
-          className="absolute -inset-[6%]"
-          animate={reduce ? undefined : { scale: [1.02, 1.1, 1.02], x: ["0%", `${dx}%`, "0%"] }}
-          transition={{ duration: 14, ease: "easeInOut", repeat: Infinity }}
+          className="absolute inset-0 will-change-transform"
+          initial={reduce ? false : { scale: 1.04 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <Image src={photo} alt={alt} fill sizes="320px" className="object-cover" {...load} />
         </motion.div>

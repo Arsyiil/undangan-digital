@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Gift as GiftIcon, ImagePlus, MapPin, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { BungaTanjungIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
@@ -122,7 +123,7 @@ export function Gift() {
   };
 
   return (
-    <section id="gift" className="textured relative bg-bg2 px-6 py-24">
+    <section id="gift" className="relative px-6 py-24">
       <SectionHeading
         eyebrow="Tanda Kasih"
         title="Wedding Gift"
@@ -136,12 +137,13 @@ export function Gift() {
             data-reveal
             className="dark-scope relative isolate overflow-hidden rounded-3xl bg-bg3 p-6 text-left shadow-[0_30px_50px_-30px_rgba(0,0,0,0.6)]"
           >
-            {/* Kilau kartu */}
+            {/* Kilau & segel songket pada amplop hadiah */}
+            <div className="songket-watermark pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden />
             <span className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-gold/20 blur-2xl" />
-            <span className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-gold/25" />
+            <span className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-gold/30" />
             <div className="relative flex items-start justify-between">
               <span className="grid h-8 w-11 place-items-center rounded-md bg-gradient-to-br from-gold/90 to-gold/50">
-                <span className="h-4 w-6 rounded-sm border border-black/20" />
+                <BungaTanjungIcon className="size-4 opacity-90" />
               </span>
               <span className="font-display text-xl font-semibold tracking-widest text-gold italic">{g.bankCode}</span>
             </div>

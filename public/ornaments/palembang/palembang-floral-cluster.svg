@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" fill="none">
+  <defs>
+    <radialGradient id="pfc-rose" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#BA6565"/>
+      <stop offset="55%" stop-color="#8C3939"/>
+      <stop offset="100%" stop-color="#692222"/>
+    </radialGradient>
+    <radialGradient id="pfc-blush" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FAF0EA"/>
+      <stop offset="58%" stop-color="#E5BFB7"/>
+      <stop offset="100%" stop-color="#C88E89"/>
+    </radialGradient>
+    <radialGradient id="pfc-jasmine" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F6EDE1"/>
+      <stop offset="100%" stop-color="#E3D0B6"/>
+    </radialGradient>
+    <linearGradient id="pfc-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#96A582"/>
+      <stop offset="100%" stop-color="#5C6C4D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle gold sulur wisps -->
+  <path d="M48 164 C32 132 34 94 56 64" stroke="#C5A059" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round"/>
+  <path d="M138 176 C172 180 206 164 226 138" stroke="#C5A059" stroke-width="0.95" stroke-opacity="0.65" stroke-linecap="round"/>
+
+  <!-- Olive-sage foliage -->
+  <g fill="url(#pfc-leaf)" fill-opacity="0.88">
+    <path d="M68 124 C44 98 42 68 58 46 C76 68 78 98 68 124 Z"/>
+    <path d="M84 114 C72 82 82 52 104 38 C114 66 104 94 84 114 Z" fill-opacity="0.78"/>
+    <path d="M116 146 C144 128 174 130 198 144 C172 160 140 160 116 146 Z"/>
+    <path d="M134 164 C164 158 192 168 212 184 C182 192 152 184 134 164 Z" fill-opacity="0.76"/>
+    <path d="M58 146 C34 148 18 164 16 184 C38 180 54 166 58 146 Z" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Dusty Burgundy Peony/Rose (main bloom) -->
+  <g transform="translate(96, 126)">
+    <circle cx="0" cy="0" r="34" fill="url(#pfc-rose)" fill-opacity="0.94"/>
+    <path d="M-26 -8 C-20 -28 6 -33 22 -18 C31 -5 24 20 5 28 C-14 30 -31 14 -26 -8 Z" fill="#7A2E2E" fill-opacity="0.72"/>
+    <path d="M-17 -11 C-6 -22 14 -19 19 -4 C19 11 5 20 -9 16 C-21 11 -22 -2 -17 -11 Z" fill="#9E4A4A" fill-opacity="0.84"/>
+    <path d="M-9 -6 C-2 -14 10 -11 11 0 C10 9 -1 12 -9 7 C-14 3 -12 -3 -9 -6 Z" fill="#BE6E6E" fill-opacity="0.88"/>
+    <path d="M-4 -2 C0 -5 5 -2 4 3 C2 5 -3 5 -4 1 Z" fill="#E9C6C0" fill-opacity="0.85"/>
+    <path d="M-16 -6 Q-2 -18 13 -7 M-12 10 Q3 18 16 6" stroke="#E6D5C1" stroke-width="0.7" stroke-opacity="0.48" stroke-linecap="round"/>
+  </g>
+
+  <!-- Blush Rose (secondary bloom) -->
+  <g transform="translate(154, 102)">
+    <circle cx="0" cy="0" r="24" fill="url(#pfc-blush)" fill-opacity="0.95"/>
+    <path d="M-18 -5 C-12 -20 8 -21 17 -8 C21 5 11 18 -4 18 C-16 15 -21 4 -18 -5 Z" fill="#DCB2AB" fill-opacity="0.75"/>
+    <path d="M-9 -4 C-4 -12 7 -10 10 -1 C9 8 -1 11 -8 6 C-12 3 -11 -1 -9 -4 Z" fill="#C4837D" fill-opacity="0.8"/>
+    <circle cx="0" cy="0" r="4" fill="#8A3B3B" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Melati Jasmine Cluster -->
+  <g transform="translate(64, 166)">
+    <g fill="url(#pfc-jasmine)" stroke="#C5A059" stroke-width="0.55" stroke-opacity="0.65">
+      <ellipse cx="0" cy="-11" rx="4.8" ry="8.5"/>
+      <ellipse cx="10.4" cy="-3.4" rx="4.8" ry="8.5" transform="rotate(72)"/>
+      <ellipse cx="6.4" cy="8.9" rx="4.8" ry="8.5" transform="rotate(144)"/>
+      <ellipse cx="-6.4" cy="8.9" rx="4.8" ry="8.5" transform="rotate(216)"/>
+      <ellipse cx="-10.4" cy="-3.4" rx="4.8" ry="8.5" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="3" fill="#C5A059"/>
+  </g>
+
+  <g transform="translate(128, 168) scale(0.82)">
+    <g fill="url(#pfc-jasmine)" stroke="#C5A059" stroke-width="0.55" stroke-opacity="0.65">
+      <ellipse cx="0" cy="-11" rx="4.8" ry="8.5"/>
+      <ellipse cx="10.4" cy="-3.4" rx="4.8" ry="8.5" transform="rotate(72)"/>
+      <ellipse cx="6.4" cy="8.9" rx="4.8" ry="8.5" transform="rotate(144)"/>
+      <ellipse cx="-6.4" cy="8.9" rx="4.8" ry="8.5" transform="rotate(216)"/>
+      <ellipse cx="-10.4" cy="-3.4" rx="4.8" ry="8.5" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.8" fill="#C5A059"/>
+  </g>
+
+  <!-- Gold buds -->
+  <circle cx="50" cy="60" r="2.5" fill="#C5A059" fill-opacity="0.8"/>
+  <circle cx="224" cy="140" r="2.2" fill="#C5A059" fill-opacity="0.75"/>
+</svg>

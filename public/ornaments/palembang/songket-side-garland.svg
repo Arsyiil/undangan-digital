@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 320" fill="none">
+  <defs>
+    <linearGradient id="ssg-gold" x1="0" y1="0" x2="140" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC17D"/>
+      <stop offset="55%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#9A7839"/>
+    </linearGradient>
+    <radialGradient id="ssg-burgundy" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#9E4A4A"/>
+      <stop offset="100%" stop-color="#7A2E2E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft champagne backdrop glow -->
+  <path d="M0 0 H148 C104 42 74 96 64 166 C56 226 36 276 0 308 Z" fill="#E6D5C1" fill-opacity="0.22"/>
+
+  <!-- Vertical Songket border lines + Pucuk Rebung teeth -->
+  <path d="M10 304 V22 C10 15 15 10 22 10 H164" stroke="url(#ssg-gold)" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M18 272 V26 C18 21 21 18 26 18 H142" stroke="url(#ssg-gold)" stroke-width="0.7" stroke-opacity="0.75" stroke-linecap="round"/>
+
+  <!-- Pucuk Rebung zigzag along inner edge -->
+  <path d="M18 54 L28 63 L18 72 L28 81 L18 90 L28 99 L18 108 L28 117 L18 126 L28 135 L18 144" stroke="url(#ssg-gold)" stroke-width="0.85" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <path d="M54 18 L63 28 L72 18 L81 28 L90 18 L99 28 L108 18 L117 28 L126 18" stroke="url(#ssg-gold)" stroke-width="0.85" stroke-opacity="0.75" stroke-linejoin="round"/>
+
+  <!-- Woven Songket Diamond Medallion (Bunga Cina) in corner -->
+  <g transform="translate(46, 46)">
+    <path d="M0 -24 L24 0 L0 24 L-24 0 Z" fill="#7A2E2E" fill-opacity="0.12" stroke="url(#ssg-gold)" stroke-width="1.1"/>
+    <path d="M0 -16 L16 0 L0 16 L-16 0 Z" fill="#FAF6F0" fill-opacity="0.85" stroke="url(#ssg-gold)" stroke-width="0.75"/>
+    <g fill="url(#ssg-gold)">
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(45)"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(90)"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(135)"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(180)"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(225)"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(270)"/>
+      <path d="M0 -13 Q2.8 -4.5 0 0 Q-2.8 -4.5 0 -13 Z" transform="rotate(315)"/>
+    </g>
+    <circle cx="0" cy="0" r="3" fill="url(#ssg-burgundy)"/>
+  </g>
+
+  <!-- Flowing Lakuer Sulur vines & Melati Jasmine buds -->
+  <path d="M46 72 C46 112 66 138 68 176 C69 198 54 214 42 204 C33 197 39 184 49 189" stroke="url(#ssg-gold)" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M72 46 C104 46 126 62 134 82 C139 95 128 106 118 99 C110 94 115 83 123 86" stroke="url(#ssg-gold)" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M48 148 C34 176 28 214 34 252" stroke="url(#ssg-gold)" stroke-width="0.9" stroke-opacity="0.75" stroke-linecap="round"/>
+
+  <!-- Songket Gold Leaves & Burgundy Buds -->
+  <g fill="url(#ssg-gold)" fill-opacity="0.55">
+    <path d="M54 102 C68 94 82 98 86 110 C72 114 60 110 54 102 Z"/>
+    <path d="M98 48 C108 38 122 38 128 48 C116 54 104 54 98 48 Z"/>
+    <path d="M42 228 C54 222 64 230 64 242 C52 242 44 236 42 228 Z"/>
+  </g>
+
+  <!-- Secondary Melati 5-petal gold/ivory star -->
+  <g transform="translate(64, 144) scale(0.85)">
+    <g fill="#FAF6F0" stroke="url(#ssg-gold)" stroke-width="0.8">
+      <ellipse cx="0" cy="-9" rx="3.8" ry="6.8"/>
+      <ellipse cx="8.5" cy="-2.8" rx="3.8" ry="6.8" transform="rotate(72)"/>
+      <ellipse cx="5.2" cy="7.2" rx="3.8" ry="6.8" transform="rotate(144)"/>
+      <ellipse cx="-5.2" cy="7.2" rx="3.8" ry="6.8" transform="rotate(216)"/>
+      <ellipse cx="-8.5" cy="-2.8" rx="3.8" ry="6.8" transform="rotate(288)"/>
+    </g>
+    <circle cx="0" cy="0" r="2.6" fill="#7A2E2E"/>
+  </g>
+
+  <!-- Tabur Songket gold diamonds & pearls -->
+  <path d="M94 74 L98 78 L94 82 L90 78 Z" fill="url(#ssg-gold)" fill-opacity="0.75"/>
+  <circle cx="34" cy="264" r="1.8" fill="url(#ssg-gold)" fill-opacity="0.7"/>
+  <circle cx="144" cy="28" r="1.6" fill="url(#ssg-gold)" fill-opacity="0.65"/>
+</svg>

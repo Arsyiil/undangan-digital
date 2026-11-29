@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CreamPage, PAGE_TEXTURE, type PageOrnamentVariant, type PageTone } from "@/components/motion/CreamPage";
 import { useWedding } from "@/context/WeddingContext";
 import { Closing } from "./Closing";
 import { Countdown } from "./Countdown";
@@ -22,13 +23,36 @@ import { WeddingFilter } from "./WeddingFilter";
 import { Wishes } from "./Wishes";
 
 /**
+ * Urutan halaman & warnanya. Ritme: krem → putih → merah; setiap pergantian warna diberi
+ * pita ukir emas (lihat CreamPage).
+ */
+const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornament: PageOrnamentVariant; medallion?: boolean }[] = [
+  { id: "hero", Section: Hero, tone: "cream", ornament: "cover", medallion: true },
+  { id: "couple", Section: Couple, tone: "white", ornament: "songket", medallion: true },
+  { id: "verse", Section: Verse, tone: "red", ornament: "minimal" },
+  { id: "story", Section: Story, tone: "cream", ornament: "songket" },
+  { id: "gallery", Section: Gallery, tone: "white", ornament: "minimal" },
+  { id: "footage", Section: Footage, tone: "red", ornament: "minimal" },
+  { id: "countdown", Section: Countdown, tone: "cream", ornament: "songket", medallion: true },
+  { id: "events", Section: Events, tone: "white", ornament: "songket" },
+  { id: "dresscode", Section: Dresscode, tone: "cream", ornament: "songket" },
+  { id: "rsvp", Section: Rsvp, tone: "white", ornament: "songket" },
+  { id: "livestream", Section: LiveStream, tone: "cream", ornament: "minimal" },
+  { id: "gift", Section: Gift, tone: "white", ornament: "songket", medallion: true },
+  { id: "filter", Section: WeddingFilter, tone: "cream", ornament: "minimal" },
+  { id: "wishes", Section: Wishes, tone: "white", ornament: "songket" },
+  { id: "closing", Section: Closing, tone: "red", ornament: "cover", medallion: true },
+];
+
+/**
  * Tata letak editorial: panel cover tetap di kiri (desktop) + kolom undangan
- * terpusat selebar ponsel. GSAP ScrollTrigger menangani staggered reveal
- * ([data-reveal]) dan parallax foto ([data-parallax]).
+ * terpusat selebar ponsel. GSAP ScrollTrigger menangani staggered reveal ([data-reveal])
+ * dan parallax halus latar ([data-bg-parallax], <= 12px).
  */
 export function InvitationContent() {
-  const { opened } = useWedding();
+  const { opened, backgroundStyle } = useWedding();
   const mainRef = useRef<HTMLElement>(null);
+  const isDarkBg = backgroundStyle === "songketMalam";
 
   useEffect(() => {
     const root = mainRef.current;
@@ -37,40 +61,90 @@ export function InvitationContent() {
     if (reduce) return;
 
     const ctx = gsap.context(() => {
-      // Kartu/foto [data-reveal]: "pop up" setiap kali masuk layar (dari atas
-      // maupun bawah), lalu disembunyikan lagi saat sudah keluar layar agar
-      // pop-nya terulang ketika seksi dibuka kembali.
-      const HIDDEN = { autoAlpha: 0, scale: 0.84, y: 36 };
+      // [data-reveal]: muncul sekali. Teks naik & menajam dari kabur; foto/video "meletup"
+      // (skala memantul). Hanya transform + opacity (+ blur ringan untuk teks).
       const items = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
-      gsap.set(items, { ...HIDDEN, force3D: true, transformOrigin: "50% 60%" });
-      const pop = (batch: Element[]) =>
-        gsap.to(batch, {
-          autoAlpha: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.9,
-          ease: "back.out(1.7)",
-          stagger: 0.09,
-          overwrite: true,
-        });
-      const hide = (batch: Element[]) => gsap.set(batch, { ...HIDDEN, overwrite: true });
-      ScrollTrigger.batch(items, {
+      const isMedia = (el: HTMLElement) => !!el.querySelector("img, video") || el.tagName === "IMG";
+      const media = items.filter(isMedia);
+      const text = items.filter((el) => !isMedia(el));
+      gsap.set(text, { autoAlpha: 0, y: 22, filter: "blur(6px)", force3D: true });
+      gsap.set(media, { autoAlpha: 0, scale: 0.86, y: 26, force3D: true, transformOrigin: "50% 70%" });
+
+      ScrollTrigger.batch(text, {
+        start: "top 90%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.85,
+            ease: "power3.out",
+            stagger: 0.08,
+            overwrite: true,
+            clearProps: "filter",
+          }),
+      });
+      ScrollTrigger.batch(media, {
         start: "top 92%",
-        end: "bottom 8%",
-        onEnter: pop,
-        onEnterBack: pop,
-        onLeave: hide,
-        onLeaveBack: hide,
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            autoAlpha: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "back.out(1.7)",
+            stagger: 0.09,
+            overwrite: true,
+          }),
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]", root).forEach((el) => {
+      // Transisi halaman (digerakkan gulir): isi halaman berikutnya naik & menjadi terang saat
+      // masuk, isi halaman yang lewat memudar & sedikit mengecil saat keluar dari atas layar.
+      gsap.utils.toArray<HTMLElement>("[data-page-in]", root).forEach((el, i) => {
+        if (i === 0) return; // halaman pembuka sudah terlihat
         gsap.fromTo(
           el,
-          { yPercent: -6 },
+          { autoAlpha: 0.25, y: 70, scale: 0.97 },
           {
-            yPercent: 6,
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
             ease: "none",
-            scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top 96%", end: "top 45%", scrub: 0.5 },
+          },
+        );
+      });
+      gsap.utils.toArray<HTMLElement>("[data-page-out]", root).forEach((el, i, all) => {
+        if (i === all.length - 1) return; // halaman penutup tidak memudar
+        gsap.fromTo(
+          el,
+          { autoAlpha: 1, y: 0, scale: 1 },
+          {
+            autoAlpha: 0,
+            y: -50,
+            scale: 0.96,
+            ease: "power1.in",
+            scrollTrigger: { trigger: el, start: "bottom 38%", end: "bottom top", scrub: 0.5 },
+          },
+        );
+      });
+
+      // Parallax sangat halus pada sapuan latar tiap halaman (hanya transform, <= 12px)
+      gsap.utils.toArray<HTMLElement>("[data-bg-parallax]", root).forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: -10 },
+          {
+            y: 10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.parentElement ?? el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.4,
+            },
           },
         );
       });
@@ -79,11 +153,15 @@ export function InvitationContent() {
     return () => ctx.revert();
   }, []);
 
-  // Hitung ulang posisi trigger setelah gerbang dibuka.
+  // Hitung ulang posisi trigger setelah gerbang selesai terbuka.
   useEffect(() => {
     if (!opened) return;
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 400);
-    return () => window.clearTimeout(id);
+    const t1 = window.setTimeout(() => ScrollTrigger.refresh(), 450);
+    const t2 = window.setTimeout(() => ScrollTrigger.refresh(), 1950);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, [opened]);
 
   return (
@@ -91,26 +169,25 @@ export function InvitationContent() {
       <DesktopCover />
       <main
         ref={mainRef}
-        className="relative mx-auto w-full max-w-[500px] overflow-x-clip bg-bg1 textured shadow-[0_0_80px_-20px_rgba(0,0,0,0.25)]"
+        className={`relative isolate mx-auto w-full max-w-[500px] overflow-x-clip bg-bg1 shadow-[0_0_80px_-25px_rgba(61,43,31,0.22)] ${isDarkBg ? "palembang-dark" : ""}`}
+        style={
+          isDarkBg
+            ? undefined
+            : { backgroundColor: PAGE_TEXTURE.cream.base, backgroundImage: `url(${PAGE_TEXTURE.cream.tile})`, backgroundSize: PAGE_TEXTURE.size }
+        }
       >
-        {/* Urutan mengikuti konsep template: cover → couple → quote → love story →
-            gallery → footage → save the date → event → dresscode & rundown → RSVP →
-            live streaming → wedding gift → filter → wedding wish → thank you */}
-        <Hero />
-        <Couple />
-        <Verse />
-        <Story />
-        <Gallery />
-        <Footage />
-        <Countdown />
-        <Events />
-        <Dresscode />
-        <Rsvp />
-        <LiveStream />
-        <Gift />
-        <WeddingFilter />
-        <Wishes />
-        <Closing />
+        {PAGES.map(({ id, Section, tone, ornament, medallion }, i) => (
+          <CreamPage
+            key={id}
+            tone={tone}
+            ornament={ornament}
+            medallion={medallion}
+            prev={PAGES[i - 1]?.tone}
+            active={i === 0 ? opened : undefined}
+          >
+            <Section />
+          </CreamPage>
+        ))}
       </main>
     </div>
   );

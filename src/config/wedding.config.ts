@@ -20,9 +20,14 @@ import { asset } from "@/lib/asset";
  * Tipe
  * ------------------------------------------------------------------------- */
 
-export type HeadingFontKey = "cormorantUpright";
-export type BodyFontKey = "ovo";
+export type HeadingFontKey = "cormorantGaramond";
+export type BodyFontKey = "lora";
 export type LetterCase = "normal" | "upper" | "lower";
+export type PalembangBackgroundKey =
+  | "songketGading"
+  | "limasKencana"
+  | "lakuerKesumba"
+  | "songketMalam";
 
 export interface SocialLink {
   platform: "instagram" | "tiktok" | "twitter" | "other";
@@ -149,6 +154,8 @@ export interface ThemeConfig {
   coverTitleCase: LetterCase;
   groomNameCase: LetterCase;
   brideNameCase: LetterCase;
+  /** Pilihan nuansa latar Adat Palembang (bisa diuji lewat ?bg=...). */
+  backgroundStyle?: PalembangBackgroundKey;
 }
 
 export interface WeddingConfig {
@@ -229,27 +236,29 @@ const unsplash = (id: string, w = 1200) =>
  * Tema bawaan
  * ------------------------------------------------------------------------- */
 
-// Palet konsep "Anselma": krem #F5F2E4 + merah tua #700F06 + coklat emas #8A643C.
-// Catatan pemetaan: latar merah tua template dipakai sebagai Background Tertiary
-// (seksi gelap), dan coklat #8A643C juga menjadi warna aksen (Text Tertiary).
+// Palet "Adat Palembang Minimalis" (spesifikasi desain):
+//   #FAF6F0 gading (kanvas)      #E6D5C1 sampanye (sapuan lembut)
+//   #7A2E2E burgundi kusam (aksen budaya, judul & nama, seksi gelap)
+//   #C5A059 emas antik (aksen logam)   #3D2B1F coklat espresso (teks isi, pengganti hitam)
 export const DEFAULT_THEME: ThemeConfig = {
-  bgPrimary: "#F5F2E4",
-  bgSecondary: "#FFFFFF",
-  bgTertiary: "#700F06",
-  textPrimary: "#700F06",
-  textSecondary: "#8A643C",
-  textTertiary: "#8A643C",
-  btnPrimaryBg: "#700F06",
-  btnPrimaryText: "#E8E1D1",
-  btnSecondaryBg: "#F5F2E4",
-  btnSecondaryText: "#700F06",
-  headingFont: "cormorantUpright",
-  bodyFont: "ovo",
+  bgPrimary: "#FAF6F0",
+  bgSecondary: "#FFFCF7",
+  bgTertiary: "#7A2E2E",
+  textPrimary: "#7A2E2E",
+  textSecondary: "#3D2B1F",
+  textTertiary: "#C5A059",
+  btnPrimaryBg: "#7A2E2E",
+  btnPrimaryText: "#FAF6F0",
+  btnSecondaryBg: "#FAF6F0",
+  btnSecondaryText: "#7A2E2E",
+  headingFont: "cormorantGaramond",
+  bodyFont: "lora",
   headingScale: 1,
   bodyScale: 1,
   coverTitleCase: "upper",
   groomNameCase: "normal",
   brideNameCase: "normal",
+  backgroundStyle: "songketGading",
 };
 
 /* ----------------------------------------------------------------------------
@@ -373,8 +382,8 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     bride: "",
   },
   photoFrameFlorals: {
-    peony: asset("/florals/floral-peony.webp"),
-    swag: asset("/florals/floral-swag.webp"),
+    peony: asset("/ornaments/palembang/palembang-floral-cluster.svg?v=1"),
+    swag: asset("/ornaments/palembang/palembang-floral-swag.svg?v=1"),
   },
   photos: {
     gate: asset("/images/gate-rumah-limas.webp"),
