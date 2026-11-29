@@ -6,10 +6,17 @@ Undangan pernikahan digital berbasis **Next.js 16 (App Router) · TypeScript · 
 
 ```bash
 npm run dev      # pengembangan → http://localhost:3000
-npm run build    # build produksi
-npm run start    # jalankan hasil build
+npm run build    # build statis → folder out/
+npm run preview:pages   # coba hasil build seperti GitHub Pages (build dulu dengan NEXT_PUBLIC_BASE_PATH=/undangan-digital)
 npm run lint
 ```
+
+## Online (GitHub Pages)
+
+Situs: **https://arsyiil.github.io/undangan-digital/** — tautan tamu: `…/undangan-digital/?to=Budi+Santoso`
+
+Setiap `git push` ke `main` otomatis dibangun & diterbitkan oleh `.github/workflows/deploy.yml`.
+Gambar di `/public` dipanggil lewat `asset("/...")` (`src/lib/asset.ts`) agar alamat /undangan-digital/ ikut terpasang.
 
 ## Nama tamu personal
 
