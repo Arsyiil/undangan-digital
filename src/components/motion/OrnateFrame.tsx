@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { FRAMES, type FrameKey } from "@/config/frames";
+import { walkInTarget, walkInTransition } from "@/lib/walkIn";
 
 /**
  * Bingkai ukir emas tradisional dengan foto/video/teks di dalam lubangnya.
@@ -21,6 +22,7 @@ export function OrnateFrame({
   active,
   delay = 0,
   fill,
+  walk,
   children,
   className = "",
 }: {
@@ -35,6 +37,8 @@ export function OrnateFrame({
   delay?: number;
   /** Warna isi lubang bila tanpa foto (kelas Tailwind), mis. "bg-bg2/70". */
   fill?: string;
+  /** Foto "berjalan" mendekat lalu memperbesar ke `origin` (posisi wajah, mis. "46% 33%") hingga skala `zoom`. */
+  walk?: { origin: string; zoom: number };
   /** Konten di dalam lubang (mis. teks ayat). */
   children?: ReactNode;
   className?: string;
@@ -74,6 +78,18 @@ export function OrnateFrame({
             {(photo || video) && (
               // Balik-ulang di lapisan sendiri: transform milik motion.div (zoom) akan menimpa style transform
               <div className="absolute inset-0" style={flip}>
+              {walk && !reduce ? (
+                // Kamera "berjalan" mendekat beberapa langkah lalu memperbesar ke wajah
+                <motion.div
+                  className="absolute inset-0 will-change-transform"
+                  style={{ transformOrigin: walk.origin }}
+                  initial={{ scale: 1 }}
+                  animate={on ? walkInTarget(walk.zoom) : { scale: 1 }}
+                  transition={walkInTransition(delay + 0.35)}
+                >
+                  {photo && <Image src={photo} alt={alt} fill sizes="360px" className="object-cover" {...load} />}
+                </motion.div>
+              ) : (
               <motion.div
                 className="absolute inset-0 will-change-transform"
                 initial={reduce ? false : { scale: 1.08 }}
@@ -86,6 +102,7 @@ export function OrnateFrame({
                   photo && <Image src={photo} alt={alt} fill sizes="360px" className="object-cover" {...load} />
                 )}
               </motion.div>
+              )}
               </div>
             )}
           </div>

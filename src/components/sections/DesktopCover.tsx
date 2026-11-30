@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useWedding } from "@/context/WeddingContext";
 import { Ornament } from "@/components/motion/Ornament";
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import { walkInTarget, walkInTransition } from "@/lib/walkIn";
 
 /** Panel kiri (desktop) — foto cover tetap dengan judul editorial besar. */
 export function DesktopCover() {
@@ -12,6 +13,7 @@ export function DesktopCover() {
   // Panel ini hanya tampil di layar lebar; di ponsel tidak dirender sama sekali
   // agar foto besarnya tidak ikut diunduh.
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const reduce = useReducedMotion();
   const date = new Intl.DateTimeFormat("id-ID", {
     weekday: "long",
     day: "numeric",
@@ -24,11 +26,13 @@ export function DesktopCover() {
 
   return (
     <aside className="dark-scope sticky top-0 hidden h-svh overflow-hidden bg-bg3 lg:block">
+      {/* Kamera "berjalan" beberapa langkah mendekati pasangan, lalu memperbesar ke wajah */}
       <motion.div
         className="absolute inset-0"
-        initial={{ scale: 1.12 }}
-        animate={{ scale: opened ? 1 : 1.12 }}
-        transition={{ duration: 8, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: "46% 14%" }}
+        initial={{ scale: 1 }}
+        animate={opened && !reduce ? walkInTarget(1.28) : { scale: 1 }}
+        transition={walkInTransition(0.5)}
       >
         <Image src={config.photos.cover} alt="Foto pasangan" fill sizes="60vw" className="object-cover" loading="eager" fetchPriority="high" />
       </motion.div>

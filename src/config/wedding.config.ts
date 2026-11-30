@@ -389,8 +389,8 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   },
   photos: {
     gate: asset("/images/gate-rumah-limas.webp"),
-    cover: unsplash("1537633552985-df8429e8048b", 1600),
-    groom: unsplash("1595407753234-0882f1e77954", 900),
+    cover: asset("/images/cover.webp?v=1"),
+    groom: asset("/images/groom.webp?v=1"),
     bride: asset("/images/bride.webp?v=1"),
   },
   gallery: [
