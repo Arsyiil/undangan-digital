@@ -61,14 +61,14 @@ export function InvitationContent() {
     if (reduce) return;
 
     const ctx = gsap.context(() => {
-      // [data-reveal]: muncul sekali. Teks naik & menajam dari kabur; foto/video "meletup"
-      // (skala memantul). Hanya transform + opacity (+ blur ringan untuk teks).
+      // [data-reveal]: muncul tenang sekali (0.95s–1.1s ease-out, jeda stagger 180ms).
+      // Hanya transform + opacity agar tidak mengaburkan teks inti.
       const items = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
       const isMedia = (el: HTMLElement) => !!el.querySelector("img, video") || el.tagName === "IMG";
       const media = items.filter(isMedia);
       const text = items.filter((el) => !isMedia(el));
-      gsap.set(text, { autoAlpha: 0, y: 22, filter: "blur(6px)", force3D: true });
-      gsap.set(media, { autoAlpha: 0, scale: 0.86, y: 26, force3D: true, transformOrigin: "50% 70%" });
+      gsap.set(text, { autoAlpha: 0, y: 14, force3D: true });
+      gsap.set(media, { autoAlpha: 0, scale: 0.94, y: 16, force3D: true, transformOrigin: "50% 70%" });
 
       ScrollTrigger.batch(text, {
         start: "top 90%",
@@ -77,12 +77,10 @@ export function InvitationContent() {
           gsap.to(batch, {
             autoAlpha: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 0.85,
+            duration: 0.95,
             ease: "power3.out",
-            stagger: 0.08,
+            stagger: 0.18,
             overwrite: true,
-            clearProps: "filter",
           }),
       });
       ScrollTrigger.batch(media, {
@@ -93,9 +91,9 @@ export function InvitationContent() {
             autoAlpha: 1,
             scale: 1,
             y: 0,
-            duration: 0.9,
-            ease: "back.out(1.7)",
-            stagger: 0.09,
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: 0.18,
             overwrite: true,
           }),
       });
@@ -183,6 +181,7 @@ export function InvitationContent() {
             ornament={ornament}
             medallion={medallion}
             prev={PAGES[i - 1]?.tone}
+            index={i}
             active={i === 0 ? opened : undefined}
           >
             <Section />

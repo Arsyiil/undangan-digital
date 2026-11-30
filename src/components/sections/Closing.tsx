@@ -29,9 +29,9 @@ export function Closing() {
   return (
     <section ref={sectionRef} id="thanks" className="relative overflow-hidden px-6 pt-48 pb-28 text-center">
       <div aria-hidden className="aurora" />
-      {/* Ornamen sudut Palembang selaras & simetris dengan Hero */}
-      <FlowerColumn className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
-      <FlowerColumn mirror delay={0.1} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
+      {/* Ornamen sudut bertahap (tepi/sudut atas) */}
+      <FlowerColumn delay={0.1} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
+      <FlowerColumn mirror delay={0.28} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 
       {/* Kelopak melati & kilau emas lembut yang jatuh perlahan */}
       {!reduce && inView && (
@@ -76,20 +76,20 @@ export function Closing() {
         <p className="t-serif-italic mt-6 text-xl text-gold">Wassalamualaikum Warahmatullahi Wabarakatuh</p>
       </Reveal>
 
-      {/* Mahkota Aesan Gede jatuh & memantul di atas monogram, bercahaya lilin hangat */}
-      <PopOrnament name="aesanCrown" from="above" sway={0.8} className="relative z-10 mx-auto mt-12 w-40" sizes="170px" />
+      {/* Mahkota Aesan Gede di atas monogram (cahaya lilin statis di belakangnya) */}
+      <PopOrnament name="aesanCrown" from="above" delay={0.22} sway={0.8} className="relative z-10 mx-auto mt-12 w-40" sizes="170px" />
       <div className="relative mx-auto -mt-4 size-32">
         <span
           aria-hidden
           className="pointer-events-none absolute -inset-6 rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(230, 196, 132, 0.32) 0%, rgba(197, 160, 89, 0.08) 45%, transparent 72%)",
+            background: "radial-gradient(circle, rgba(230, 196, 132, 0.3) 0%, rgba(197, 160, 89, 0.07) 45%, transparent 72%)",
           }}
         />
         <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="relative size-full text-ink" />
       </div>
 
-      <Reveal delay={0.1}>
+      <Reveal delay={0.18}>
         <p className="t-eyebrow mt-10 text-ink2">Kami yang berbahagia</p>
         <p className="t-h1 mt-3 text-ink">
           <span className="case-bride">{config.brideNickname}</span> <span className="t-script text-gold normal-case">&amp;</span>{" "}

@@ -17,8 +17,8 @@ export function Events() {
     <section id="events" className="relative px-6 py-24">
       <SectionHeading eyebrow="Waktu & Tempat" title="It's Wedding Day" subtitle="Dengan penuh sukacita, kami mengundang Anda pada:" />
 
-      {/* Rumah Limas cat air: tumbuh dari tanah dengan pantulan lembut */}
-      <PopOrnament name="rumahLimas" sway={0} className="mx-auto mt-8 w-[92%]" sizes="440px" />
+      {/* Jembatan Ampera cat air transparan: muncul tenang dengan ease-out */}
+      <PopOrnament name="amperaBridge" sway={0} className="mx-auto mt-8 w-[96%]" sizes="460px" />
 
       <div className="mt-8 space-y-8">
         {config.events.map((e, i) => (
@@ -37,7 +37,6 @@ export function Events() {
                   sizes="140px"
                 />
               </div>
-              <p className="t-label text-gold">Acara {String(i + 1).padStart(2, "0")}</p>
               <h3 className="t-h1 mt-2 text-ink">{e.name}</h3>
             </div>
 

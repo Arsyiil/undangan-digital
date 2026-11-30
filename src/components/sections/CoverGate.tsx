@@ -96,7 +96,7 @@ function Bloom({
   cover?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const hidden = { opacity: 0, scale: 0.92, y: 10 };
+  const hidden = { opacity: 0, scale: 0.94, y: 8 };
   const clampedSway = Math.min(Math.abs(sway), 1.4);
   const angleKeyframes = mirror ? [clampedSway, -clampedSway, clampedSway] : [-clampedSway, clampedSway, -clampedSway];
 
@@ -107,7 +107,7 @@ function Bloom({
       style={{ transformOrigin: origin }}
       initial={reduce ? false : hidden}
       animate={{ opacity: 0.95, scale: 1, y: 0 }}
-      transition={{ duration: 0.9, delay, ease: SOFT }}
+      transition={{ duration: 1.05, delay, ease: SOFT }}
     >
       <motion.div
         className="h-full w-full"
@@ -130,9 +130,9 @@ function Bloom({
 function FloralBlooms({ delay, left, right, bottom }: { delay: number; left: string; right: string; bottom: string }) {
   return (
     <>
-      <Bloom src={ART.floralBottom} cover origin="50% 100%" sway={0.6} duration={7.2} delay={delay} className={`bottom-0 ${bottom}`} />
-      <Bloom src={ART.floralCorner} origin="0% 100%" sway={1.3} duration={7.2} delay={delay + 0.12} className={left} />
-      <Bloom src={ART.floralCorner} mirror origin="100% 100%" sway={1.3} duration={7.2} delay={delay + 0.12} className={right} />
+      <Bloom src={ART.floralCorner} origin="0% 100%" sway={1.2} duration={7.2} delay={delay} className={left} />
+      <Bloom src={ART.floralCorner} mirror origin="100% 100%" sway={1.2} duration={7.2} delay={delay + 0.22} className={right} />
+      <Bloom src={ART.floralBottom} cover origin="50% 100%" sway={0.6} duration={7.2} delay={delay + 0.44} className={`bottom-0 ${bottom}`} />
     </>
   );
 }

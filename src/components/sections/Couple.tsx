@@ -1,5 +1,6 @@
 "use client";
 
+import { FlipReveal } from "@/components/motion/FlipReveal";
 import { OrnateFrame } from "@/components/motion/OrnateFrame";
 import { BungaTanjungIcon, InstagramIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -29,8 +30,21 @@ function Person({
 }) {
   return (
     <div className="flex flex-col items-center text-center">
-      {/* Potret di bingkai oval emas bermahkota; buket bunga di kiri (pria) / kanan (wanita) */}
-      <OrnateFrame frame="ovalFloral" photo={photo} video={video} alt={fullName} mirror={align === "right"} className="mt-2 w-[68%] max-w-[16.5rem]" />
+      {/* Potret di bingkai oval emas bermahkota; buket bunga di kiri (pria) / kanan (wanita).
+          Mula-mula terlihat sisi belakangnya (beludru merah berinisial emas), lalu berbalik ke kanan. */}
+      <FlipReveal
+        className="mt-2 w-[68%] max-w-[16.5rem]"
+        back={
+          <OrnateFrame frame="ovalFloral" mirror={align === "right"} fill="bg-[radial-gradient(ellipse_at_50%_40%,#8a3a36_0%,#5a1d1a_70%)]" className="w-full">
+            <div className="flex size-full flex-col items-center justify-center gap-[2cqw]">
+              <span className="t-script leading-none text-gold" style={{ fontSize: "46cqw" }}>{nickname.charAt(0)}</span>
+              <BungaTanjungIcon className="size-[12cqw] opacity-80" />
+            </div>
+          </OrnateFrame>
+        }
+      >
+        <OrnateFrame frame="ovalFloral" photo={photo} video={video} alt={fullName} mirror={align === "right"} className="w-full" />
+      </FlipReveal>
       <Reveal className="mt-6">
         <p className="t-eyebrow text-gold">{role}</p>
       </Reveal>

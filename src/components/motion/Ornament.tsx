@@ -74,7 +74,7 @@ export function Ornament({
       initial={reduce ? false : hidden}
       animate={on || reduce ? { opacity: 1, scale: 1, y: 0 } : hidden}
       transition={{
-        duration: 0.85,
+        duration: 1.0,
         delay,
         ease: BLOOM_EASE,
       }}

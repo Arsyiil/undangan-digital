@@ -11,9 +11,8 @@ import { useWedding } from "@/context/WeddingContext";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Cover undangan Palembang: mahkota monogram Aesan Gede → "Wedding Invitation" →
- * nama mempelai → foto dalam lengkung Rumah Limas berhias mawar burgundi & melati →
- * tanggal di antara motif pucuk rebung.
+ * Cover undangan Palembang: teks inti (nama mempelai & tanggal) langsung terbaca jelas,
+ * sementara ornamen sudut/tepi muncul bertahap (150–300ms stagger, 0.9–1.25s ease-out).
  */
 export function Hero() {
   const { config, opened } = useWedding();
@@ -23,55 +22,55 @@ export function Hero() {
   const fmt = (o: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("id-ID", { ...o, timeZone: "Asia/Jakarta" }).format(d);
 
-  const reveal = (delay: number, y = 14) =>
+  const reveal = (delay: number, y = 10) =>
     reduce
       ? {}
       : {
           initial: { opacity: 0, y },
           animate: active ? { opacity: 1, y: 0 } : { opacity: 0, y },
-          transition: { duration: 0.85, ease: EASE, delay },
+          transition: { duration: 0.9, ease: EASE, delay },
         };
 
   return (
     <section id="home" className="relative flex min-h-svh flex-col items-center overflow-hidden px-6 pt-16 pb-10 text-center">
-      {/* Cahaya aurora burgundi-emas yang bergerak pelan di belakang nama (neo-adat.css) */}
+      {/* Lapisan cahaya lembut (statis di balik teks inti agar nama & tanggal langsung terbaca) */}
       <div aria-hidden className="aurora" />
-      {/* Lengkung emas sulur Palembang + mawar burgundi & melati di kedua sudut atas, selaras & simetris */}
-      <FlowerColumn active={active} delay={0.35} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
-      <FlowerColumn mirror active={active} delay={0.35} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
+      {/* Lapisan 1 (tepi/sudut): kolom bunga sudut kiri & kanan */}
+      <FlowerColumn active={active} delay={0.15} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
+      <FlowerColumn mirror active={active} delay={0.15} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 
-      {/* Mahkota Aesan Gede emas "jatuh" lalu memantul di atas monogram */}
-      <PopOrnament name="aesanCrown" active={active} delay={0.4} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />
+      {/* Lapisan 2 (+220ms): Mahkota Aesan Gede di atas monogram */}
+      <PopOrnament name="aesanCrown" active={active} delay={0.37} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />
       <motion.div
         className="relative -mt-3 size-24"
-        initial={reduce ? false : { opacity: 0, scale: 0.92 }}
-        animate={active || reduce ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
-        transition={{ duration: 1, ease: EASE, delay: 0.45 }}
+        initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+        animate={active || reduce ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.12 }}
       >
         <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="absolute inset-2 text-ink" />
       </motion.div>
 
-      <motion.p className="t-eyebrow mt-3 text-gold" {...reveal(0.55, -8)}>
+      <motion.p className="t-eyebrow mt-3 text-gold" {...reveal(0.14, -6)}>
         Wedding Invitation
       </motion.p>
 
       <h1 className="t-display mt-3 text-ink">
-        <motion.span className="case-bride gold-shimmer inline-block" {...reveal(0.65)}>
+        <motion.span className="case-bride gold-shimmer inline-block" {...reveal(0.18)}>
           {config.brideNickname}
         </motion.span>{" "}
-        <motion.span className="t-script gold-shimmer-gold inline-block px-1 text-gold normal-case" {...reveal(0.72)}>
+        <motion.span className="t-script gold-shimmer-gold inline-block px-1 text-gold normal-case" {...reveal(0.22)}>
           &amp;
         </motion.span>{" "}
-        <motion.span className="case-groom gold-shimmer inline-block" {...reveal(0.79)}>
+        <motion.span className="case-groom gold-shimmer inline-block" {...reveal(0.26)}>
           {config.groomNickname}
         </motion.span>
       </h1>
 
-      <motion.p className="t-serif-italic mt-3 text-lg text-ink2" {...reveal(0.88, 10)}>
+      <motion.p className="t-serif-italic mt-3 text-lg text-ink2" {...reveal(0.32, 8)}>
         {config.hashtag}
       </motion.p>
 
-      {/* Foto cover di dalam pintu ukir Rumah Limas bermahkota + untaian bunga sabit di kakinya */}
+      {/* Bingkai pintu ukir Rumah Limas -> disusul kuntum/untaian bunga sabit (+250ms) */}
       <div className="relative mt-6 flex w-[88%] max-w-[21rem] flex-col items-center">
         <OrnateFrame
           frame="limasCarved"
@@ -79,13 +78,13 @@ export function Hero() {
           alt={`${config.brideNickname} & ${config.groomNickname}`}
           eager
           active={active}
-          delay={0.7}
+          delay={0.42}
           className="w-full"
         />
         <PopOrnament
           name="floralCrescent"
           active={active}
-          delay={1.25}
+          delay={0.67}
           origin="50% 20%"
           sway={0.9}
           eager
@@ -94,8 +93,8 @@ export function Hero() {
         />
       </div>
 
-      {/* Tanggal di antara dua garis emas pucuk rebung */}
-      <motion.div className="mt-8 flex flex-col items-center gap-3" {...reveal(0.98, 12)}>
+      {/* Tanggal langsung terbaca tenang */}
+      <motion.div className="mt-8 flex flex-col items-center gap-3" {...reveal(0.38, 10)}>
         <div className="hairline w-44" aria-hidden />
         <div className="tabular flex items-center gap-4 text-ink2">
           <span className="t-eyebrow">{fmt({ weekday: "long" })}</span>
@@ -115,7 +114,7 @@ export function Hero() {
         className="mt-auto flex flex-col items-center gap-1 pt-9 text-ink2"
         initial={reduce ? false : { opacity: 0 }}
         animate={active || reduce ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ delay: 1.35, duration: 0.8 }}
+        transition={{ delay: 0.9, duration: 0.9, ease: EASE }}
         aria-label="Gulir ke bawah"
       >
         <span className="t-eyebrow">Scroll</span>

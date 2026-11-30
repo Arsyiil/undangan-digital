@@ -1,44 +1,100 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Play } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { Maximize2, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useMusic } from "@/components/audio/MusicProvider";
 import { Ornament } from "@/components/motion/Ornament";
-import Image from "next/image";
 import { GildedFrame } from "@/components/ui/GildedFrame";
-import { Modal } from "@/components/ui/Modal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
 
-/** Ubah tautan YouTube biasa menjadi URL embed; null jika bukan YouTube. */
+/** Ubah tautan YouTube biasa menjadi URL embed yang langsung berputar tanpa suara; null jika bukan YouTube. */
 function youtubeEmbed(url: string) {
   const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
-  return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1` : null;
+  return m
+    ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&playsinline=1&rel=0&modestbranding=1`
+    : null;
 }
 
+/**
+ * Video pre-wedding lanskap (16:9) dalam bingkai emas yang berputar sendiri tanpa diklik.
+ * Peramban hanya mengizinkan putar-otomatis tanpa suara, jadi video mulai senyap; tombol
+ * suara menyalakannya (dan menjeda musik latar). Video hanya berputar saat terlihat di layar.
+ */
 export function Footage() {
   const { config } = useWedding();
   const { playing, toggle } = useMusic();
-  const [open, setOpen] = useState(false);
-  const resumeMusic = useRef(false);
   const f = config.footage;
   const yt = youtubeEmbed(f.videoUrl);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+  // true bila musik latar kita jeda demi suara video, agar bisa dilanjutkan lagi
+  const pausedMusic = useRef(false);
+  const music = useRef({ playing, toggle });
+  useEffect(() => {
+    music.current = { playing, toggle };
+  }, [playing, toggle]);
 
-  const openVideo = () => {
-    // Jeda musik latar agar suara video terdengar jelas.
-    resumeMusic.current = playing;
-    if (playing) toggle();
-    setOpen(true);
+  const restoreMusic = () => {
+    if (pausedMusic.current && !music.current.playing) music.current.toggle();
+    pausedMusic.current = false;
   };
 
-  const close = useCallback(() => {
-    setOpen(false);
-    if (resumeMusic.current) {
-      resumeMusic.current = false;
-      toggle();
+  // Putar saat ≥35% video terlihat, jeda (dan senyapkan) saat digulir menjauh.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          void v.play().catch(() => {});
+        } else {
+          v.pause();
+          if (!v.muted) {
+            v.muted = true;
+            setMuted(true);
+            restoreMusic();
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !v.muted;
+    v.muted = next;
+    setMuted(next);
+    if (next) {
+      restoreMusic();
+    } else {
+      if (music.current.playing) {
+        pausedMusic.current = true;
+        music.current.toggle();
+      }
+      // Bila peramban menolak suara, kembali senyap tetapi tetap berputar (jangan sampai membeku).
+      void v.play().catch(() => {
+        v.muted = true;
+        setMuted(true);
+        restoreMusic();
+        void v.play().catch(() => {});
+      });
     }
-  }, [toggle]);
+  };
+
+  const fullscreen = () => {
+    const v = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    if (!v) return;
+    if (v.requestFullscreen) void v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+    else v.webkitEnterFullscreen?.(); // iPhone
+  };
+
+  const btn =
+    "grid size-10 place-items-center rounded-full border border-[rgba(255,241,205,0.55)] bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65 active:scale-95";
 
   return (
     <section id="footage" className="relative overflow-hidden px-6 py-28">
@@ -61,47 +117,42 @@ export function Footage() {
       />
       <SectionHeading eyebrow="The Pre-Wedding" title={f.title} subtitle={f.subtitle} />
 
-      {/* Satu video dalam bingkai emas besar berpaku permata; poster membesar pelan saat disentuh */}
-      <motion.button
-        type="button"
-        data-reveal
-        onClick={openVideo}
-        whileHover="hover"
-        whileTap={{ scale: 0.985 }}
-        className="group relative mx-auto mt-12 block w-full max-w-[25rem]"
-        aria-label="Putar video"
-      >
-        <GildedFrame shape="rect" className="aspect-[4/5] w-full">
-          <motion.div className="absolute inset-0" variants={{ hover: { scale: 1.06 } }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>
-            <Image src={f.poster} alt={f.title} fill sizes="(max-width: 500px) 90vw, 400px" className="object-cover" />
-          </motion.div>
-          <span className="absolute inset-0 bg-black/25 transition group-hover:bg-black/15" />
-          <span className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 to-transparent" />
-          <span className="absolute inset-0 grid place-items-center">
-            <span className="relative grid size-16 place-items-center rounded-full bg-white/90 text-black shadow-2xl">
-              <span className="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2s]" />
-              <Play className="relative size-6 translate-x-0.5 fill-current" />
-            </span>
-          </span>
-          <span className="t-eyebrow absolute inset-x-0 bottom-7 text-center text-[0.7rem] text-white/90">Putar Video</span>
-        </GildedFrame>
-      </motion.button>
-
-      <Modal open={open} onClose={close} label="Video footage" className="max-w-3xl">
-        <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-2xl">
+      <div data-reveal className="mx-auto mt-12 w-full max-w-3xl">
+        <GildedFrame shape="rect" className="aspect-video w-full">
           {yt ? (
             <iframe
               src={yt}
               title={f.title}
-              className="size-full"
+              className="absolute inset-0 size-full"
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
             />
           ) : (
-            <video src={f.videoUrl} poster={f.poster} controls autoPlay playsInline className="size-full object-contain" />
+            <>
+              <video
+                ref={videoRef}
+                src={f.videoUrl}
+                poster={f.poster}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={f.title}
+                className="absolute inset-0 size-full bg-black object-cover"
+              />
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+              <div className="absolute right-4 bottom-4 flex gap-2">
+                <button type="button" onClick={toggleSound} className={btn} aria-label={muted ? "Nyalakan suara" : "Matikan suara"}>
+                  {muted ? <VolumeX className="size-4.5" /> : <Volume2 className="size-4.5" />}
+                </button>
+                <button type="button" onClick={fullscreen} className={btn} aria-label="Layar penuh">
+                  <Maximize2 className="size-4" />
+                </button>
+              </div>
+            </>
           )}
-        </div>
-      </Modal>
+        </GildedFrame>
+      </div>
     </section>
   );
 }

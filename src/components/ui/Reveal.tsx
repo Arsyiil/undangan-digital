@@ -17,14 +17,14 @@ interface RevealProps {
 
 /** Transisi editorial halus (hanya transform & opacity, ramah GPU). */
 export const popTransition = (delay = 0): Transition => ({
-  duration: 0.78,
+  duration: 0.95,
   ease: EASE_OUT,
   delay,
 });
 
 /**
  * Reveal berbasis Framer Motion (hanya transform + opacity, tanpa filter blur).
- * Berjalan sekali saat masuk layar (once: true) agar scroll naik-turun terasa tenang dan mulus.
+ * Berjalan sekali saat masuk layar (once: true) dengan durasi tenang 0.95s ease-out.
  */
 export function Reveal({ children, className = "", delay = 0, y = 14, mask = false, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
@@ -39,7 +39,7 @@ export function Reveal({ children, className = "", delay = 0, y = 14, mask = fal
           className="block will-change-transform"
           initial={reduce ? false : { y: "100%", opacity: 0 }}
           animate={maskInView || reduce ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-          transition={{ duration: 0.85, ease: EASE_OUT, delay }}
+          transition={{ duration: 1.05, ease: EASE_OUT, delay }}
         >
           {children}
         </motion.span>

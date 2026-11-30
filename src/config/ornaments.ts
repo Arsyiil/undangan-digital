@@ -37,6 +37,8 @@ export const ORN = {
   songketPediment: { src: asset("/ornaments/palembang/songket-pediment.webp?v=2"), w: 700, h: 326 },
   /** Rumah Limas cat air (ilustrasi tempat acara). */
   rumahLimas: { src: asset("/ornaments/palembang/rumah-limas-watercolor.webp?v=2"), w: 900, h: 647 },
+  /** Jembatan Ampera cat air transparan (menggantikan rumahLimas di seksi acara). */
+  amperaBridge: { src: asset("/ornaments/palembang/ampera-bridge-watercolor.webp?v=2"), w: 900, h: 441 },
   sprigPink: { src: asset("/ornaments/sprig-pink.webp?v=3"), w: 131, h: 170 },
   flowersPink: { src: asset("/ornaments/flowers-pink.webp?v=3"), w: 112, h: 124 },
   peonyBuds: { src: asset("/ornaments/peony-buds.webp?v=3"), w: 89, h: 112 },

@@ -207,6 +207,8 @@ export interface WeddingConfig {
   /** Bingkai bunga bergerak di sekitar foto. Isi null untuk mematikan. */
   photoFrameFlorals: PhotoFrameFlorals | null;
   gallery: GalleryItem[];
+  /** Video singkat "Save the Date" (opsional), diputar di seksi Save the Date. */
+  saveTheDateVideo?: { videoUrl: string; poster: string };
   footage: Footage;
   weddingFilter: WeddingFilter;
   liveStream: LiveStream;
@@ -389,7 +391,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     gate: asset("/images/gate-rumah-limas.webp"),
     cover: unsplash("1537633552985-df8429e8048b", 1600),
     groom: unsplash("1595407753234-0882f1e77954", 900),
-    bride: unsplash("1529636798458-92182e662485", 900),
+    bride: asset("/images/bride.webp?v=1"),
   },
   gallery: [
     { id: "g1", caption: "Langkah pertama", url: unsplash("1465495976277-4387d4b0b4c6") },
@@ -402,12 +404,17 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     { id: "g8", caption: "Meja untuk kita", url: unsplash("1530023367847-a683933f4172") },
     { id: "g9", caption: "Pulang", url: unsplash("1460978812857-470ed1c77af0") },
   ],
+  saveTheDateVideo: {
+    videoUrl: asset("/video/save-the-date-ampera.mp4?v=1"),
+    poster: asset("/images/save-the-date-ampera-poster.webp?v=1"),
+  },
   footage: {
     title: "Our Footage",
     subtitle: "Sepenggal cerita yang kami abadikan sebelum hari bahagia.",
-    // Ganti dengan video pre-wedding Anda (mp4/webm) atau tautan YouTube.
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
-    poster: unsplash("1591604466107-ec97de577aff", 1400),
+    // Reels pre-wedding (dikompres ke 720p ±27 MB). Bisa juga diganti tautan YouTube.
+    videoUrl: asset("/video/prewedding.mp4?v=1"),
+    // Sampul: bingkai detik ke-10 (busana adat Palembang), 16:9 mengikuti video lanskap
+    poster: asset("/images/prewedding-poster-wide.webp?v=1"),
     clips: [
       { id: "c1", caption: "Behind the scene", url: unsplash("1515934751635-c81c6bc9a2d8", 700) },
       { id: "c2", caption: "Golden hour", url: unsplash("1550005809-91ad75fb315f", 700) },

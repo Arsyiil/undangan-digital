@@ -63,18 +63,19 @@ export function OrnateFrame({
       ref={ref}
       className={`relative ${className}`}
       style={{ aspectRatio: `${f.w} / ${f.h}` }}
-      initial={reduce ? false : { opacity: 0, scale: 0.9, y: 18 }}
-      animate={on || reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.9, y: 18 }}
-      transition={{ type: "spring", stiffness: 150, damping: 17, delay, opacity: { duration: 0.6, delay } }}
+      initial={reduce ? false : { opacity: 0, scale: 0.95, y: 12 }}
+      animate={on || reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
+      transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Isi lubang: dipotong bentuk lubang (dibalik ganda saat mirror agar foto tetap lurus) */}
       {(photo || video || fill) && (
         <div className="absolute overflow-hidden" style={holeBox}>
           <div className={`absolute inset-0 ${fill ?? ""}`} style={{ ...maskStyle, ...flip }}>
             {(photo || video) && (
+              // Balik-ulang di lapisan sendiri: transform milik motion.div (zoom) akan menimpa style transform
+              <div className="absolute inset-0" style={flip}>
               <motion.div
                 className="absolute inset-0 will-change-transform"
-                style={flip}
                 initial={reduce ? false : { scale: 1.08 }}
                 animate={on || reduce ? { scale: 1 } : { scale: 1.08 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: delay + 0.1 }}
@@ -85,6 +86,7 @@ export function OrnateFrame({
                   photo && <Image src={photo} alt={alt} fill sizes="360px" className="object-cover" {...load} />
                 )}
               </motion.div>
+              </div>
             )}
           </div>
         </div>
