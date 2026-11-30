@@ -35,9 +35,10 @@ export function Hero() {
     <section id="home" className="relative flex min-h-svh flex-col items-center overflow-hidden px-6 pt-16 pb-10 text-center">
       {/* Lapisan cahaya lembut (statis di balik teks inti agar nama & tanggal langsung terbaca) */}
       <div aria-hidden className="aurora" />
-      {/* Lapisan 1 (tepi/sudut): kolom bunga sudut kiri & kanan */}
-      <FlowerColumn active={active} delay={0.15} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
-      <FlowerColumn mirror active={active} delay={0.15} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
+      {/* Lapisan 1 (tepi/sudut): kolom bunga sudut kiri & kanan — muncul membesar (pop up) dari sudut,
+          tepat saat pintu gerbang selesai terbelah (~2 dtk) agar efeknya terlihat */}
+      <FlowerColumn effect="pop" active={active} delay={1.9} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
+      <FlowerColumn effect="pop" mirror active={active} delay={2.1} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 
       {/* Lapisan 2 (+220ms): Mahkota Aesan Gede di atas monogram */}
       <PopOrnament name="aesanCrown" active={active} delay={0.37} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />
@@ -85,9 +86,10 @@ export function Hero() {
         <PopOrnament
           name="floralCrescent"
           active={active}
-          delay={0.67}
+          delay={1.4}
           origin="50% 20%"
           sway={0.9}
+          pop
           eager
           className="relative z-10 -mt-[30%] w-[108%]"
           sizes="380px"

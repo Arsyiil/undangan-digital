@@ -43,7 +43,7 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="relative px-4 py-24">
-      <SectionHeading eyebrow="Galeri" title="Portraits of Us" subtitle="Potongan cerita yang ingin kami bagikan." />
+      <SectionHeading eyebrow="Galeri" title="Portraits of Us" subtitle="Foto pre-wedding kami, potongan cerita yang ingin kami bagikan." />
 
       {/* Potret dalam bingkai emas lengkung, berdiri melingkar & berputar pelan */}
       <div className="-mx-4 mt-10 overflow-hidden">

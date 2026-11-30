@@ -24,7 +24,6 @@ const ART = {
   // Satu ilustrasi rumah limas untuk ponsel & desktop.
   house: asset("/images/rumah-limas-cover.webp"),
   floralCorner: asset("/images/floral_corner_crimson.webp"),
-  floralBottom: asset("/images/floral_bottom_crimson.webp"),
 };
 
 const stagger: Variants = {
@@ -127,12 +126,11 @@ function Bloom({
   );
 }
 
-function FloralBlooms({ delay, left, right, bottom }: { delay: number; left: string; right: string; bottom: string }) {
+function FloralBlooms({ delay, left, right }: { delay: number; left: string; right: string }) {
   return (
     <>
       <Bloom src={ART.floralCorner} origin="0% 100%" sway={1.2} duration={7.2} delay={delay} className={left} />
       <Bloom src={ART.floralCorner} mirror origin="100% 100%" sway={1.2} duration={7.2} delay={delay + 0.22} className={right} />
-      <Bloom src={ART.floralBottom} cover origin="50% 100%" sway={0.6} duration={7.2} delay={delay + 0.44} className={`bottom-0 ${bottom}`} />
     </>
   );
 }
@@ -223,7 +221,7 @@ function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?
           </motion.p>
         </motion.section>
 
-        <FloralBlooms delay={0.6} left="bottom-16 -left-4 h-32 w-32" right="bottom-16 -right-4 h-32 w-32" bottom="inset-x-0 h-24 w-full" />
+        <FloralBlooms delay={0.6} left="bottom-16 -left-4 h-32 w-32" right="bottom-16 -right-4 h-32 w-32" />
       </motion.div>
 
       {/* ---------- Desktop ---------- */}
@@ -274,7 +272,6 @@ function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?
           delay={0.8}
           left="bottom-0 -left-4 h-56 w-56"
           right="bottom-0 -right-4 h-56 w-56"
-          bottom="left-1/2 h-28 w-full max-w-2xl -translate-x-1/2"
         />
       </motion.div>
     </div>

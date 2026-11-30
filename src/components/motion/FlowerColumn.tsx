@@ -15,11 +15,14 @@ export function FlowerColumn({
   mirror = false,
   active,
   delay = 0,
+  effect = "grow",
   className,
 }: {
   mirror?: boolean;
   active?: boolean;
   delay?: number;
+  /** "grow": tumbuh dari atas; "pop": muncul membesar dari sudut (pudar + memantul). Keduanya lalu bergoyang pelan. */
+  effect?: "grow" | "pop";
   className: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -29,7 +32,12 @@ export function FlowerColumn({
   const col = ORN.sideLeft;
   const side = mirror ? -1 : 1;
   const origin = mirror ? "100% 0%" : "0% 0%";
-  const hidden = { clipPath: "inset(0% 0% 100% 0%)", opacity: 0, scaleY: 0.94 };
+  const pop = effect === "pop";
+  const hidden = pop ? { opacity: 0, scale: 0.55 } : { clipPath: "inset(0% 0% 100% 0%)", opacity: 0, scaleY: 0.94 };
+  const shown = pop ? { opacity: 1, scale: 1 } : { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scaleY: 1 };
+  const enter = pop
+    ? { opacity: { duration: 0.6, delay, ease: CALM_EASE }, scale: { type: "spring" as const, stiffness: 170, damping: 13, delay } }
+    : { duration: 1.25, delay, ease: CALM_EASE };
 
   return (
     <div
@@ -44,8 +52,8 @@ export function FlowerColumn({
       <motion.div
         style={{ transformOrigin: origin }}
         initial={reduce ? false : hidden}
-        animate={on || reduce ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scaleY: 1 } : hidden}
-        transition={{ duration: 1.25, delay, ease: CALM_EASE }}
+        animate={on || reduce ? shown : hidden}
+        transition={enter}
       >
         <motion.div
           style={{ transformOrigin: origin }}

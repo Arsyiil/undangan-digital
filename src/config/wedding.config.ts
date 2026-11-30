@@ -278,7 +278,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     url: "https://instagram.com/",
   },
   brideNickname: "Caessa",
-  brideFullName: "Apt. Caessa Fretila Permata",
+  brideFullName: "Apt. Caessa Fretila Permata, S.Farm",
   brideParents: "Putri dari Bapak Fiter Afriadi & Ibu Jamilah",
   brideSocial: {
     platform: "instagram",

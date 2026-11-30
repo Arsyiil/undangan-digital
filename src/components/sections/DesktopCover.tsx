@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useWedding } from "@/context/WeddingContext";
 import { Ornament } from "@/components/motion/Ornament";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { walkInTarget, walkInTransition } from "@/lib/walkIn";
+import { zoomInTarget, zoomInTransition } from "@/lib/zoomIn";
 
 /** Panel kiri (desktop) — foto cover tetap dengan judul editorial besar. */
 export function DesktopCover() {
@@ -26,13 +26,13 @@ export function DesktopCover() {
 
   return (
     <aside className="dark-scope sticky top-0 hidden h-svh overflow-hidden bg-bg3 lg:block">
-      {/* Kamera "berjalan" beberapa langkah mendekati pasangan, lalu memperbesar ke wajah */}
+      {/* Foto memperbesar perlahan ke wajah pasangan */}
       <motion.div
         className="absolute inset-0"
         style={{ transformOrigin: "46% 14%" }}
         initial={{ scale: 1 }}
-        animate={opened && !reduce ? walkInTarget(1.28) : { scale: 1 }}
-        transition={walkInTransition(0.5)}
+        animate={opened && !reduce ? zoomInTarget(1.28) : { scale: 1 }}
+        transition={zoomInTransition(0.5)}
       >
         <Image src={config.photos.cover} alt="Foto pasangan" fill sizes="60vw" className="object-cover" loading="eager" fetchPriority="high" />
       </motion.div>

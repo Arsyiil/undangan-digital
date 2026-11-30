@@ -21,6 +21,7 @@ export function PopOrnament({
   sway = 1.0,
   sizes = "360px",
   eager = false,
+  pop = false,
 }: {
   name: OrnamentKey;
   className: string;
@@ -31,13 +32,18 @@ export function PopOrnament({
   sway?: number;
   sizes?: string;
   eager?: boolean;
+  /** Muncul membesar dari kecil dengan sedikit pantulan (pop up) alih-alih geser pelan. */
+  pop?: boolean;
 }) {
   const o = ORN[name];
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   const reduce = useReducedMotion();
   const on = (active ?? true) && inView;
-  const hidden = { opacity: 0, scale: 0.92, y: from === "above" ? -14 : 14 };
+  const hidden = pop ? { opacity: 0, scale: 0.55, y: 0 } : { opacity: 0, scale: 0.92, y: from === "above" ? -14 : 14 };
+  const enter = pop
+    ? { opacity: { duration: 0.6, delay, ease: CALM_EASE }, scale: { type: "spring" as const, stiffness: 170, damping: 13, delay } }
+    : { duration: 1.05, delay, ease: CALM_EASE };
   const load = eager ? ({ loading: "eager" } as const) : {};
 
   return (
@@ -48,7 +54,7 @@ export function PopOrnament({
       style={{ transformOrigin: origin }}
       initial={reduce ? false : hidden}
       animate={on || reduce ? { opacity: 1, scale: 1, y: 0 } : hidden}
-      transition={{ duration: 1.05, delay, ease: CALM_EASE }}
+      transition={enter}
     >
       <motion.div
         style={{ transformOrigin: origin }}
