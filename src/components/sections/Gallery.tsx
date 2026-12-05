@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Carousel3D } from "@/components/motion/Carousel3D";
 import { Modal } from "@/components/ui/Modal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -41,8 +41,30 @@ export function Gallery() {
 
   const current = index === null ? null : photos[index];
 
+  // Pramuat semua thumbnail (±1 MB) saat galeri mendekati layar, agar slide yang berputar
+  // ke depan tidak tampil kosong sesaat menunggu unduhan.
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        io.disconnect();
+        photos.forEach((p) => {
+          const img = new window.Image();
+          img.decoding = "async";
+          img.src = p.thumb ?? p.url;
+        });
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [photos]);
+
   return (
-    <section id="gallery" className="relative px-4 py-24">
+    <section ref={sectionRef} id="gallery" className="relative px-4 py-24">
       <SectionHeading eyebrow="Galeri" title="Portraits of Us" subtitle="Foto pre-wedding kami, potongan cerita yang ingin kami bagikan." />
 
       {/* Potret dalam bingkai emas lengkung, berdiri melingkar & berputar pelan */}

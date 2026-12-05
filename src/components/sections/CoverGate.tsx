@@ -14,11 +14,12 @@ import { asset } from "@/lib/asset";
  * Warna & huruf mengikuti tema undangan ini (config.theme), tombolnya tombol bawaan tema.
  */
 
-const LUXE = [0.76, 0, 0.24, 1] as const;
+/** Kurva buka gerbang: mulai lembut, melaju stabil, lalu melambat panjang (tanpa sentakan di tengah). */
+const LUXE = [0.6, 0.04, 0.28, 1] as const;
 const SOFT = [0.22, 1, 0.36, 1] as const;
 
 /** Urutan buka (detik): garis cahaya → sampul terbelah → lapisan memudar. */
-const T = { split: 0.3, splitDur: 1.75, end: 2.05 };
+const T = { split: 0.3, splitDur: 2.0, end: 2.3 };
 
 const ART = {
   // Satu ilustrasi rumah limas untuk ponsel & desktop.
@@ -289,11 +290,17 @@ function Half({ side, children }: { side: "left" | "right"; children: ReactNode 
         clipPath: left ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)",
         transformOrigin: left ? "left center" : "right center",
       }}
-      initial={{ x: 0, rotateY: 0 }}
+      initial={{ x: 0, rotateY: 0, opacity: 1 }}
       exit={{
         x: left ? "-52%" : "52%",
-        rotateY: left ? 16 : -16,
-        transition: { duration: T.splitDur, delay: T.split, ease: LUXE },
+        rotateY: left ? 12 : -12,
+        // Menipis di akhir agar tidak ada potongan saat sampul hilang
+        opacity: [1, 1, 0],
+        transition: {
+          x: { duration: T.splitDur, delay: T.split, ease: LUXE },
+          rotateY: { duration: T.splitDur, delay: T.split, ease: LUXE },
+          opacity: { duration: T.splitDur, delay: T.split, times: [0, 0.65, 1], ease: "easeIn" },
+        },
       }}
     >
       {children}
@@ -329,7 +336,7 @@ export function CoverGate({ onOpen }: { onOpen: () => void }) {
           data-lenis-prevent
           className="fixed inset-0 z-[70] overflow-x-hidden overflow-y-auto"
           style={{ perspective: "1600px" }}
-          exit={reduce ? { opacity: 0, transition: { duration: 0.4 } } : { opacity: 0, transition: { delay: T.end, duration: 0.5 } }}
+          exit={reduce ? { opacity: 0, transition: { duration: 0.4 } } : { opacity: 0, transition: { delay: T.end - 0.3, duration: 0.5, ease: "easeOut" } }}
         >
           {/* Cahaya keemasan dari celah tengah */}
           <motion.div
@@ -340,7 +347,7 @@ export function CoverGate({ onOpen }: { onOpen: () => void }) {
                 "radial-gradient(ellipse 45% 65% at 50% 50%, rgba(255,240,205,0.95) 0%, rgba(254,207,143,0.5) 35%, transparent 72%)",
             }}
             initial={{ opacity: 0 }}
-            exit={reduce ? undefined : { opacity: [0, 1, 0.4], scaleX: [0.15, 1, 1.5], transition: { duration: 1.8, delay: T.split - 0.1, times: [0, 0.4, 1] } }}
+            exit={reduce ? undefined : { opacity: [0, 1, 0], scaleX: [0.15, 1, 1.6], transition: { duration: 2.1, delay: T.split - 0.1, times: [0, 0.35, 1], ease: "easeInOut" } }}
           />
 
           <div className="grid">

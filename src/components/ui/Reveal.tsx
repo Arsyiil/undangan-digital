@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useReducedMotion, type Transition } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +19,7 @@ interface RevealProps {
   /** Urutan kemunculan (otomatis menambah delay index * STAGGER_STEP). */
   index?: number;
   y?: number;
-  /** Ambang visibilitas viewport (0..1) untuk pemicu scroll. */
+  /** Geser titik mulai muncul sedikit lebih tinggi (0..1). */
   amount?: number;
   /** Efek "tirai" — judul muncul halus dari balik mask. */
   mask?: boolean;
@@ -33,9 +33,14 @@ export const popTransition = (delay = 0): Transition => ({
   delay,
 });
 
+/** Jarak gulir (persen tinggi layar) dari teks mulai muncul sampai terlihat penuh. */
+const SCROLL_SPAN = 14;
+
 /**
- * Reveal berbasis Framer Motion (hanya transform + opacity, tanpa filter blur).
- * Berjalan sekali saat masuk layar (once: true) dengan durasi tenang 0.95s ease-out.
+ * Reveal yang mengikuti gulir: teks naik dari bawah sambil menebal (fade in) seiring posisinya
+ * bergerak dari tepi bawah layar ke atas, dan kembali memudar bila digulir balik.
+ * Hanya transform + opacity (ramah GPU), dihaluskan pegas agar tidak tersendat.
+ * `index`/`delay` menggeser titik mulai sedikit agar teks berurutan muncul bergantian.
  */
 export function Reveal({
   children,
@@ -49,19 +54,32 @@ export function Reveal({
 }: RevealProps) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
-  const maskRef = useRef<HTMLSpanElement>(null);
-  const maskInView = useInView(maskRef, { once: true, amount: Math.max(amount, 0.2) });
-  const totalDelay = delay + index * STAGGER_STEP;
+  const ref = useRef<HTMLElement>(null);
+  // Titik mulai: tepi bawah layar, digeser sedikit per urutan (maks. 4% layar) agar tetap sigap
+  const shift = Math.min(4, (index + delay / STAGGER_STEP) * 1.2 + amount * 4);
+  const start = 100 - shift;
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: [`start ${start}%`, `start ${start - SCROLL_SPAN}%`],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 320, damping: 36, restDelta: 0.001 });
+  const lift = Math.max(y, 22);
+  const translate = useTransform(progress, [0, 1], [lift, 0]);
+  const maskTranslate = useTransform(progress, [0, 1], ["100%", "0%"]);
+
+  if (reduce) {
+    // Tetap pasang ref (useScroll membutuhkan elemen target), tanpa animasi
+    return (
+      <span ref={ref} className={`block ${className}`}>
+        {children}
+      </span>
+    );
+  }
 
   if (mask) {
     return (
-      <span ref={maskRef} className={`block overflow-hidden pb-[0.08em] ${className}`}>
-        <motion.span
-          className="block will-change-transform"
-          initial={reduce ? false : { y: "100%", opacity: 0 }}
-          animate={maskInView || reduce ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-          transition={{ duration: 1.05, ease: EASE_OUT, delay: totalDelay }}
-        >
+      <span ref={ref} className={`block overflow-hidden pb-[0.08em] ${className}`}>
+        <motion.span className="block will-change-transform" style={{ y: maskTranslate, opacity: progress }}>
           {children}
         </motion.span>
       </span>
@@ -70,11 +88,10 @@ export function Reveal({
 
   return (
     <Comp
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
       className={`will-change-transform ${className}`}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount }}
-      transition={popTransition(totalDelay)}
+      style={{ y: translate, opacity: progress }}
     >
       {children}
     </Comp>

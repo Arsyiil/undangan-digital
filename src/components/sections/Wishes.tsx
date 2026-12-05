@@ -55,7 +55,7 @@ export function Wishes() {
 
   return (
     <section id="wishes" className="relative px-6 py-24">
-      <SectionHeading eyebrow="Ucapan & Doa" title="Wedding Wish" subtitle="Kirimkan doa dan ucapan terbaik untuk kami." />
+      <SectionHeading eyebrow="Ucapan & Doa" title="Wedding Wishes" subtitle="Kirimkan doa dan ucapan terbaik untuk kami." />
 
       <div className="tabular mt-8 grid grid-cols-2 gap-3 text-center">
         <Reveal index={0} y={14} className="card-paper rounded-2xl py-4">
@@ -144,7 +144,7 @@ export function Wishes() {
         <Reveal className="mt-6 text-center">
           <button type="button" className="btn btn-ghost" onClick={() => setVisible((v) => v + PAGE)}>
             <MessageCircleHeart className="size-4" />
-            Show More Comments ({wishes.length - visible})
+            Show More Wishes ({wishes.length - visible})
           </button>
         </Reveal>
       ) : (

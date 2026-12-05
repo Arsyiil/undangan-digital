@@ -28,7 +28,6 @@ export function Closing() {
 
   return (
     <section ref={sectionRef} id="thanks" className="relative overflow-hidden px-6 pt-48 pb-28 text-center">
-      <div aria-hidden className="aurora" />
       {/* Ornamen sudut bertahap (tepi/sudut atas) */}
       <FlowerColumn delay={0.1} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
       <FlowerColumn mirror delay={0.28} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
@@ -68,7 +67,7 @@ export function Closing() {
       )}
 
       <Reveal index={0}>
-        <p className="t-eyebrow text-gold">With Love &amp; Gratitude</p>
+        <p className="t-eyebrow text-gold">Dengan Penuh Syukur</p>
       </Reveal>
       <h2 className="t-display mt-4 text-ink">
         <Reveal mask index={1}>
@@ -82,16 +81,9 @@ export function Closing() {
         <p className="t-serif-italic mt-6 text-xl text-gold">Wassalamualaikum Warahmatullahi Wabarakatuh</p>
       </Reveal>
 
-      {/* Mahkota Aesan Gede di atas monogram (cahaya lilin statis di belakangnya) */}
+      {/* Mahkota Aesan Gede di atas monogram */}
       <PopOrnament name="aesanCrown" from="above" delay={0.22} sway={0.8} className="relative z-10 mx-auto mt-12 w-40" sizes="170px" />
       <div className="relative mx-auto -mt-4 size-32">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -inset-6 rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(230, 196, 132, 0.3) 0%, rgba(197, 160, 89, 0.07) 45%, transparent 72%)",
-          }}
-        />
         <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="relative size-full text-ink" />
       </div>
 

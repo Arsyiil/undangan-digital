@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { BungaTanjungIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StoryFrame } from "@/components/ui/StoryFrame";
 import { useWedding } from "@/context/WeddingContext";
 
 export function Story() {
@@ -17,7 +18,7 @@ export function Story() {
     <section id="story" className="relative px-6 py-24">
       <SectionHeading eyebrow="Kisah Kami" title="Our Story" subtitle="Setiap langkah kecil yang membawa kami ke hari ini." />
 
-      <ol ref={listRef} className="relative mt-14 space-y-12 pl-10">
+      <ol ref={listRef} className="relative mt-14 space-y-16 pl-10">
         {/* Garis waktu yang "menggambar" diri seiring scroll */}
         <span className="absolute top-2 bottom-2 left-[11px] w-px bg-gold/20" aria-hidden />
         <motion.span
@@ -35,6 +36,7 @@ export function Story() {
             <Reveal index={0}>
               <p className="t-eyebrow text-gold">{s.dateLabel}</p>
             </Reveal>
+            {s.photo && <StoryFrame photo={s.photo} alt={s.title} className="mt-4 mb-5 w-[84%] max-w-[17rem]" />}
             <h3 className="t-h3 mt-2 text-ink">
               <Reveal mask index={1}>{s.title}</Reveal>
             </h3>

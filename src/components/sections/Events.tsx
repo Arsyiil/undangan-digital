@@ -16,7 +16,7 @@ export function Events() {
 
   return (
     <section id="events" className="relative px-6 py-24">
-      <SectionHeading eyebrow="Waktu & Tempat" title="It's Wedding Day" subtitle="Dengan penuh sukacita, kami mengundang Anda pada:" />
+      <SectionHeading eyebrow="Waktu & Tempat" title="The Wedding Day" subtitle="Dengan penuh sukacita, kami mengundang Anda pada:" />
 
       {/* Jembatan Ampera cat air hidup: mengambang tenang, pijar lentera, & riak Sungai Musi */}
       <AmperaBridgeMotion className="mx-auto mt-8 w-[96%]" sizes="460px" />

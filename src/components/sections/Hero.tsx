@@ -9,6 +9,8 @@ import { Monogram } from "@/components/ui/icons";
 import { useWedding } from "@/context/WeddingContext";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** Isi cover mulai muncul saat pintu gerbang mulai terbuka (bukan tersembunyi di baliknya). */
+const OPEN = 0.7;
 
 /**
  * Cover undangan Palembang: teks inti (nama mempelai & tanggal) langsung terbaca jelas,
@@ -28,25 +30,33 @@ export function Hero() {
       : {
           initial: { opacity: 0, y },
           animate: active ? { opacity: 1, y: 0 } : { opacity: 0, y },
-          transition: { duration: 0.9, ease: EASE, delay },
+          transition: { duration: 1.0, ease: EASE, delay: delay + OPEN },
         };
 
   return (
-    <section id="home" className="relative flex min-h-svh flex-col items-center overflow-hidden px-6 pt-16 pb-10 text-center">
+    <motion.section
+      id="home"
+      className="relative flex min-h-svh flex-col items-center overflow-hidden px-6 pt-16 pb-10 text-center"
+      // Seperti kamera mundur pelan saat gerbang terbuka
+      style={{ transformOrigin: "50% 35%" }}
+      initial={reduce ? false : { scale: 1.06 }}
+      animate={active || reduce ? { scale: 1 } : { scale: 1.06 }}
+      transition={{ duration: 2.6, delay: 0.3, ease: [0.25, 0.1, 0.2, 1] }}
+    >
       {/* Lapisan cahaya lembut (statis di balik teks inti agar nama & tanggal langsung terbaca) */}
       <div aria-hidden className="aurora" />
       {/* Lapisan 1 (tepi/sudut): kolom bunga sudut kiri & kanan — muncul membesar (pop up) dari sudut,
-          tepat saat pintu gerbang selesai terbelah (~2 dtk) agar efeknya terlihat */}
-      <FlowerColumn effect="pop" active={active} delay={1.9} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
-      <FlowerColumn effect="pop" mirror active={active} delay={2.1} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
+          tepat saat pintu gerbang selesai terbelah (~2,3 dtk) agar efeknya terlihat */}
+      <FlowerColumn effect="pop" active={active} delay={2.1} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
+      <FlowerColumn effect="pop" mirror active={active} delay={2.3} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 
       {/* Lapisan 2 (+220ms): Mahkota Aesan Gede di atas monogram */}
-      <PopOrnament name="aesanCrown" active={active} delay={0.37} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />
+      <PopOrnament name="aesanCrown" active={active} delay={0.37 + OPEN} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />
       <motion.div
         className="relative -mt-3 size-24"
         initial={reduce ? false : { opacity: 0, scale: 0.95 }}
         animate={active || reduce ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.12 }}
+        transition={{ duration: 1.0, ease: EASE, delay: 0.12 + OPEN }}
       >
         <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="absolute inset-2 text-ink" />
       </motion.div>
@@ -80,13 +90,13 @@ export function Hero() {
           walk={{ origin: "46% 33%", zoom: 1.55 }}
           eager
           active={active}
-          delay={0.42}
+          delay={0.42 + OPEN}
           className="w-full"
         />
         <PopOrnament
           name="floralCrescent"
           active={active}
-          delay={1.4}
+          delay={1.4 + OPEN}
           origin="50% 20%"
           sway={0.9}
           pop
@@ -125,7 +135,7 @@ export function Hero() {
         className="mt-auto flex flex-col items-center gap-1 pt-9 text-ink2"
         initial={reduce ? false : { opacity: 0 }}
         animate={active || reduce ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ delay: 1.32, duration: 0.9, ease: EASE }}
+        transition={{ delay: 1.32 + OPEN, duration: 0.9, ease: EASE }}
         aria-label="Gulir ke bawah"
       >
         <span className="t-eyebrow">Scroll</span>
@@ -133,6 +143,6 @@ export function Hero() {
           <ChevronDown className="size-4 text-gold" />
         </motion.span>
       </motion.a>
-    </section>
+    </motion.section>
   );
 }

@@ -59,29 +59,24 @@ export function InvitationContent() {
     if (reduce) return;
 
     const ctx = gsap.context(() => {
-      // [data-reveal]: muncul tenang sekali (0.95s–1.1s ease-out, jeda stagger 180ms).
+      // [data-reveal]: teks mengikuti gulir; media (foto/video) muncul tenang sekali.
       // Hanya transform + opacity agar tidak mengaburkan teks inti.
       const items = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
       const isMedia = (el: HTMLElement) => !!el.querySelector("img, video") || el.tagName === "IMG";
       const media = items.filter(isMedia);
       const text = items.filter((el) => !isMedia(el));
-      gsap.set(text, { autoAlpha: 0, y: 14, force3D: true });
-      gsap.set(media, { autoAlpha: 0, scale: 0.94, y: 16, force3D: true, transformOrigin: "50% 70%" });
+      // Teks [data-reveal]: naik dari bawah & menebal mengikuti gulir (scrub), mundur bila digulir balik
+      text.forEach((el) =>
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 100%", end: "top 86%", scrub: 0.3 } },
+        ),
+      );
+      // Lewati daftar kosong agar GSAP tidak memperingatkan "target not found"
+      if (media.length) gsap.set(media, { autoAlpha: 0, scale: 0.94, y: 16, force3D: true, transformOrigin: "50% 70%" });
 
-      ScrollTrigger.batch(text, {
-        start: "top 90%",
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.95,
-            ease: "power3.out",
-            stagger: 0.18,
-            overwrite: true,
-          }),
-      });
-      ScrollTrigger.batch(media, {
+      if (media.length) ScrollTrigger.batch(media, {
         start: "top 92%",
         once: true,
         onEnter: (batch) =>
@@ -96,36 +91,22 @@ export function InvitationContent() {
           }),
       });
 
-      // Transisi halaman (digerakkan gulir): isi halaman berikutnya naik & menjadi terang saat
-      // masuk, isi halaman yang lewat memudar & sedikit mengecil saat keluar dari atas layar.
+      // Transisi halaman (digerakkan gulir): isi halaman berikutnya naik pelan saat masuk.
       gsap.utils.toArray<HTMLElement>("[data-page-in]", root).forEach((el, i) => {
         if (i === 0) return; // halaman pembuka sudah terlihat
         gsap.fromTo(
           el,
-          { autoAlpha: 0.25, y: 70, scale: 0.97 },
+          // Tanpa meredupkan isi: teks sudah punya efek muncul sendiri (lihat Reveal)
+          { y: 40, scale: 0.985 },
           {
-            autoAlpha: 1,
             y: 0,
             scale: 1,
             ease: "none",
-            scrollTrigger: { trigger: el.parentElement ?? el, start: "top 96%", end: "top 45%", scrub: 0.5 },
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top 100%", end: "top 55%", scrub: 0.4 },
           },
         );
       });
-      gsap.utils.toArray<HTMLElement>("[data-page-out]", root).forEach((el, i, all) => {
-        if (i === all.length - 1) return; // halaman penutup tidak memudar
-        gsap.fromTo(
-          el,
-          { autoAlpha: 1, y: 0, scale: 1 },
-          {
-            autoAlpha: 0,
-            y: -50,
-            scale: 0.96,
-            ease: "power1.in",
-            scrollTrigger: { trigger: el, start: "bottom 38%", end: "bottom top", scrub: 0.5 },
-          },
-        );
-      });
+      // (Efek memudar & mengecil saat halaman lewat sengaja dihapus: gulir terasa lebih tenang.)
 
       // Parallax sangat halus pada sapuan latar tiap halaman (hanya transform, <= 12px)
       gsap.utils.toArray<HTMLElement>("[data-bg-parallax]", root).forEach((el) => {
@@ -146,7 +127,20 @@ export function InvitationContent() {
       });
     }, root);
 
-    return () => ctx.revert();
+    // Tinggi halaman berubah (foto/huruf selesai dimuat, galeri, dll.) → hitung ulang posisi pemicu,
+    // agar efek memudar tidak terpicu di posisi lama (halaman tampak kosong).
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    ro.observe(root);
+
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
   }, []);
 
   // Hitung ulang posisi trigger setelah gerbang selesai terbuka.

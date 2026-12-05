@@ -113,6 +113,7 @@ export function OrnateFrame({
                 )}
               </motion.div>
               )}
+              <span className="photo-film" aria-hidden />
               </div>
             )}
           </div>

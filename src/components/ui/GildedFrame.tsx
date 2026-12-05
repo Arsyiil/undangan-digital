@@ -7,7 +7,7 @@ import type { CSSProperties, ReactNode } from "react";
  *  - shape "arch": puncak melengkung penuh seperti jendela Rumah Limas
  *  - shape "rect": persegi bersudut lembut dengan paku permata emas di keempat sudut
  */
-const GOLD =
+export const GOLD =
   "linear-gradient(135deg, #8a6424 0%, #f6e2a4 18%, #b98b3c 34%, #fff3cc 50%, #a97c31 66%, #f0d38c 82%, #7d5a1f 100%)";
 
 export function GildedFrame({
@@ -34,7 +34,7 @@ export function GildedFrame({
         <div className={`relative size-full overflow-hidden ${r[2]}`}>
           {children}
           {/* garis rambut terang di dalam foto */}
-          <span aria-hidden className={`pointer-events-none absolute inset-[7px] border border-[rgba(255,241,205,0.55)] ${r[2]}`} />
+          <span aria-hidden className={`pointer-events-none absolute inset-[7px] z-[2] border border-[rgba(255,241,205,0.55)] ${r[2]}`} />
         </div>
       </div>
       {shape === "rect" &&

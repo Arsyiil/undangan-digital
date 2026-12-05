@@ -115,7 +115,7 @@ export function Footage() {
         className="absolute top-6 right-4 w-16 opacity-60"
         sizes="80px"
       />
-      <SectionHeading eyebrow="The Pre-Wedding" title={f.title} subtitle={f.subtitle} />
+      <SectionHeading eyebrow="Video Kenangan" title={f.title} subtitle={f.subtitle} />
 
       <div data-reveal className="mx-auto mt-12 w-full max-w-3xl">
         <GildedFrame shape="rect" className="aspect-video w-full">

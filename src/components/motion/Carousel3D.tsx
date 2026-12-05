@@ -114,8 +114,9 @@ function Slot({
         <motion.div className="absolute inset-y-0 -inset-x-[12%]" style={{ x: photoX }}>
           <Image src={slide.src} alt={slide.caption} fill sizes="280px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         </motion.div>
-        <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-        <span className="absolute bottom-4 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition group-hover:scale-110">
+        <span className="photo-film" aria-hidden />
+        <span className="absolute inset-x-0 bottom-0 z-[2] h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+        <span className="absolute bottom-4 left-1/2 z-[3] grid size-8 -translate-x-1/2 place-items-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition group-hover:scale-110">
           <Expand className="size-3.5" />
         </span>
       </GildedFrame>
