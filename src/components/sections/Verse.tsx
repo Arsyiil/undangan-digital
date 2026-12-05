@@ -37,11 +37,13 @@ export function Verse() {
                 <span className="hairline w-8" />
               </div>
             </Reveal>
-            <Reveal delay={TEXT_AT + 0.1} y={14}>
+            <Reveal delay={TEXT_AT} index={1} y={14}>
               <blockquote className="t-serif-italic mt-2 text-[6.1cqw] leading-[1.42] text-ink">“{config.verseText}”</blockquote>
             </Reveal>
-            <Reveal delay={TEXT_AT + 0.2} y={10}>
+            <Reveal delay={TEXT_AT} index={2} y={8}>
               <div className="hairline mx-auto mt-3 w-16" />
+            </Reveal>
+            <Reveal delay={TEXT_AT} index={3} y={10}>
               <p className="t-eyebrow mt-2 text-[3.6cqw] text-gold">{config.verseSource}</p>
             </Reveal>
           </div>

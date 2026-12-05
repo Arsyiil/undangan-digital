@@ -15,7 +15,6 @@ import { Footage } from "./Footage";
 import { Gallery } from "./Gallery";
 import { Gift } from "./Gift";
 import { Hero } from "./Hero";
-import { LiveStream } from "./LiveStream";
 import { Rsvp } from "./Rsvp";
 import { Story } from "./Story";
 import { Verse } from "./Verse";
@@ -37,10 +36,9 @@ const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornam
   { id: "events", Section: Events, tone: "white", ornament: "songket" },
   { id: "dresscode", Section: Dresscode, tone: "cream", ornament: "songket" },
   { id: "rsvp", Section: Rsvp, tone: "white", ornament: "songket" },
-  { id: "livestream", Section: LiveStream, tone: "cream", ornament: "minimal" },
-  { id: "gift", Section: Gift, tone: "white", ornament: "songket", medallion: true },
-  { id: "filter", Section: WeddingFilter, tone: "cream", ornament: "minimal" },
-  { id: "wishes", Section: Wishes, tone: "white", ornament: "songket" },
+  { id: "gift", Section: Gift, tone: "cream", ornament: "songket", medallion: true },
+  { id: "filter", Section: WeddingFilter, tone: "white", ornament: "minimal" },
+  { id: "wishes", Section: Wishes, tone: "cream", ornament: "songket" },
   { id: "closing", Section: Closing, tone: "red", ornament: "cover", medallion: true },
 ];
 

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Gift as GiftIcon, ImagePlus, MapPin, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { BungaTanjungIcon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
@@ -131,10 +132,11 @@ export function Gift() {
       />
 
       <div className="mt-10 space-y-4">
-        {config.gifts.map((g) => (
-          <div
+        {config.gifts.map((g, i) => (
+          <Reveal
             key={g.id}
-            data-reveal
+            index={i}
+            y={18}
             className="dark-scope relative isolate overflow-hidden rounded-3xl bg-bg3 p-6 text-left shadow-[0_30px_50px_-30px_rgba(0,0,0,0.6)]"
           >
             {/* Kilau & segel songket pada amplop hadiah */}
@@ -145,41 +147,59 @@ export function Gift() {
               <span className="grid h-8 w-11 place-items-center rounded-md bg-gradient-to-br from-gold/90 to-gold/50">
                 <BungaTanjungIcon className="size-4 opacity-90" />
               </span>
-              <span className="font-display text-xl font-semibold tracking-widest text-gold italic">{g.bankCode}</span>
+              <Reveal index={0} delay={0.08} y={8}>
+                <span className="font-display text-xl font-semibold tracking-widest text-gold italic">{g.bankCode}</span>
+              </Reveal>
             </div>
-            <p className="tabular on-dark relative mt-6 font-display text-[calc(1.6rem*var(--heading-scale))] tracking-[0.12em]">
-              {g.accountNumber.replace(/(\d{4})(?=\d)/g, "$1 ")}
-            </p>
+            <Reveal index={1} delay={0.08} y={10}>
+              <p className="tabular on-dark relative mt-6 font-display text-[calc(1.6rem*var(--heading-scale))] tracking-[0.12em]">
+                {g.accountNumber.replace(/(\d{4})(?=\d)/g, "$1 ")}
+              </p>
+            </Reveal>
             <div className="relative mt-4 flex items-end justify-between gap-3">
               <div>
-                <p className="t-eyebrow text-gold/80">a.n.</p>
-                <p className="t-body on-dark font-medium">{g.accountHolder}</p>
-                <p className="t-small on-dark opacity-60">{g.bankName}</p>
+                <Reveal index={2} delay={0.08} y={8}>
+                  <p className="t-eyebrow text-gold/80">a.n.</p>
+                </Reveal>
+                <Reveal index={3} delay={0.08} y={8}>
+                  <p className="t-body on-dark font-medium">{g.accountHolder}</p>
+                </Reveal>
+                <Reveal index={4} delay={0.08} y={8}>
+                  <p className="t-small on-dark opacity-60">{g.bankName}</p>
+                </Reveal>
               </div>
-              <CopyButton text={g.accountNumber} label="Nomor rekening" />
+              <Reveal index={5} delay={0.08} y={8}>
+                <CopyButton text={g.accountNumber} label="Nomor rekening" />
+              </Reveal>
             </div>
-          </div>
+          </Reveal>
         ))}
 
         {/* Kartu alamat kirim kado hanya tampil bila giftAddress diisi. */}
         {config.giftAddress.trim() && (
-          <div data-reveal className="card-paper rounded-3xl p-6 text-center">
-            <MapPin className="mx-auto size-5 text-gold" />
-            <p className="t-h3 mt-2 text-ink">Kirim Kado</p>
-            <p className="t-small mt-2 text-ink2">{config.giftAddress}</p>
-            <div className="mt-4">
+          <Reveal y={18} className="card-paper rounded-3xl p-6 text-center">
+            <Reveal index={0} y={8}>
+              <MapPin className="mx-auto size-5 text-gold" />
+            </Reveal>
+            <Reveal index={1} y={10}>
+              <p className="t-h3 mt-2 text-ink">Kirim Kado</p>
+            </Reveal>
+            <Reveal index={2} y={10}>
+              <p className="t-small mt-2 text-ink2">{config.giftAddress}</p>
+            </Reveal>
+            <Reveal index={3} y={10} className="mt-4">
               <CopyButton text={config.giftAddress} label="Alamat" />
-            </div>
-          </div>
+            </Reveal>
+          </Reveal>
         )}
       </div>
 
-      <div className="mt-8 text-center">
+      <Reveal index={1} className="mt-8 text-center">
         <button type="button" className="btn btn-primary" onClick={() => setShowForm((s) => !s)} aria-expanded={showForm}>
           <GiftIcon className="size-4" />
           {showForm ? "Close" : "Confirm Gift"}
         </button>
-      </div>
+      </Reveal>
 
       <AnimatePresence initial={false}>
         {showForm && (

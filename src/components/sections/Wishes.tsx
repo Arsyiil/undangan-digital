@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircleHeart, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
@@ -56,62 +57,69 @@ export function Wishes() {
     <section id="wishes" className="relative px-6 py-24">
       <SectionHeading eyebrow="Ucapan & Doa" title="Wedding Wish" subtitle="Kirimkan doa dan ucapan terbaik untuk kami." />
 
-      <div className="tabular mt-8 grid grid-cols-2 gap-3 text-center" data-reveal>
-        <div className="card-paper rounded-2xl py-4">
+      <div className="tabular mt-8 grid grid-cols-2 gap-3 text-center">
+        <Reveal index={0} y={14} className="card-paper rounded-2xl py-4">
           <p className="font-display text-3xl text-ink">{stats.total}</p>
           <p className="t-eyebrow text-ink2">Ucapan</p>
-        </div>
-        <div className="card-paper rounded-2xl py-4">
+        </Reveal>
+        <Reveal index={1} y={14} className="card-paper rounded-2xl py-4">
           <p className="font-display text-3xl text-ink">{stats.hadir}</p>
           <p className="t-eyebrow text-ink2">Akan Hadir</p>
-        </div>
+        </Reveal>
       </div>
 
-      <form onSubmit={submit} data-reveal className="card-paper mt-4 space-y-3 rounded-3xl p-5">
-        <input
-          className="field"
-          placeholder="Nama"
-          value={nameValue}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={80}
-          aria-label="Nama"
-        />
-        <textarea
-          className="field min-h-28 resize-none"
-          placeholder="Tulis ucapan & doa..."
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          maxLength={500}
-          aria-label="Ucapan"
-        />
-        <div className="flex gap-2">
-          <select
-            className="field flex-1"
-            value={attendance}
-            onChange={(e) => setAttendance(e.target.value as Wish["attendance"])}
-            aria-label="Konfirmasi kehadiran"
-          >
-            <option value="hadir">Hadir</option>
-            <option value="tidak">Tidak Hadir</option>
-            <option value="ragu">Masih Ragu</option>
-          </select>
-          <button type="submit" className="btn btn-primary shrink-0">
-            <Send className="size-4" />
-            Send
-          </button>
-        </div>
-      </form>
+      <Reveal y={16}>
+        <form onSubmit={submit} className="card-paper mt-4 space-y-3 rounded-3xl p-5">
+          <Reveal index={0} y={10}>
+            <input
+              className="field"
+              placeholder="Nama"
+              value={nameValue}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={80}
+              aria-label="Nama"
+            />
+          </Reveal>
+          <Reveal index={1} y={10}>
+            <textarea
+              className="field min-h-28 resize-none"
+              placeholder="Tulis ucapan & doa..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              maxLength={500}
+              aria-label="Ucapan"
+            />
+          </Reveal>
+          <Reveal index={2} y={10} className="flex gap-2">
+            <select
+              className="field flex-1"
+              value={attendance}
+              onChange={(e) => setAttendance(e.target.value as Wish["attendance"])}
+              aria-label="Konfirmasi kehadiran"
+            >
+              <option value="hadir">Hadir</option>
+              <option value="tidak">Tidak Hadir</option>
+              <option value="ragu">Masih Ragu</option>
+            </select>
+            <button type="submit" className="btn btn-primary shrink-0">
+              <Send className="size-4" />
+              Send
+            </button>
+          </Reveal>
+        </form>
+      </Reveal>
 
       <ul className="mt-6 space-y-3">
         <AnimatePresence initial={false}>
-          {wishes.slice(0, visible).map((w) => (
+          {wishes.slice(0, visible).map((w, idx) => (
             <motion.li
               key={w.id}
               layout
-              initial={{ opacity: 0, y: -16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
               exit={{ opacity: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: Math.min(idx % PAGE, 3) * 0.12 }}
               className="card-paper flex gap-3 rounded-2xl p-4"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-btn1 font-display text-btn1-ink">
@@ -133,14 +141,16 @@ export function Wishes() {
       </ul>
 
       {visible < wishes.length ? (
-        <div className="mt-6 text-center">
+        <Reveal className="mt-6 text-center">
           <button type="button" className="btn btn-ghost" onClick={() => setVisible((v) => v + PAGE)}>
             <MessageCircleHeart className="size-4" />
             Show More Comments ({wishes.length - visible})
           </button>
-        </div>
+        </Reveal>
       ) : (
-        <p className="t-small mt-6 text-center text-ink2 italic">Semua ucapan telah ditampilkan</p>
+        <Reveal>
+          <p className="t-small mt-6 text-center text-ink2 italic">Semua ucapan telah ditampilkan</p>
+        </Reveal>
       )}
     </section>
   );

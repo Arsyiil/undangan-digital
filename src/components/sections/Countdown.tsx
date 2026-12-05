@@ -68,20 +68,28 @@ export function Countdown() {
         }}
       />
       <PopOrnament name="songketPediment" origin="50% 100%" sway={0.5} className="mx-auto w-60" sizes="260px" />
-      <Reveal>
+      <Reveal index={0}>
         <p className="t-eyebrow mt-4 text-gold">Menuju Hari Bahagia</p>
-        <h2 className="t-h1 mt-3 text-ink">Save the Date</h2>
       </Reveal>
+      <h2 className="t-h1 mt-3 text-ink">
+        <Reveal mask index={1}>Save the Date</Reveal>
+      </h2>
 
       <div className="tabular mt-10 flex justify-center gap-2.5" aria-live="off" aria-label="Hitung mundur">
-        {cells.map((c) => (
-          <Digit key={c.l} value={c.v} label={c.l} />
+        {cells.map((c, idx) => (
+          <Reveal key={c.l} index={idx + 2} y={16}>
+            <Digit value={c.v} label={c.l} />
+          </Reveal>
         ))}
       </div>
 
-      {done && <p className="t-serif-italic mt-6 text-xl text-gold">Hari bahagia telah tiba ✦</p>}
+      {done && (
+        <Reveal index={6}>
+          <p className="t-serif-italic mt-6 text-xl text-gold">Hari bahagia telah tiba ✦</p>
+        </Reveal>
+      )}
 
-      <Reveal className="relative mt-10 inline-block">
+      <Reveal index={6} className="relative mt-10 inline-block">
         <button type="button" className="btn btn-primary" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>
           <CalendarPlus className="size-4" />
           Add to Calendar

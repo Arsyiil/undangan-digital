@@ -13,10 +13,12 @@ export function WeddingFilter() {
 
   return (
     <section id="filter" className="relative overflow-hidden px-6 py-24 text-center">
-      <Reveal>
+      <Reveal index={0}>
         <p className="t-eyebrow text-gold">Instagram</p>
-        <h2 className="t-h1 mt-3 text-ink">{f.title}</h2>
       </Reveal>
+      <h2 className="t-h1 mt-3 text-ink">
+        <Reveal mask index={1}>{f.title}</Reveal>
+      </h2>
 
       {/* Mockup ponsel dengan bingkai filter */}
       <motion.div
@@ -41,12 +43,16 @@ export function WeddingFilter() {
         </div>
       </motion.div>
 
-      <Reveal delay={0.1}>
+      <Reveal index={0}>
         <p className="t-body mx-auto mt-8 max-w-xs text-ink2">{f.description}</p>
+      </Reveal>
+      <Reveal index={1}>
         <a href={f.filterUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
           <InstagramIcon className="size-4" />
           Use Filter
         </a>
+      </Reveal>
+      <Reveal index={2}>
         <p className="t-small mt-4 inline-flex items-center gap-1.5 text-ink2">
           <Camera className="size-3.5 text-gold" /> Tandai kami di story dengan {config.hashtag}
         </p>

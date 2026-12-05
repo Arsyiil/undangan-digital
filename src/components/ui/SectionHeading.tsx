@@ -15,21 +15,21 @@ export function SectionHeading({ eyebrow, title, subtitle, dark = false, classNa
   return (
     <div className={`flex flex-col items-center text-center ${className}`}>
       {eyebrow && (
-        <Reveal y={10}>
+        <Reveal index={0} y={10}>
           <p className="t-eyebrow text-gold">{eyebrow}</p>
         </Reveal>
       )}
       <h2 className={`t-h1 mt-3 ${dark ? "on-dark" : "text-ink"}`}>
-        <Reveal mask>{title}</Reveal>
+        <Reveal mask index={1}>{title}</Reveal>
       </h2>
       {/* Pemisah: bunga tanjung & sulur Lakuer emas di antara dua garis tipis */}
       <div className="mt-3 flex items-center gap-3" aria-hidden>
         <span className="hairline w-10" />
-        <Ornament name="lakuerDivider" className="w-32" origin="50% 50%" sway={0.6} duration={7.2} delay={0.12} sizes="140px" />
+        <Ornament name="lakuerDivider" className="w-32" origin="50% 50%" sway={0.6} duration={7.2} delay={0.18} sizes="140px" />
         <span className="hairline w-10" />
       </div>
       {subtitle && (
-        <Reveal delay={0.12} className="mt-4 max-w-xs">
+        <Reveal index={2} className="mt-4 max-w-xs">
           <p className={`t-body ${dark ? "on-dark opacity-80" : "text-ink2"}`}>{subtitle}</p>
         </Reveal>
       )}

@@ -131,10 +131,10 @@ export function BotanicalCorner({
                 reduce || !on
                   ? undefined
                   : p.layer === 1
-                    ? { rotate: [0, 1.8, -1.2, 0] }
-                    : p.layer === 3
-                      ? { y: [0, -3, 0] }
-                      : undefined
+                    ? { rotate: [-1.4, 1.8, -1.4] }
+                    : p.layer === 2
+                      ? { rotate: [-1.4, 1.4, -1.4], scale: [1, 1.02, 1] }
+                      : { rotate: [-2.0, 2.0, -2.0], y: [0, -2.5, 0] }
               }
               transition={{ duration: 6.5 + i * 0.7, delay: delay + 1.3, ease: "easeInOut", repeat: Infinity }}
             >

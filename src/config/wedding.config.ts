@@ -74,6 +74,8 @@ export interface GalleryItem {
   id: string;
   caption: string;
   url: string;
+  /** Versi kecil untuk korsel (opsional); `url` dipakai saat foto dibuka penuh. */
+  thumb?: string;
 }
 
 export interface Footage {
@@ -90,15 +92,6 @@ export interface WeddingFilter {
   description: string;
   filterUrl: string;
   previewImage: string;
-}
-
-export interface LiveStream {
-  title: string;
-  description: string;
-  streamUrl: string;
-  platform: string;
-  /** Opsional: URL embed (mis. https://www.youtube.com/embed/VIDEO_ID). */
-  embedUrl?: string;
 }
 
 export interface GiftAccount {
@@ -197,7 +190,7 @@ export interface WeddingConfig {
   dresscode: Dresscode;
   rundown: RundownItem[];
 
-  // Galeri, footage, filter, siaran
+  // Galeri, footage, filter
   photos: WeddingPhotos;
   /**
    * Video "motion" mempelai yang diputar di bingkai foto mempelai (mp4/webm, tanpa suara).
@@ -211,7 +204,6 @@ export interface WeddingConfig {
   saveTheDateVideo?: { videoUrl: string; poster: string };
   footage: Footage;
   weddingFilter: WeddingFilter;
-  liveStream: LiveStream;
 
   // Hadiah, RSVP, ucapan
   gifts: GiftAccount[];
@@ -233,6 +225,14 @@ export interface WeddingConfig {
 
 const unsplash = (id: string, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+/** Foto pre-wedding DSC_<kode>.webp di public/images/gallery (+ versi kecil di /thumb). */
+const gallery = (code: string, caption: string): GalleryItem => ({
+  id: `p${code}`,
+  caption,
+  url: asset(`/images/gallery/DSC_${code}.webp?v=1`),
+  thumb: asset(`/images/gallery/thumb/DSC_${code}.webp?v=1`),
+});
 
 /* ----------------------------------------------------------------------------
  * Tema bawaan
@@ -303,32 +303,33 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     {
       id: "first-meet",
       title: "First Meet",
-      dateLabel: "Agustus 2019",
+      dateLabel: "Juli 2022",
       story:
-        "Kami pertama kali bertemu di sebuah lokakarya arsitektur di Yogyakarta. Sebuah percakapan singkat tentang jendela kayu tua berubah menjadi obrolan panjang hingga senja.",
+        "Setelah sekian lama hanya saling menyapa lewat pesan, akhirnya kami bertemu di sebuah kafe di Palembang. Obrolan yang biasa hadir di layar kini berganti tatap dan senyum, dan sejak hari itu ada rasa yang tak lagi bisa disembunyikan.",
       quote: "Some conversations feel like coming home.",
     },
     {
-      id: "first-date",
-      title: "First Date",
-      dateLabel: "Maret 2020",
+      id: "relationship",
+      title: "The Beginning",
+      dateLabel: "Juli 2022",
       story:
-        "Kencan pertama kami sederhana: secangkir kopi di sudut kota dan hujan yang tak kunjung reda. Sejak hari itu, kami belajar bahwa hal-hal kecil bisa terasa begitu berarti.",
-      quote: "And then the rain made it unforgettable.",
+        "Tak butuh waktu lama bagi hati untuk mengenali rumahnya. Di bulan yang sama, kami memutuskan untuk saling menjaga, memulai cerita berdua dengan langkah kecil yang penuh keyakinan.",
+      quote: "And so our story began.",
     },
     {
       id: "lamaran",
       title: "The Proposal",
-      dateLabel: "Juni 2026",
+      dateLabel: "November 2026",
       story:
-        "Di hadapan kedua keluarga, kami mengikat janji untuk melangkah bersama. Restu orang tua menjadi doa terindah yang mengawali perjalanan baru ini.",
+        "Dengan hati yang mantap, sebuah janji terucap untuk melangkah bersama selamanya. Restu dan doa orang-orang tercinta menjadi cahaya yang mengiringi awal perjalanan baru ini.",
+      quote: "Every love story is beautiful, but ours is my favorite.",
     },
     {
       id: "forever",
       title: "We're Forever",
       dateLabel: "Januari 2027",
       story:
-        "Dengan izin Allah, kami memilih untuk saling menggenggam dalam ikatan suci pernikahan — menua bersama, bertumbuh bersama, dan pulang ke tempat yang sama.",
+        "Dengan izin Allah, kami menyatukan dua hati dalam ikatan suci pernikahan, untuk saling menggenggam, menua bersama, dan selalu pulang ke tempat yang sama.",
       quote: "Two souls, one beautiful journey.",
     },
   ],
@@ -393,16 +394,67 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     groom: asset("/images/groom.webp?v=1"),
     bride: asset("/images/bride.webp?v=1"),
   },
+  // Foto pre-wedding (public/images/gallery, versi kecil di gallery/thumb)
   gallery: [
-    { id: "g1", caption: "Langkah pertama", url: unsplash("1465495976277-4387d4b0b4c6") },
-    { id: "g2", caption: "Senja di kota", url: unsplash("1522673607200-164d1b6ce486") },
-    { id: "g3", caption: "Tawa yang sama", url: unsplash("1606800052052-a08af7148866") },
-    { id: "g4", caption: "Genggaman", url: unsplash("1583939003579-730e3918a45a") },
-    { id: "g5", caption: "Perayaan kecil", url: unsplash("1511285560929-80b456fea0bc") },
-    { id: "g6", caption: "Janji", url: unsplash("1525258946800-98cfd641d0de") },
-    { id: "g7", caption: "Bunga & doa", url: unsplash("1520854221256-17451cc331bf") },
-    { id: "g8", caption: "Meja untuk kita", url: unsplash("1530023367847-a683933f4172") },
-    { id: "g9", caption: "Pulang", url: unsplash("1460978812857-470ed1c77af0") },
+    // Adat Palembang (Aesan Gede)
+    gallery("0764", "Anggun dalam Aesan Gede"),
+    gallery("0798", "Ratu sehari"),
+    gallery("0864", "Dua hati, satu adat"),
+    gallery("0877", "Bersanding dalam kemegahan"),
+    gallery("0894", "Genggaman yang menguatkan"),
+    gallery("0906", "Melangkah berdua"),
+    gallery("0993", "Di antara warisan leluhur"),
+    gallery("1029", "Di bawah tirai doa"),
+    gallery("1038", "Raja dan ratu sehari"),
+    gallery("1060", "Gagah dalam songket"),
+    gallery("1111", "Senyum yang dinanti"),
+    gallery("1121", "Saling menatap, saling menjaga"),
+    gallery("1129", "Bersanding penuh syukur"),
+    gallery("1148", "Dalam temaram cahaya"),
+    gallery("1172", "Kemilau emas Palembang"),
+    gallery("1219", "Restu yang kami jaga"),
+    gallery("1285", "Menanti sang permaisuri"),
+    gallery("1312", "Waktu seakan berhenti"),
+    gallery("1336", "Pulang ke tempat yang sama"),
+    // Kerudung putih
+    gallery("0031", "Di balik kerudung putih"),
+    gallery("0060", "Janji di balik tudung"),
+    gallery("0069", "Sedekat doa"),
+    // Busana putih
+    gallery("9033", "Putih, suci, dan tulus"),
+    gallery("9081", "Bersandar padamu"),
+    gallery("9145", "Pelukan paling hangat"),
+    gallery("9172", "Rumah dalam dekapan"),
+    gallery("9243", "Lembut seperti doa"),
+    gallery("9282", "Bergandeng tangan"),
+    gallery("9325", "Tak ingin melepas"),
+    gallery("9334", "Di sisimu, selalu"),
+    gallery("9364", "Menjagamu dalam diam"),
+    gallery("9426", "Menatap hari esok"),
+    gallery("9509", "Sepasang yang serasi"),
+    gallery("9515", "Senyum untukmu"),
+    gallery("9612", "Bisikan cinta"),
+    gallery("9666", "Siap melangkah"),
+    gallery("9669", "Untukmu, sepenuh hati"),
+    gallery("9871", "Anggun bergaun putih"),
+    // Busana hitam
+    gallery("0099", "Tatapan yang tenang"),
+    gallery("0132", "Berdiri berdampingan"),
+    gallery("0156", "Dua arah, satu tujuan"),
+    gallery("0244", "Tetap di sisimu"),
+    gallery("0265", "Sandaran ternyaman"),
+    gallery("0294", "Menunggu dengan sabar"),
+    gallery("0303", "Saling melengkapi"),
+    gallery("0314", "Duduk berdua"),
+    gallery("0340", "Santai bersamamu"),
+    gallery("0379", "Tawa kecil kita"),
+    gallery("0395", "Rahasia berdua"),
+    gallery("0436", "Jarak yang menyatukan"),
+    gallery("0490", "Dekap yang erat"),
+    gallery("0524", "Sentuhan lembut"),
+    gallery("0547", "Anggun dalam hitam"),
+    gallery("0654", "Gagah dan tenang"),
+    gallery("0684", "Langkah yang pasti"),
   ],
   saveTheDateVideo: {
     videoUrl: asset("/video/save-the-date-ampera.mp4?v=1"),
@@ -427,14 +479,6 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       "Abadikan kehadiranmu dengan filter Instagram eksklusif kami, lalu tandai akun kami di story agar kami bisa ikut merayakan bersamamu.",
     filterUrl: "https://www.instagram.com/",
     previewImage: unsplash("1532712938310-34cb3982ef74", 800),
-  },
-  liveStream: {
-    title: "Live Streaming",
-    description:
-      "Bagi keluarga dan sahabat yang berhalangan hadir, saksikan prosesi akad nikah kami secara langsung.",
-    streamUrl: "https://www.youtube.com/",
-    platform: "YouTube Live",
-    embedUrl: "",
   },
 
   gifts: [

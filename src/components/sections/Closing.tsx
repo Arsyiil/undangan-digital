@@ -67,12 +67,18 @@ export function Closing() {
         </div>
       )}
 
-      <Reveal>
+      <Reveal index={0}>
         <p className="t-eyebrow text-gold">With Love &amp; Gratitude</p>
-        <h2 className="t-display mt-4 text-ink">
+      </Reveal>
+      <h2 className="t-display mt-4 text-ink">
+        <Reveal mask index={1}>
           <span className="gold-shimmer inline-block">Thank You</span>
-        </h2>
+        </Reveal>
+      </h2>
+      <Reveal index={2}>
         <p className="t-body mx-auto mt-6 max-w-sm text-ink2">{config.closingText}</p>
+      </Reveal>
+      <Reveal index={3}>
         <p className="t-serif-italic mt-6 text-xl text-gold">Wassalamualaikum Warahmatullahi Wabarakatuh</p>
       </Reveal>
 
@@ -89,23 +95,35 @@ export function Closing() {
         <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="relative size-full text-ink" />
       </div>
 
-      <Reveal delay={0.18}>
+      <Reveal index={0}>
         <p className="t-eyebrow mt-10 text-ink2">Kami yang berbahagia</p>
-        <p className="t-h1 mt-3 text-ink">
+      </Reveal>
+      <p className="t-h1 mt-3 text-ink">
+        <Reveal mask index={1}>
           <span className="case-bride">{config.brideNickname}</span> <span className="t-script text-gold normal-case">&amp;</span>{" "}
           <span className="case-groom">{config.groomNickname}</span>
-        </p>
+        </Reveal>
+      </p>
+      <Reveal index={2}>
         <div className="hairline mx-auto my-6 w-28" />
+      </Reveal>
+      <Reveal index={3}>
         <p className="t-eyebrow text-gold">Family &amp; Friends</p>
-        <ul className="t-small mt-3 space-y-1 text-ink2">
-          {config.closingFamilies.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
+      </Reveal>
+      <ul className="t-small mt-3 space-y-1 text-ink2">
+        {config.closingFamilies.map((f, idx) => (
+          <Reveal key={f} as="li" index={4 + idx}>
+            {f}
+          </Reveal>
+        ))}
+      </ul>
+      <Reveal index={4 + config.closingFamilies.length}>
         <p className="mt-8 font-display text-2xl text-gold italic">{config.hashtag}</p>
       </Reveal>
 
-      <p className="t-small mt-16 text-ink2 opacity-60">Dibuat dengan cinta · Undangan Digital</p>
+      <Reveal index={5 + config.closingFamilies.length}>
+        <p className="t-small mt-16 text-ink2 opacity-60">Dibuat dengan cinta · Undangan Digital</p>
+      </Reveal>
     </section>
   );
 }

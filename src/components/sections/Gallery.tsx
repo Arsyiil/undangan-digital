@@ -48,7 +48,7 @@ export function Gallery() {
       {/* Potret dalam bingkai emas lengkung, berdiri melingkar & berputar pelan */}
       <div className="-mx-4 mt-10 overflow-hidden">
         <Carousel3D
-          slides={photos.map((p) => ({ id: p.id, src: p.url, caption: p.caption }))}
+          slides={photos.map((p) => ({ id: p.id, src: p.thumb ?? p.url, caption: p.caption }))}
           paused={index !== null}
           onOpen={(i) => {
             setDir(0);

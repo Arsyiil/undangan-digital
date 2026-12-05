@@ -25,6 +25,10 @@ const SLIDE_W = 216;
 /** Tinggi bingkai lengkung (rasio potret 3:4.3). */
 const SLIDE_H = Math.round((SLIDE_W * 4.3) / 3);
 const MIN_SLOTS = 8;
+/** Batas jumlah bingkai di lingkaran: bila foto lebih banyak, bingkai di belakang berganti foto diam-diam. */
+const MAX_SLOTS = 10;
+/** Di atas jumlah ini, titik penanda diganti garis progres. */
+const MAX_DOTS = 12;
 const AUTO_MS = 3400;
 /** Ruang di bawah bingkai untuk pantulan "lantai mengilap". */
 const FLOOR = 74;
@@ -49,7 +53,8 @@ const DUST = [
 
 /** Satu bingkai di lingkaran 3D: posisinya dihitung dari `pos` (indeks slot yang sedang di depan). */
 function Slot({
-  slide,
+  slides,
+  slots,
   slot,
   step,
   radius,
@@ -57,15 +62,22 @@ function Slot({
   swing,
   onSelect,
 }: {
-  slide: CarouselSlide;
+  slides: CarouselSlide[];
+  slots: number;
   slot: number;
   step: number;
   radius: number;
   pos: MotionValue<number>;
   /** Ayunan bingkai (derajat) mengikuti laju putaran — seperti daun pintu terdorong angin. */
   swing: MotionValue<number>;
-  onSelect: (slot: number, front: boolean) => void;
+  onSelect: (slot: number, front: boolean, index: number) => void;
 }) {
+  // Foto yang dipajang slot ini: putaran ke-k dari slot ini yang paling dekat dengan posisi sekarang
+  const n = slides.length;
+  const indexAt = (p: number) => mod(slot + slots * Math.round((p - slot) / slots), n);
+  const [index, setIndex] = useState(() => indexAt(pos.get()));
+  useMotionValueEvent(pos, "change", (p) => setIndex(indexAt(p)));
+  const slide = slides[index];
   const angle = useTransform(pos, (p) => wrapDeg((slot - p) * step));
   const facing = useTransform(angle, (a) => Math.cos((a * Math.PI) / 180));
   // Bingkai depan sedikit maju & membesar; yang lain mengecil ke belakang
@@ -85,7 +97,7 @@ function Slot({
   return (
     <motion.button
       type="button"
-      onClick={() => onSelect(slot, Math.abs(angle.get()) < step / 2)}
+      onClick={() => onSelect(slot, Math.abs(angle.get()) < step / 2, index)}
       aria-label={`Lihat foto: ${slide.caption}`}
       className="group absolute inset-x-0 top-0 block [backface-visibility:hidden] focus-visible:outline-none"
       style={{
@@ -131,7 +143,7 @@ export function Carousel3D({
   const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { amount: 0.4 });
   const n = slides.length;
-  const slots = n * Math.max(1, Math.ceil(MIN_SLOTS / n));
+  const slots = n > MAX_SLOTS ? MAX_SLOTS : n * Math.max(1, Math.ceil(MIN_SLOTS / n));
   const step = 360 / slots;
   const radius = Math.round(SLIDE_W / 2 / Math.tan(Math.PI / slots) + 22);
   const stageH = SLIDE_H + FLOOR + 30;
@@ -180,9 +192,9 @@ export function Carousel3D({
     goTo(cur + delta);
   };
 
-  const onSelect = (slot: number, front: boolean) => {
+  const onSelect = (slot: number, front: boolean, index: number) => {
     if (drag.current.moved) return;
-    if (front) return onOpen(slot % n);
+    if (front) return onOpen(index);
     const delta = mod(slot - pos.get() + slots / 2, slots) - slots / 2;
     pause();
     goTo(Math.round(pos.get() + delta));
@@ -239,7 +251,7 @@ export function Carousel3D({
           style={{ width: SLIDE_W, height: SLIDE_H }}
         >
           {Array.from({ length: slots }, (_, s) => (
-            <Slot key={s} slot={s} slide={slides[s % n]} step={step} radius={radius} pos={pos} swing={swing} onSelect={onSelect} />
+            <Slot key={s} slot={s} slots={slots} slides={slides} step={step} radius={radius} pos={pos} swing={swing} onSelect={onSelect} />
           ))}
         </div>
 
@@ -288,18 +300,24 @@ export function Carousel3D({
           <p className="t-eyebrow tabular-nums text-gold">
             {pad(active + 1)} <span className="opacity-50">/ {pad(n)}</span>
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {slides.map((sl, i) => (
-              <button
-                key={sl.id}
-                type="button"
-                onClick={() => goToSlide(i)}
-                aria-label={sl.caption}
-                aria-current={i === active}
-                className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-gold" : "w-1.5 bg-gold/35"}`}
-              />
-            ))}
-          </div>
+          {n > MAX_DOTS ? (
+            <div className="h-0.5 w-32 overflow-hidden rounded-full bg-gold/25" aria-hidden>
+              <div className="h-full rounded-full bg-gold transition-[width] duration-500" style={{ width: `${((active + 1) / n) * 100}%` }} />
+            </div>
+          ) : (
+            <div className="flex flex-wrap justify-center gap-2">
+              {slides.map((sl, i) => (
+                <button
+                  key={sl.id}
+                  type="button"
+                  onClick={() => goToSlide(i)}
+                  aria-label={sl.caption}
+                  aria-current={i === active}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-gold" : "w-1.5 bg-gold/35"}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
         <button
           type="button"

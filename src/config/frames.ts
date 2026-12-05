@@ -19,6 +19,15 @@ export const FRAMES = {
   ovalFloral: {
     src: asset("/ornaments/palembang/oval-floral-frame.webp?v=2"),
     mask: asset("/ornaments/palembang/oval-floral-frame-hole.png?v=3"),
+    /** Lapis terpisah untuk animasi buket mekar (scripts/split-oval-frame.cjs). */
+    bloom: {
+      plain: asset("/ornaments/palembang/oval-floral-frame-plain.webp?v=1"),
+      bouquet: asset("/ornaments/palembang/oval-floral-frame-bouquet.webp?v=1"),
+      /** Lubang oval utuh (tanpa potongan buket) agar foto penuh sebelum buket mekar. */
+      mask: asset("/ornaments/palembang/oval-floral-frame-hole-full.png?v=1"),
+      /** Titik tumbuh buket (% bingkai). */
+      origin: "20% 82%",
+    },
     w: 556,
     h: 820,
     hole: { left: 16.47, top: 15.11, width: 74.32, height: 73.11 },

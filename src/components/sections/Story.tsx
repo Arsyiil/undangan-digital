@@ -3,6 +3,7 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { BungaTanjungIcon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
 
@@ -24,17 +25,27 @@ export function Story() {
           className="absolute top-2 bottom-2 left-[11px] w-px origin-top bg-gold"
           style={{ scaleY: line }}
         />
-        {config.story.map((s, i) => (
-          <li key={s.id} data-reveal className="relative">
-            <span className="absolute top-1.5 -left-10 grid size-[23px] place-items-center rounded-full border border-gold/60 bg-bg2 shadow-xs">
-              <BungaTanjungIcon className="size-3.5" />
-            </span>
-            <p className="t-eyebrow text-gold">
-              {String(i + 1).padStart(2, "0")} — {s.dateLabel}
-            </p>
-            <h3 className="t-h3 mt-2 text-ink">{s.title}</h3>
-            <p className="t-body mt-2 text-ink2">{s.story}</p>
-            {s.quote && <p className="t-serif-italic mt-3 border-l border-gold/50 pl-3 text-lg text-ink">“{s.quote}”</p>}
+        {config.story.map((s) => (
+          <li key={s.id} className="relative">
+            <Reveal index={0} y={8} className="absolute top-1.5 -left-10">
+              <span className="grid size-[23px] place-items-center rounded-full border border-gold/60 bg-bg2 shadow-xs">
+                <BungaTanjungIcon className="size-3.5" />
+              </span>
+            </Reveal>
+            <Reveal index={0}>
+              <p className="t-eyebrow text-gold">{s.dateLabel}</p>
+            </Reveal>
+            <h3 className="t-h3 mt-2 text-ink">
+              <Reveal mask index={1}>{s.title}</Reveal>
+            </h3>
+            <Reveal index={2}>
+              <p className="t-body mt-2 text-ink2">{s.story}</p>
+            </Reveal>
+            {s.quote && (
+              <Reveal index={3}>
+                <p className="t-serif-italic mt-3 border-l border-gold/50 pl-3 text-lg text-ink">“{s.quote}”</p>
+              </Reveal>
+            )}
           </li>
         ))}
       </ol>

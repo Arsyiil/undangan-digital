@@ -56,18 +56,18 @@ export function Hero() {
       </motion.p>
 
       <h1 className="t-display mt-3 text-ink">
-        <motion.span className="case-bride gold-shimmer inline-block" {...reveal(0.18)}>
+        <motion.span className="case-bride gold-shimmer inline-block" {...reveal(0.28)}>
           {config.brideNickname}
         </motion.span>{" "}
-        <motion.span className="t-script gold-shimmer-gold inline-block px-1 text-gold normal-case" {...reveal(0.22)}>
+        <motion.span className="t-script gold-shimmer-gold inline-block px-1 text-gold normal-case" {...reveal(0.4)}>
           &amp;
         </motion.span>{" "}
-        <motion.span className="case-groom gold-shimmer inline-block" {...reveal(0.26)}>
+        <motion.span className="case-groom gold-shimmer inline-block" {...reveal(0.52)}>
           {config.groomNickname}
         </motion.span>
       </h1>
 
-      <motion.p className="t-serif-italic mt-3 text-lg text-ink2" {...reveal(0.32, 8)}>
+      <motion.p className="t-serif-italic mt-3 text-lg text-ink2" {...reveal(0.66, 8)}>
         {config.hashtag}
       </motion.p>
 
@@ -96,28 +96,36 @@ export function Hero() {
         />
       </div>
 
-      {/* Tanggal langsung terbaca tenang */}
-      <motion.div className="mt-8 flex flex-col items-center gap-3" {...reveal(0.38, 10)}>
-        <div className="hairline w-44" aria-hidden />
+      {/* Tanggal muncul bertahap per bagian */}
+      <div className="mt-8 flex flex-col items-center gap-3">
+        <motion.div className="hairline w-44" aria-hidden {...reveal(0.76, 6)} />
         <div className="tabular flex items-center gap-4 text-ink2">
-          <span className="t-eyebrow">{fmt({ weekday: "long" })}</span>
+          <motion.span className="t-eyebrow" {...reveal(0.84, 8)}>
+            {fmt({ weekday: "long" })}
+          </motion.span>
           <span className="h-9 w-px bg-gold/55" />
           <span className="flex flex-col items-center leading-none">
-            <span className="font-display text-[calc(2.4rem*var(--heading-scale))] text-ink">{fmt({ day: "2-digit" })}</span>
-            <span className="t-eyebrow mt-1">{fmt({ month: "long" })}</span>
+            <motion.span className="font-display text-[calc(2.4rem*var(--heading-scale))] text-ink" {...reveal(0.96, 10)}>
+              {fmt({ day: "2-digit" })}
+            </motion.span>
+            <motion.span className="t-eyebrow mt-1" {...reveal(1.08, 8)}>
+              {fmt({ month: "long" })}
+            </motion.span>
           </span>
           <span className="h-9 w-px bg-gold/55" />
-          <span className="t-eyebrow">{fmt({ year: "numeric" })}</span>
+          <motion.span className="t-eyebrow" {...reveal(1.2, 8)}>
+            {fmt({ year: "numeric" })}
+          </motion.span>
         </div>
-        <div className="hairline w-44" aria-hidden />
-      </motion.div>
+        <motion.div className="hairline w-44" aria-hidden {...reveal(1.24, 6)} />
+      </div>
 
       <motion.a
         href="#couple"
         className="mt-auto flex flex-col items-center gap-1 pt-9 text-ink2"
         initial={reduce ? false : { opacity: 0 }}
         animate={active || reduce ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ delay: 0.9, duration: 0.9, ease: EASE }}
+        transition={{ delay: 1.32, duration: 0.9, ease: EASE }}
         aria-label="Gulir ke bawah"
       >
         <span className="t-eyebrow">Scroll</span>
