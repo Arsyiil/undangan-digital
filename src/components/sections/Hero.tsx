@@ -87,7 +87,7 @@ export function Hero() {
           frame="limasCarved"
           photo={config.photos.cover}
           alt={`${config.brideNickname} & ${config.groomNickname}`}
-          walk={{ origin: "46% 33%", zoom: 1.55 }}
+          walk={{ origin: "53.5% 33%", zoom: 1.55 }}
           eager
           active={active}
           delay={0.42 + OPEN}

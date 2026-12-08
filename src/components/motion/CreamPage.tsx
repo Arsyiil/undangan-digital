@@ -123,7 +123,14 @@ export const PAGE_TEXTURE = {
   white: { base: "#FFFFFF", tile: asset("/images/damask-white.webp?v=1") },
   red: { base: "#5A1C17", tile: asset("/images/songket-red.webp?v=1") },
   size: "300px 300px",
-  divider: { src: asset("/images/songket-divider.webp?v=1"), w: 1400, h: 347, line: 53.32 },
+  divider: {
+    src: asset("/images/songket-divider.webp?v=1"),
+    /** Siluet pita + celah ukirannya (scripts/divider-holes.cjs). */
+    holes: asset("/images/songket-divider-holes.png?v=1"),
+    w: 1400,
+    h: 347,
+    line: 53.32,
+  },
 } as const;
 
 export type PageTone = "cream" | "white" | "red";
@@ -135,8 +142,10 @@ export type PageOrnamentVariant = "songket" | "cover" | "minimal";
 /**
  * Pita ukir emas di batas halaman: muncul tenang dengan kurva ease-out (1.15s)
  * di area tepi pergantian halaman, lalu kilau emas menyapu perlahan.
+ * `backing`: tekstur pengisi celah ukiran pita — dipakai bila pita menumpang di halaman
+ * putih, agar putihnya tidak tembus di sela ukiran emas.
  */
-function SongketDivider({ flip }: { flip: boolean }) {
+function SongketDivider({ flip, backing }: { flip: boolean; backing?: PageTone }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
@@ -161,6 +170,21 @@ function SongketDivider({ flip }: { flip: boolean }) {
         }}
       >
         <div className="relative" style={flip ? { transform: "scaleY(-1)" } : undefined}>
+          {backing && (
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundColor: PAGE_TEXTURE[backing].base,
+                backgroundImage: `url(${PAGE_TEXTURE[backing].tile})`,
+                backgroundSize: PAGE_TEXTURE.size,
+                WebkitMaskImage: `url(${d.holes})`,
+                maskImage: `url(${d.holes})`,
+                WebkitMaskSize: "100% 100%",
+                maskSize: "100% 100%",
+                maskMode: "luminance",
+              }}
+            />
+          )}
           <Image
             src={d.src}
             alt=""
@@ -168,7 +192,7 @@ function SongketDivider({ flip }: { flip: boolean }) {
             height={d.h}
             sizes="500px"
             draggable={false}
-            className="h-auto w-full drop-shadow-[0_4px_8px_rgba(40,10,8,0.35)]"
+            className="relative h-auto w-full drop-shadow-[0_2px_3px_rgba(40,10,8,0.28)]"
           />
           <div
             className="frame-glint absolute inset-0"
@@ -210,6 +234,9 @@ export function CreamPage({
   const isRed = textured && tone === "red";
   const isWhite = textured && tone === "white";
   const divider = textured && prev !== undefined && prev !== tone;
+  /** Pita dibalik bila halaman ini lebih terang dari sebelumnya; pita menumpang di halaman yang lebih gelap. */
+  const flip = divider && TONE_RANK[tone] < TONE_RANK[prev];
+  const bandTone = flip ? prev : tone;
   const showSideGarlands = ornament === "songket" && !divider;
   const showBotanical = textured && tone !== "red" && ornament !== "cover" && index !== undefined;
 
@@ -221,7 +248,7 @@ export function CreamPage({
 
   return (
     <div ref={ref} className={`relative isolate overflow-x-clip ${isRed ? "palembang-dark" : ""}`} style={pageStyle}>
-      {divider && <SongketDivider flip={TONE_RANK[tone] < TONE_RANK[prev]} />}
+      {divider && <SongketDivider flip={flip} backing={bandTone === "white" ? (flip ? tone : prev) : undefined} />}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         {isWhite && (
           <div
