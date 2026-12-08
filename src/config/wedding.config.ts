@@ -276,8 +276,8 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   groomSocial: {
     platform: "instagram",
     // Isi dengan akun Instagram mempelai pria, mis. "@username". Kosong = tombol disembunyikan.
-    handle: "",
-    url: "https://instagram.com/",
+    handle: "@arsyiilsh",
+    url: "https://www.instagram.com/arsyiilsh/",
   },
   brideNickname: "Caessa",
   brideFullName: "Apt. Caessa Fretila Permata, S.Farm",
@@ -285,8 +285,8 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   brideSocial: {
     platform: "instagram",
     // Isi dengan akun Instagram mempelai wanita, mis. "@username". Kosong = tombol disembunyikan.
-    handle: "",
-    url: "https://instagram.com/",
+    handle: "@kaessya_",
+    url: "https://www.instagram.com/kaessya_/",
   },
   coupleTitle: "The Wedding of",
   coupleHeadline: "Two souls intertwined, a love that will bind",

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { asset } from "@/lib/asset";
 
 /**
- * Transisi "menembus taman bunga" saat undangan dibuka: rumpun bunga & daun besar menyapu masuk
+ * Transisi "menembus taman bunga" saat undangan dibuka: rumpun bunga besar menyapu masuk
  * dari sudut dan tepi layar hingga hampir menutupinya, lalu melesat keluar melewati kamera
  * (membesar sambil menjauh ke arah masing-masing), memperlihatkan rumah limas di baliknya.
  *
@@ -34,9 +34,6 @@ const ART = {
   corner: asset("/images/floral_corner_crimson.webp"),
   bouquet: asset("/images/floral_bottom_crimson.webp"),
   garland: asset("/ornaments/palembang/floral-crescent.webp"),
-  leaf: asset("/ornaments/leaf-a.webp"),
-  leafB: asset("/ornaments/leaf-b.webp"),
-  fern: asset("/ornaments/fern.webp"),
 };
 
 const PIECES: Piece[] = [
@@ -47,11 +44,6 @@ const PIECES: Piece[] = [
   { src: ART.corner, anchor: "tr", width: "max(62vw, 52vh)", flip: { x: true }, delay: 0.14 },
   { src: ART.corner, anchor: "bl", width: "max(66vw, 55vh)", flip: { y: true }, delay: 0.02 },
   { src: ART.corner, anchor: "br", width: "max(66vw, 55vh)", flip: { x: true, y: true }, delay: 0.06 },
-  // depan: daun besar yang lembut (dekat kamera)
-  { src: ART.leaf, anchor: "left", width: "max(46vw, 30vh)", tilt: 28, near: true, delay: 0.16 },
-  { src: ART.fern, anchor: "right", width: "max(44vw, 28vh)", tilt: -24, flip: { x: true }, near: true, delay: 0.2 },
-  { src: ART.leafB, anchor: "bl", width: "max(40vw, 26vh)", tilt: 40, near: true, delay: 0.12 },
-  { src: ART.leafB, anchor: "tr", width: "max(36vw, 24vh)", tilt: 205, near: true, delay: 0.24 },
 ];
 
 /** Posisi, titik pusat skala, arah keluar (x,y; dalam % ukuran elemen) & geser dasar tiap jangkar. */
