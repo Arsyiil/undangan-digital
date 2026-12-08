@@ -9,8 +9,8 @@ import { Monogram } from "@/components/ui/icons";
 import { useWedding } from "@/context/WeddingContext";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-/** Isi cover mulai muncul saat pintu gerbang mulai terbuka (bukan tersembunyi di baliknya). */
-const OPEN = 0.7;
+/** Isi cover mulai muncul selagi sampul (rumah limas) larut, agar tidak ada jeda kosong. */
+const OPEN = 0.2;
 
 /**
  * Cover undangan Palembang: teks inti (nama mempelai & tanggal) langsung terbaca jelas,
@@ -37,7 +37,7 @@ export function Hero() {
     <motion.section
       id="home"
       className="relative flex min-h-svh flex-col items-center overflow-hidden px-6 pt-16 pb-10 text-center"
-      // Seperti kamera mundur pelan saat gerbang terbuka
+      // Kamera terus mundur pelan, menyambung gerak mundur rumah limas di sampul
       style={{ transformOrigin: "50% 35%" }}
       initial={reduce ? false : { scale: 1.06 }}
       animate={active || reduce ? { scale: 1 } : { scale: 1.06 }}
@@ -46,7 +46,7 @@ export function Hero() {
       {/* Lapisan cahaya lembut (statis di balik teks inti agar nama & tanggal langsung terbaca) */}
       <div aria-hidden className="aurora" />
       {/* Lapisan 1 (tepi/sudut): kolom bunga sudut kiri & kanan — muncul membesar (pop up) dari sudut,
-          tepat saat pintu gerbang selesai terbelah (~2,3 dtk) agar efeknya terlihat */}
+          setelah sampul selesai larut agar efeknya terlihat */}
       <FlowerColumn effect="pop" active={active} delay={2.1} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
       <FlowerColumn effect="pop" mirror active={active} delay={2.3} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 

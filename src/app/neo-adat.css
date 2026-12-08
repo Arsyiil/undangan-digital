@@ -209,3 +209,24 @@
     animation: none !important;
   }
 }
+
+/* 7. Rumpun bunga di samping rumah limas (LimasArt) bergoyang tertiup angin dari pangkal batangnya.
+   --sway, lama & jeda diatur per lapisan; hanya transform → dikerjakan GPU. */
+.limas-sway {
+  animation: limas-sway 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes limas-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--sway, 1.5deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--sway, 1.5deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .limas-sway {
+    animation: none !important;
+  }
+}

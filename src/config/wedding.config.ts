@@ -290,7 +290,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   },
   coupleTitle: "The Wedding of",
   coupleHeadline: "Two souls intertwined, a love that will bind",
-  hashtag: "#CaessaArsyiilForever",
+  hashtag: "#CAESayloveyouARSYIIL",
 
   greeting: "Assalamualaikum Warahmatullahi Wabarakatuh",
   introText:

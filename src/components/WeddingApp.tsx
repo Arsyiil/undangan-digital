@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useCallback } from "react";
 import { MusicProvider, useMusic } from "@/components/audio/MusicProvider";
 import { MusicToggle } from "@/components/audio/MusicToggle";
 import { SmoothScrollProvider, useLenis } from "@/components/motion/SmoothScrollProvider";
@@ -17,12 +17,14 @@ function Experience() {
   const music = useMusic();
   const lenis = useLenis();
 
-  const open = () => {
-    music.start(); // harus sinkron di dalam gesture klik
+  // Tombol ditekan: musik harus dimulai sinkron di dalam gesture klik.
+  const start = () => {
+    music.start();
     window.scrollTo(0, 0);
     lenis.current?.scrollTo(0, { immediate: true, force: true });
-    setOpened(true);
   };
+  // Animasi rumah limas hampir selesai: buka undangan. Identitas stabil agar timer sampul tidak ter-reset.
+  const reveal = useCallback(() => setOpened(true), [setOpened]);
 
   return (
     <>
@@ -31,7 +33,7 @@ function Experience() {
       </Suspense>
       <InvitationContent />
       {/* Sampul gaya Crimson. Gerbang lama (EnvelopeGate) masih ada bila ingin kembali. */}
-      <CoverGate onOpen={open} />
+      <CoverGate onStart={start} onDone={reveal} />
       <PaperGrain />
       <MusicToggle />
     </>

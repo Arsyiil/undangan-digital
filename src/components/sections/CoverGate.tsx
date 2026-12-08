@@ -1,29 +1,55 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- ilustrasi & bunga sampul: gambar statis, animasi via motion.img */
+/* eslint-disable @next/next/no-img-element -- bunga sudut sampul: gambar statis, dianimasikan */
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { DoorOpen } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
+import { FlowerSweep } from "@/components/motion/FlowerSweep";
+import { LimasArt, LimasArtCover } from "@/components/motion/LimasArt";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useWedding } from "@/context/WeddingContext";
 import { asset } from "@/lib/asset";
 
 /**
  * Sampul pembuka bergaya "Crimson": ilustrasi rumah limas, kartu tamu dengan segel lilin,
- * bunga yang tumbuh di sudut, dan sampul yang terbelah dua saat dibuka.
+ * dan bunga yang tumbuh di sudut. Saat dibuka, kamera mulai dekat di pintu rumah limas
+ * lalu mundur perlahan memperlihatkan seluruh rumah, kemudian larut ke undangan.
  * Warna & huruf mengikuti tema undangan ini (config.theme), tombolnya tombol bawaan tema.
  */
 
-/** Kurva buka gerbang: mulai lembut, melaju stabil, lalu melambat panjang (tanpa sentakan di tengah). */
-const LUXE = [0.6, 0.04, 0.28, 1] as const;
 const SOFT = [0.22, 1, 0.36, 1] as const;
+/** Kamera mundur: lepas landas lembut, lalu melambat panjang hingga diam. */
+const PULL_BACK = [0.3, 0, 0.25, 1] as const;
 
-/** Urutan buka (detik): garis cahaya → sampul terbelah → lapisan memudar. */
-const T = { split: 0.3, splitDur: 2.0, end: 2.3 };
+/** Kamera maju menembus sampul: makin cepat. */
+const PUSH_IN = [0.5, 0, 0.75, 0] as const;
 
+/** Urutan buka (detik sejak tombol ditekan). */
+const T = {
+  /** Kamera maju menembus sampul, sampul memudar. */
+  push: 0.9,
+  /** Bunga & daun menyapu masuk lalu melesat keluar melewati kamera. */
+  sweepAt: 0.05,
+  sweep: 2.0,
+  /** Rumah limas (posisi dekat) muncul di balik bunga yang sedang menutupi layar. */
+  houseAt: 0.55,
+  houseIn: 0.45,
+  /** Kamera mundur dari pintu ke seluruh rumah, mulai saat bunga melesat keluar. */
+  zoomAt: 1.0,
+  zoom: 2.2,
+  /** Undangan mulai terlihat (sebelum kamera benar-benar diam agar menyambung). */
+  reveal: 2.75,
+  /** Lapisan sampul larut ke undangan. */
+  exit: 0.8,
+};
+/** Skala awal (dekat) & titik fokus kamera: pintu & tangga rumah limas. */
+const ZOOM_FROM = 2.4;
+const FOCUS = "50% 56%";
+/** Warna kertas cat air ilustrasi, agar tepi gambar menyatu dengan latar. */
+const PAPER = "#FCFBF6";
+
+// Ilustrasi rumah limas (berikut bunganya yang bergoyang) ada di LimasArt / src/config/limasFlowers.ts.
 const ART = {
-  // Satu ilustrasi rumah limas untuk ponsel & desktop.
-  house: asset("/images/rumah-limas-cover.webp"),
   floralCorner: asset("/images/floral_corner_crimson.webp"),
 };
 
@@ -138,7 +164,7 @@ function FloralBlooms({ delay, left, right }: { delay: number; left: string; rig
 
 /* ---------- Sampul ---------- */
 
-function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?: boolean }) {
+function Cover({ onOpen }: { onOpen: () => void }) {
   const { config, guestName } = useWedding();
   const reduce = useReducedMotion();
   const anim = reduce ? {} : { initial: "hidden", animate: "show" };
@@ -160,7 +186,6 @@ function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?
     <motion.div variants={item}>
       <MagneticButton
         onClick={onOpen}
-        tabIndex={decorative ? -1 : undefined}
         className="btn btn-primary relative overflow-hidden ring-1 ring-gold/60"
         ariaLabel="Buka undangan"
       >
@@ -178,15 +203,12 @@ function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?
   );
 
   return (
-    <div aria-hidden={decorative || undefined}>
+    <div>
       {/* ---------- Ponsel / tablet ---------- */}
       <motion.div {...anim} className="relative mx-auto flex min-h-svh w-full max-w-md flex-col justify-between overflow-hidden bg-bg1 lg:hidden">
-        <motion.img
-          variants={house}
-          alt="Ilustrasi Rumah Adat Limas Palembang"
-          src={ART.house}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-        />
+        <motion.div variants={house} className="pointer-events-none absolute inset-0">
+          <LimasArtCover alt="Ilustrasi Rumah Adat Limas Palembang" className="absolute inset-0" />
+        </motion.div>
         <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-bg1/40 via-transparent to-bg1/50" />
         {/* Pudar krem di atas agar nama & tanggal tetap terbaca di depan atap rumah */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[42%] bg-linear-to-b from-bg1 via-bg1/85 to-transparent" />
@@ -232,12 +254,9 @@ function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?
           <motion.figure variants={item} className="col-span-6 flex items-center justify-center">
             <div className="w-full max-w-md rounded-t-full rounded-b-3xl border-2 border-gold/70 bg-bg2 p-2 shadow-xl ring-1 ring-gold/30 ring-inset">
               <div className="overflow-hidden rounded-t-full rounded-b-[20px] border border-gold/40 bg-bg1">
-                <motion.img
-                  variants={house}
-                  alt="Ilustrasi Rumah Adat Limas Palembang"
-                  src={ART.house}
-                  className="aspect-3/4 max-h-[70svh] w-full object-cover object-center"
-                />
+                <motion.div variants={house} className="relative aspect-3/4 max-h-[70svh] w-full">
+                  <LimasArtCover alt="Ilustrasi Rumah Adat Limas Palembang" className="absolute inset-0" />
+                </motion.div>
               </div>
             </div>
           </motion.figure>
@@ -279,51 +298,62 @@ function Cover({ onOpen, decorative = false }: { onOpen: () => void; decorative?
   );
 }
 
-/* ---------- Gerbang: sampul terbelah dua ---------- */
+/* ---------- Gerbang: menembus taman bunga, lalu kamera mundur dari pintu rumah limas ---------- */
 
-function Half({ side, children }: { side: "left" | "right"; children: ReactNode }) {
-  const left = side === "left";
+/**
+ * Rumah limas memenuhi layar: muncul dalam posisi dekat (pintu & tangga), lalu kamera mundur
+ * perlahan sampai seluruh rumah terlihat di atas kertas cat air. Gambar diukur "contain" agar
+ * di akhir seluruh rumah tampak, baik di ponsel maupun desktop; tepi kertasnya menyatu dengan latar.
+ * Animasi memakai string `transform` agar dikerjakan GPU dan tetap mulus.
+ */
+function LimasZoom() {
   return (
     <motion.div
-      className="relative bg-bg1 will-change-transform [grid-area:1/1]"
-      style={{
-        clipPath: left ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)",
-        transformOrigin: left ? "left center" : "right center",
-      }}
-      initial={{ x: 0, rotateY: 0, opacity: 1 }}
-      exit={{
-        x: left ? "-52%" : "52%",
-        rotateY: left ? 12 : -12,
-        // Menipis di akhir agar tidak ada potongan saat sampul hilang
-        opacity: [1, 1, 0],
-        transition: {
-          x: { duration: T.splitDur, delay: T.split, ease: LUXE },
-          rotateY: { duration: T.splitDur, delay: T.split, ease: LUXE },
-          opacity: { duration: T.splitDur, delay: T.split, times: [0, 0.65, 1], ease: "easeIn" },
-        },
-      }}
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center overflow-hidden"
+      style={{ background: PAPER }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: T.houseIn, delay: T.houseAt, ease: "easeOut" }}
     >
-      {children}
-      {/* bayangan halus di tepi belahan — hanya muncul saat sampul terbelah */}
       <motion.div
-        aria-hidden
-        className={`pointer-events-none absolute inset-y-0 w-10 from-black/25 to-transparent ${
-          left ? "left-[calc(50%-2.5rem)] bg-linear-to-l" : "left-1/2 bg-linear-to-r"
-        }`}
-        initial={{ opacity: 0 }}
-        exit={{ opacity: 1, transition: { duration: 0.3, delay: T.split } }}
-      />
+        className="relative aspect-[895/1200] w-[min(100vw,calc(100svh*895/1200))] will-change-transform"
+        style={{ transformOrigin: FOCUS }}
+        initial={{ transform: `scale(${ZOOM_FROM})` }}
+        animate={{ transform: "scale(1)" }}
+        transition={{ duration: T.zoom, delay: T.zoomAt, ease: PULL_BACK }}
+      >
+        <LimasArt className="size-full" />
+      </motion.div>
     </motion.div>
   );
 }
 
 /**
- * Menutupi undangan sampai tombol ditekan. Dua salinan sampul dipotong di garis tengah;
- * saat dibuka, garis cahaya emas muncul lalu kedua belahan berayun menjauh.
+ * Menutupi undangan sampai tombol ditekan. Saat dibuka: kamera maju menembus sampul, bunga & daun
+ * menyapu masuk lalu melesat keluar melewati kamera (FlowerSweep), memperlihatkan rumah limas dari
+ * dekat; kamera lalu mundur ke seluruh rumah, kemudian sampul larut ke undangan.
+ *
+ * `onStart` dipanggil langsung di dalam klik (musik harus dimulai dari gesture pengguna);
+ * `onDone` dipanggil saat kamera hampir diam — di situlah undangan dibuka (`opened`),
+ * sehingga animasi pembuka di halaman pertama terlihat, bukan selesai di balik sampul.
  */
-export function CoverGate({ onOpen }: { onOpen: () => void }) {
+export function CoverGate({ onStart, onDone }: { onStart: () => void; onDone: () => void }) {
   const { opened } = useWedding();
   const reduce = useReducedMotion();
+  const [opening, setOpening] = useState(false);
+
+  useEffect(() => {
+    if (!opening) return;
+    const timer = window.setTimeout(onDone, (reduce ? 0 : T.reveal) * 1000);
+    return () => window.clearTimeout(timer);
+  }, [opening, reduce, onDone]);
+
+  const open = () => {
+    if (opening) return;
+    onStart();
+    setOpening(true);
+  };
 
   return (
     <AnimatePresence>
@@ -334,38 +364,21 @@ export function CoverGate({ onOpen }: { onOpen: () => void }) {
           aria-modal="true"
           aria-label="Sampul undangan"
           data-lenis-prevent
-          className="fixed inset-0 z-[70] overflow-x-hidden overflow-y-auto"
-          style={{ perspective: "1600px" }}
-          exit={reduce ? { opacity: 0, transition: { duration: 0.4 } } : { opacity: 0, transition: { delay: T.end - 0.3, duration: 0.5, ease: "easeOut" } }}
+          className="fixed inset-0 z-[70] overflow-x-hidden overflow-y-auto bg-bg1"
+          exit={{ opacity: 0, transition: { duration: reduce ? 0.4 : T.exit, ease: "easeOut" } }}
         >
-          {/* Cahaya keemasan dari celah tengah */}
           <motion.div
-            aria-hidden
-            className="pointer-events-none fixed inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 45% 65% at 50% 50%, rgba(255,240,205,0.95) 0%, rgba(254,207,143,0.5) 35%, transparent 72%)",
-            }}
-            initial={{ opacity: 0 }}
-            exit={reduce ? undefined : { opacity: [0, 1, 0], scaleX: [0.15, 1, 1.6], transition: { duration: 2.1, delay: T.split - 0.1, times: [0, 0.35, 1], ease: "easeInOut" } }}
-          />
+            className={opening ? "pointer-events-none" : undefined}
+            style={{ transformOrigin: "50% 45%" }}
+            animate={opening && !reduce ? { opacity: [1, 1, 0], transform: "scale(1.16)" } : { opacity: 1, transform: "scale(1)" }}
+            transition={{ duration: T.push, ease: PUSH_IN, opacity: { duration: T.push, times: [0, 0.4, 1], ease: "easeIn" } }}
+          >
+            <Cover onOpen={open} />
+          </motion.div>
 
-          <div className="grid">
-            <Half side="left">
-              <Cover onOpen={onOpen} />
-            </Half>
-            <Half side="right">
-              <Cover onOpen={onOpen} decorative />
-            </Half>
-          </div>
-
-          {/* Garis cahaya di belahan, tepat sebelum terbuka */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none fixed inset-y-0 left-1/2 z-10 w-[2px] -translate-x-1/2 bg-[rgba(255,236,190,0.95)] shadow-[0_0_24px_6px_rgba(254,207,143,0.7)]"
-            initial={{ opacity: 0, scaleY: 0 }}
-            exit={reduce ? undefined : { opacity: [0, 1, 0], scaleY: [0, 1, 1], transition: { duration: 0.8, times: [0, 0.5, 1] } }}
-          />
+          {opening && !reduce && <LimasZoom />}
+          {/* Selalu dirender agar gambarnya termuat lebih dulu; bergerak hanya saat dibuka */}
+          {!reduce && <FlowerSweep active={opening} delay={T.sweepAt} duration={T.sweep} />}
         </motion.div>
       )}
     </AnimatePresence>
