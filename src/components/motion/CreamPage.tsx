@@ -132,6 +132,15 @@ export const PAGE_TEXTURE = {
     red: { src: asset("/images/page-frames/red.webp?v=2"), paper: "#5A201A" },
   },
   /**
+   * Bingkai yang sama dipisah (scripts/frame-flowers.cjs): kertas + pita songket (diam) dan
+   * bunga transparan yang bergoyang di atasnya (lihat FrameFlowers).
+   */
+  frameSplit: {
+    cream: { paper: asset("/images/page-frames/cream-paper.webp?v=1"), flowers: asset("/images/page-frames/cream-flowers.webp?v=1") },
+    white: { paper: asset("/images/page-frames/white-paper.webp?v=1"), flowers: asset("/images/page-frames/white-flowers.webp?v=1") },
+    red: { paper: asset("/images/page-frames/red-paper.webp?v=1"), flowers: asset("/images/page-frames/red-flowers.webp?v=1") },
+  },
+  /**
    * Barisan tumpal songket dari tepi atas tiap lukisan (scripts/painted-pieces.cjs), sudah
    * dibalik menghadap ke atas. `gap`: x celah antar-tumpal di lukisan sumber, tempat ubin
    * dipotong; dipakai menyelaraskan ubin dengan tumpal bingkai halaman di bawahnya.
@@ -196,6 +205,54 @@ function SongketDivider({ from, to }: { from: PageTone; to: PageTone }) {
   );
 }
 
+/**
+ * Bunga bingkai lukisan bergoyang pelan dari keempat sudutnya. Tiap sudut hanya menggambar
+ * 60% × 60% bingkai (hemat memori di ponsel) dan memudar di sambungan tengah. Arah ayunnya
+ * dicerminkan (kiri-atas & kanan-bawah searah, dua lainnya berlawanan) dan serempak, sehingga
+ * sulur yang melintasi sambungan (bingkai marun) bergerak seiring tanpa tampak terputus.
+ */
+const FLOWER_CORNERS = [
+  { pos: "top-0 left-0", inner: "top-0 left-0", origin: "0% 0%", dir: 1, fade: ["to right", "to bottom"] },
+  { pos: "top-0 right-0", inner: "top-0 right-0", origin: "100% 0%", dir: -1, fade: ["to left", "to bottom"] },
+  { pos: "bottom-0 left-0", inner: "bottom-0 left-0", origin: "0% 100%", dir: -1, fade: ["to right", "to top"] },
+  { pos: "bottom-0 right-0", inner: "bottom-0 right-0", origin: "100% 100%", dir: 1, fade: ["to left", "to top"] },
+] as const;
+const FLOWER_SWAY = 0.8;
+const FLOWER_SWAY_SECONDS = 7;
+
+function FrameFlowers({ src }: { src: string }) {
+  return (
+    <>
+      {FLOWER_CORNERS.map((c) => {
+        // Pudar di 40–60% bingkai = 67–100% potongan selebar 60%.
+        const mask = c.fade.map((dir) => `linear-gradient(${dir}, #000 66.7%, transparent 100%)`).join(", ");
+        return (
+          <div
+            key={c.origin}
+            className={`limas-sway absolute ${c.pos} h-[60%] w-[60%]`}
+            style={
+              {
+                transformOrigin: c.origin,
+                animationDuration: `${FLOWER_SWAY_SECONDS}s`,
+                "--sway": `${c.dir * FLOWER_SWAY}deg`,
+                WebkitMaskImage: mask,
+                maskImage: mask,
+                WebkitMaskComposite: "source-in",
+                maskComposite: "intersect",
+              } as CSSProperties
+            }
+          >
+            {/* Gambar seukuran bingkai penuh, ditambatkan ke sudutnya agar sejajar dengan kertas */}
+            <div className={`absolute ${c.inner} h-[166.667%] w-[166.667%]`}>
+              <Image src={src} alt="" fill sizes="(max-width: 500px) 100vw, 500px" draggable={false} className="object-cover" />
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 export function CreamPage({
   children,
   tone = "cream",
@@ -220,6 +277,8 @@ export function CreamPage({
   const t = PRESETS[backgroundStyle][tone === "red" ? "red" : "cream"];
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.08 });
+  // Bunga bingkai hanya digambar & bergoyang selama halaman ini (hampir) terlihat.
+  const nearView = useInView(ref, { margin: "200px 0px" });
   const show = active ?? inView;
 
   const textured = backgroundStyle !== "songketMalam";
@@ -229,6 +288,7 @@ export function CreamPage({
   // untuk gaya latar tanpa bingkai.
   const showSideGarlands = !textured && ornament === "songket" && !divider;
   const frame = PAGE_TEXTURE.frame[tone];
+  const frameSplit = PAGE_TEXTURE.frameSplit[tone];
 
   const pageStyle = !textured ? { backgroundColor: t.base } : { backgroundColor: frame.paper };
 
@@ -243,7 +303,7 @@ export function CreamPage({
           <div className="sticky top-0 h-svh w-full">
             <div className="relative h-full w-full">
               <Image
-                src={frame.src}
+                src={frameSplit.paper}
                 alt=""
                 fill
                 sizes="(max-width: 500px) 100vw, 500px"
@@ -251,6 +311,7 @@ export function CreamPage({
                 priority={index === 0}
                 className="object-cover"
               />
+              {nearView && <FrameFlowers src={frameSplit.flowers} />}
             </div>
           </div>
         </div>
