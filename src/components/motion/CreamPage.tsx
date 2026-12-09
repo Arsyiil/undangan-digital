@@ -295,6 +295,17 @@ export function CreamPage({
   return (
     <div ref={ref} className={`relative isolate overflow-x-clip ${isRed ? "palembang-dark" : ""}`} style={pageStyle}>
       {divider && <SongketDivider from={prev} to={tone} />}
+      {/* Terang ↔ marun: garis pertemuan dua pita songket dilebur dengan gradasi warna tengah */}
+      {divider && (prev === "red") !== (tone === "red") && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-8 z-[11] h-16"
+          style={{
+            background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${PAGE_TEXTURE.frame[prev].paper} 55%, ${frame.paper}) 50%, transparent 100%)`,
+            opacity: 0.8,
+          }}
+        />
+      )}
       {/* Bingkai lukisan dipaku di layar selama halaman ini dibaca (sticky), lalu ikut tergulir
           keluar bersama halamannya; halaman berikutnya membawa bingkainya sendiri. overflow-clip
           (bukan hidden) agar sticky tetap bekerja. */}

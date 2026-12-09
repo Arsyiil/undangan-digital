@@ -22,24 +22,25 @@ import { WeddingFilter } from "./WeddingFilter";
 import { Wishes } from "./Wishes";
 
 /**
- * Urutan halaman & warnanya: warna dicampur bergiliran krem → putih → marun, tidak ada dua
- * halaman berdampingan yang sewarna.
- *   Krem  (bunga tanjung emas), Putih (bunga teratai emas), Marun (bunga cempaka emas).
+ * Urutan halaman & warnanya: warna dicampur, tapi dirangkai agar melebur:
+ *   - putih hanya bersebelahan dengan krem (tak pernah langsung bertemu marun);
+ *   - marun hadir berpasangan & selalu diapit krem, jadi pergantian terang↔gelap tidak terlalu sering.
+ *   Krem (bunga tanjung emas), Putih (bunga teratai emas), Marun (bunga cempaka emas).
  * Penutup marun sebagai akhir. Setiap pergantian warna diberi pita songket (lihat CreamPage).
  */
 const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornament: PageOrnamentVariant; medallion?: boolean }[] = [
   { id: "hero", Section: Hero, tone: "cream", ornament: "cover", medallion: true },
   { id: "couple", Section: Couple, tone: "white", ornament: "songket", medallion: true },
-  { id: "story", Section: Story, tone: "red", ornament: "songket" },
-  { id: "gallery", Section: Gallery, tone: "cream", ornament: "minimal" },
-  { id: "footage", Section: Footage, tone: "white", ornament: "minimal" },
-  { id: "verse", Section: Verse, tone: "red", ornament: "minimal" },
-  { id: "events", Section: Events, tone: "cream", ornament: "songket" },
-  { id: "dresscode", Section: Dresscode, tone: "white", ornament: "songket" },
+  { id: "story", Section: Story, tone: "cream", ornament: "songket" },
+  { id: "gallery", Section: Gallery, tone: "red", ornament: "minimal" },
+  { id: "footage", Section: Footage, tone: "red", ornament: "minimal" },
+  { id: "verse", Section: Verse, tone: "cream", ornament: "minimal" },
+  { id: "events", Section: Events, tone: "white", ornament: "songket" },
+  { id: "dresscode", Section: Dresscode, tone: "cream", ornament: "songket" },
   { id: "countdown", Section: Countdown, tone: "red", ornament: "songket", medallion: true },
-  { id: "rsvp", Section: Rsvp, tone: "cream", ornament: "songket" },
-  { id: "gift", Section: Gift, tone: "white", ornament: "songket", medallion: true },
-  { id: "filter", Section: WeddingFilter, tone: "red", ornament: "minimal" },
+  { id: "rsvp", Section: Rsvp, tone: "red", ornament: "songket" },
+  { id: "gift", Section: Gift, tone: "cream", ornament: "songket", medallion: true },
+  { id: "filter", Section: WeddingFilter, tone: "white", ornament: "minimal" },
   { id: "wishes", Section: Wishes, tone: "cream", ornament: "songket" },
   { id: "closing", Section: Closing, tone: "red", ornament: "cover", medallion: true },
 ];
