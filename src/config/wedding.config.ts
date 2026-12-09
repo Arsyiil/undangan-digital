@@ -394,7 +394,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   },
   photos: {
     gate: asset("/images/gate-rumah-limas.webp"),
-    cover: asset("/images/cover.webp?v=3"),
+    cover: asset("/images/cover.webp?v=4"),
     groom: asset("/images/groom.webp?v=2"),
     bride: asset("/images/bride.webp?v=1"),
   },
