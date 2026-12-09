@@ -202,8 +202,6 @@ export interface WeddingConfig {
   /** Bingkai bunga bergerak di sekitar foto. Isi null untuk mematikan. */
   photoFrameFlorals: PhotoFrameFlorals | null;
   gallery: GalleryItem[];
-  /** Video singkat "Save the Date" (opsional), diputar di seksi Save the Date. */
-  saveTheDateVideo?: { videoUrl: string; poster: string };
   footage: Footage;
   weddingFilter: WeddingFilter;
 
@@ -304,7 +302,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   story: [
     {
       id: "first-meet",
-      photo: asset("/images/story/DSC_0436.webp?v=1"),
+      photo: asset("/images/story/story-putih-1.webp?v=1"),
       title: "First Meet",
       dateLabel: "Juli 2022",
       story:
@@ -313,7 +311,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     },
     {
       id: "relationship",
-      photo: asset("/images/story/DSC_0340.webp?v=1"),
+      photo: asset("/images/story/story-putih-2.webp?v=1"),
       title: "The Beginning",
       dateLabel: "Juli 2022",
       story:
@@ -322,7 +320,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     },
     {
       id: "lamaran",
-      photo: asset("/images/story/DSC_9282.webp?v=2"),
+      photo: asset("/images/story/story-hitam-1.webp?v=1"),
       title: "The Proposal",
       dateLabel: "November 2026",
       story:
@@ -331,7 +329,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     },
     {
       id: "forever",
-      photo: asset("/images/story/DSC_1219.webp?v=2"),
+      photo: asset("/images/story/story-hitam-2.webp?v=1"),
       title: "We're Forever",
       dateLabel: "Januari 2027",
       story:
@@ -396,50 +394,67 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   },
   photos: {
     gate: asset("/images/gate-rumah-limas.webp"),
-    cover: asset("/images/cover.webp?v=2"),
+    cover: asset("/images/cover.webp?v=3"),
     groom: asset("/images/groom.webp?v=2"),
     bride: asset("/images/bride.webp?v=1"),
   },
-  // 30 foto pre-wedding hasil edit, 10 per tema (public/images/gallery, versi kecil di gallery/thumb)
+  // Semua foto pre-wedding hasil edit (51), dikelompokkan per tema (public/images/gallery, versi kecil di gallery/thumb)
   gallery: [
     // Adat Palembang (Aesan Gede)
     gallery("1038", "Raja dan ratu sehari"),
     gallery("0798", "Ratu sehari"),
+    gallery("0877", "Bersanding dalam kemegahan"),
     gallery("0864", "Dua hati, satu adat"),
+    gallery("0764", "Anggun dalam Aesan Gede"),
     gallery("1172", "Kemilau emas Palembang"),
     gallery("1121", "Saling menatap, saling menjaga"),
+    gallery("0894", "Genggaman yang menguatkan"),
     gallery("0993", "Di antara warisan leluhur"),
+    gallery("1060", "Gagah dalam songket"),
     gallery("1285", "Menanti sang permaisuri"),
+    gallery("1219", "Restu yang kami jaga"),
     gallery("1029", "Di bawah tirai doa"),
+    gallery("0906", "Melangkah berdua"),
     gallery("1111", "Senyum yang dinanti"),
+    gallery("1129", "Bersanding penuh syukur"),
     gallery("1312", "Waktu seakan berhenti"),
+    gallery("1336", "Pulang ke tempat yang sama"),
     // Busana putih & kerudung putih
     gallery("9033", "Putih, suci, dan tulus"),
     gallery("0031", "Di balik kerudung putih"),
     gallery("9145", "Pelukan paling hangat"),
+    gallery("9282", "Bergandeng tangan"),
     gallery("9515", "Senyum untukmu"),
     gallery("0060", "Janji di balik tudung"),
+    gallery("9081", "Bersandar padamu"),
     gallery("9426", "Menatap hari esok"),
+    gallery("9172", "Rumah dalam dekapan"),
     gallery("9325", "Tak ingin melepas"),
+    gallery("9509", "Sepasang yang serasi"),
     gallery("9669", "Untukmu, sepenuh hati"),
+    gallery("9243", "Lembut seperti doa"),
     gallery("0069", "Sedekat doa"),
+    gallery("9334", "Di sisimu, selalu"),
+    gallery("9612", "Bisikan cinta"),
+    gallery("9364", "Menjagamu dalam diam"),
+    gallery("9666", "Siap melangkah"),
     gallery("9871", "Anggun bergaun putih"),
     // Busana hitam
     gallery("0244", "Tetap di sisimu"),
     gallery("0547", "Anggun dalam hitam"),
     gallery("0265", "Sandaran ternyaman"),
+    gallery("0436", "Jarak yang menyatukan"),
     gallery("0156", "Dua arah, satu tujuan"),
     gallery("0379", "Tawa kecil kita"),
+    gallery("0099", "Tatapan yang tenang"),
     gallery("0654", "Gagah dan tenang"),
+    gallery("0294", "Menunggu dengan sabar"),
     gallery("0303", "Saling melengkapi"),
     gallery("0395", "Rahasia berdua"),
+    gallery("0340", "Santai bersamamu"),
     gallery("0314", "Duduk berdua"),
     gallery("0490", "Dekap yang erat"),
   ],
-  saveTheDateVideo: {
-    videoUrl: asset("/video/save-the-date-ampera.mp4?v=1"),
-    poster: asset("/images/save-the-date-ampera-poster.webp?v=1"),
-  },
   footage: {
     title: "Our Footage",
     subtitle: "Sepenggal cerita yang kami abadikan sebelum hari bahagia.",

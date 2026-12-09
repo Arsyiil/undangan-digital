@@ -5,6 +5,7 @@ import { OrnateFrame } from "@/components/motion/OrnateFrame";
 import { BungaTanjungIcon, InstagramIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { useWedding } from "@/context/WeddingContext";
+import { JustifiedText } from "@/components/ui/JustifiedText";
 import type { SocialLink } from "@/config/wedding.config";
 
 function Person({
@@ -94,7 +95,7 @@ export function Couple() {
           <Reveal mask index={1}>{config.coupleHeadline}</Reveal>
         </h2>
         <Reveal index={2}>
-          <p className="t-body mx-auto mt-4 max-w-sm text-ink2">{config.introText}</p>
+          <JustifiedText text={config.introText} className="t-body mx-auto mt-4 max-w-sm text-ink2 [text-align-last:center]" />
         </Reveal>
       </div>
 

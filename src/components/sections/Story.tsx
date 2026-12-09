@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StoryFrame } from "@/components/ui/StoryFrame";
 import { useWedding } from "@/context/WeddingContext";
+import { JustifiedText } from "@/components/ui/JustifiedText";
 
 export function Story() {
   const { config } = useWedding();
@@ -41,7 +42,7 @@ export function Story() {
               <Reveal mask index={1}>{s.title}</Reveal>
             </h3>
             <Reveal index={2}>
-              <p className="t-body mt-2 text-ink2">{s.story}</p>
+              <JustifiedText text={s.story} className="t-body mt-2 text-ink2" />
             </Reveal>
             {s.quote && (
               <Reveal index={3}>

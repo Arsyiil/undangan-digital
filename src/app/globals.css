@@ -433,3 +433,12 @@ body {
     animation: none !important;
   }
 }
+
+/* Panel isi halaman tanpa isian (bunga bingkai lukisan tetap terlihat): teks diberi pendar
+   tipis sewarna kertas agar tetap terbaca saat melintas di atas bunga & pita songket. */
+.page-panel :where(h1, h2, h3, h4, p, span, li, a, dt, dd, label, time, blockquote) {
+  text-shadow:
+    0 0 3px var(--panel-paper),
+    0 0 8px var(--panel-paper),
+    0 0 14px var(--panel-paper);
+}

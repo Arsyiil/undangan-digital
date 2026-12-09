@@ -52,10 +52,17 @@ const ART = {
   bottom: asset("/images/cover/floral-bottom.webp?v=1"),
   janurLeft: asset("/images/cover/janur-left.webp?v=1"),
   janurRight: asset("/images/cover/janur-right.webp?v=1"),
-  damask: asset("/images/damask-cream.webp?v=1"),
 };
 /** Warna kertas latar, tampil sebelum gambar latar termuat. */
 const PAPER = "#F7F2EA";
+/**
+ * Panggung sampul menempati tempat yang sama dengan kolom isi undangan (InvitationContent):
+ * memenuhi layar ponsel; di tablet kolom 500px di tengah; di desktop kolom kanan 480/500px,
+ * sehingga foto pasangan (DesktopCover) di kiri sudah tampil dan tirai membuka tepat di atas isinya.
+ */
+const STAGE =
+  "absolute inset-y-0 left-1/2 w-full max-w-[500px] -translate-x-1/2 overflow-hidden [container-type:size] " +
+  "lg:right-0 lg:left-auto lg:w-[480px] lg:max-w-none lg:translate-x-0 xl:w-[500px]";
 
 // Label varian: hidden → show (masuk) → leaving (teks pudar) → exit (tirai naik).
 // Gerak memakai string `transform` (bukan x/y/scale terpisah) agar dijalankan GPU (WAAPI):
@@ -281,22 +288,13 @@ function CoverScreen({ opening, onOpen }: { opening: boolean; onOpen: () => void
       data-lenis-prevent
       // Saat dibuka, goyangan bunga dihentikan agar browser hanya menggeser satu lapisan (tirai).
       className={`fixed inset-0 z-[70] overflow-hidden ${opening ? "pointer-events-none [&_.limas-sway]:[animation-play-state:paused]" : ""}`}
-      style={{
-        backgroundColor: PAPER,
-        backgroundImage: `url(${ART.damask})`,
-        backgroundSize: "300px 300px",
-      }}
       variants={reduce ? fadeExit : curtain}
       initial={reduce ? false : "hidden"}
       animate={opening ? "leaving" : "show"}
       exit="exit"
     >
-      {/* Panggung potret: memenuhi layar ponsel; di layar lebar tetap berproporsi lukisan di
-          tengah, sisi kiri-kanannya kertas krem bermotif. Ukuran lapisan dalam cqw/cqh panggung. */}
-      <div
-        className="absolute inset-y-0 left-1/2 w-[min(100vw,62svh)] -translate-x-1/2 overflow-hidden [container-type:size] lg:shadow-[0_0_70px_rgba(90,35,20,0.22)]"
-        style={{ backgroundColor: PAPER }}
-      >
+      {/* Panggung potret di posisi kolom isi undangan (lihat STAGE). Ukuran lapisan dalam cqw/cqh panggung. */}
+      <div className={`${STAGE} shadow-[0_0_80px_-25px_rgba(61,43,31,0.22)]`} style={{ backgroundColor: PAPER }}>
         {/* A + B. Latar & rumah limas: diperbesar saat diam, mundur ke 1× saat dibuka */}
         <motion.div variants={scene} className="absolute inset-0 z-10" style={{ transformOrigin: "50% 50%" }}>
           <motion.img variants={backdrop} src={ART.backdrop} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
@@ -405,13 +403,10 @@ function Loader({ progress }: { progress: number }) {
       aria-live="polite"
       aria-label={`Memuat undangan ${pct}%`}
       className="fixed inset-0 z-[71] overflow-hidden"
-      style={{ backgroundColor: PAPER, backgroundImage: `url(${ART.damask})`, backgroundSize: "300px 300px" }}
+      style={{ backgroundColor: PAPER }}
       exit={{ opacity: 0, transition: { duration: 0.9, ease: "easeInOut" } }}
     >
-      <div
-        className="absolute inset-y-0 left-1/2 w-[min(100vw,62svh)] -translate-x-1/2 overflow-hidden [container-type:size] lg:shadow-[0_0_70px_rgba(90,35,20,0.22)]"
-        style={{ backgroundColor: PAPER }}
-      >
+      <div className={STAGE}>
         {/* Ukuran, posisi & skala sama dengan LimasHouse di sampul */}
         <div className="absolute inset-0" style={{ transform: `scale(${SCENE_ZOOM})` }}>
           <div className="absolute inset-x-0 bottom-[18cqh] flex justify-center">

@@ -2,7 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { SongketCornerGarland } from "@/components/motion/StaggeredPalembangOrnaments";
 import { asset } from "@/lib/asset";
 import type { PalembangBackgroundKey } from "@/config/wedding.config";
@@ -303,14 +303,14 @@ export function CreamPage({
       <div data-page-out>
         <div data-page-in>
           {textured ? (
-            // Panel berbingkai emas ganda di atas lukisan: isian kertas tembus pandang + blur
-            // agar teks terbaca jelas, sementara ornamen di tepi luar panel tetap tajam.
+            // Panel berbingkai emas ganda di atas lukisan, tanpa isian: bunga di sudut bingkai
+            // lukisan tetap terlihat utuh (tidak tertutup panel).
             // Jarak pakai padding (bukan margin) agar tak "bocor" keluar halaman lewat margin
             // collapse dan membuka celah di antara halaman.
             <div className={`px-3 pb-16 ${divider ? "pt-14" : index === 0 ? "pt-6" : "pt-12"}`}>
               <div
-                className="relative rounded-[28px] border border-gold/60 shadow-[0_10px_30px_-12px_rgba(60,20,12,0.35)] backdrop-blur-[3px]"
-                style={{ backgroundColor: `color-mix(in srgb, ${frame.paper} ${isRed ? 80 : 84}%, transparent)` }}
+                className="page-panel relative rounded-[28px] border border-gold/60"
+                style={{ "--panel-paper": frame.paper } as CSSProperties}
               >
                 <div aria-hidden className="pointer-events-none absolute inset-[5px] rounded-[23px] border border-gold/35" />
                 {children}
