@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { OrnateFrame } from "@/components/motion/OrnateFrame";
 import { PopOrnament } from "@/components/motion/PopOrnament";
-import { FlowerColumn } from "@/components/motion/FlowerColumn";
 import { Monogram } from "@/components/ui/icons";
 import { useWedding } from "@/context/WeddingContext";
 
@@ -45,10 +44,6 @@ export function Hero() {
     >
       {/* Lapisan cahaya lembut (statis di balik teks inti agar nama & tanggal langsung terbaca) */}
       <div aria-hidden className="aurora" />
-      {/* Lapisan 1 (tepi/sudut): kolom bunga sudut kiri & kanan — muncul membesar (pop up) dari sudut,
-          setelah sampul selesai larut agar efeknya terlihat */}
-      <FlowerColumn effect="pop" active={active} delay={2.1} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
-      <FlowerColumn effect="pop" mirror active={active} delay={2.3} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 
       {/* Lapisan 2 (+220ms): Mahkota Aesan Gede di atas monogram */}
       <PopOrnament name="aesanCrown" active={active} delay={0.37 + OPEN} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />

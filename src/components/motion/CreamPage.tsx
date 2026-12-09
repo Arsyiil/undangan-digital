@@ -4,7 +4,6 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 import { SongketCornerGarland } from "@/components/motion/StaggeredPalembangOrnaments";
-import { BotanicalCorner } from "@/components/motion/BotanicalCorner";
 import { asset } from "@/lib/asset";
 import type { PalembangBackgroundKey } from "@/config/wedding.config";
 import { useWedding } from "@/context/WeddingContext";
@@ -123,83 +122,76 @@ export const PAGE_TEXTURE = {
   white: { base: "#FFFFFF", tile: asset("/images/damask-white.webp?v=1") },
   red: { base: "#5A1C17", tile: asset("/images/songket-red.webp?v=1") },
   size: "300px 300px",
-  divider: {
-    src: asset("/images/songket-divider.webp?v=1"),
-    /** Siluet pita + celah ukirannya (scripts/divider-holes.cjs). */
-    holes: asset("/images/songket-divider-holes.png?v=1"),
-    w: 1400,
-    h: 347,
-    line: 53.32,
+  /**
+   * Bingkai lukisan 9:16 tiap warna halaman (scripts/page-frames.cjs) + warna bidang tengahnya.
+   * Dipaku di layar selama halaman itu dibaca (lihat CreamPage).
+   */
+  frame: {
+    cream: { src: asset("/images/page-frames/cream.webp?v=2"), paper: "#FAF5EF" },
+    white: { src: asset("/images/page-frames/white.webp?v=2"), paper: "#F9F8F4" },
+    red: { src: asset("/images/page-frames/red.webp?v=2"), paper: "#5A201A" },
+  },
+  /**
+   * Barisan tumpal songket dari tepi atas tiap lukisan (scripts/painted-pieces.cjs), sudah
+   * dibalik menghadap ke atas. `gap`: x celah antar-tumpal di lukisan sumber, tempat ubin
+   * dipotong; dipakai menyelaraskan ubin dengan tumpal bingkai halaman di bawahnya.
+   */
+  songket: {
+    tile: {
+      cream: { src: asset("/images/painted/songket-cream.webp?v=2"), gap: 577 },
+      white: { src: asset("/images/painted/songket-white.webp?v=2"), gap: 576 },
+      red: { src: asset("/images/painted/songket-red.webp?v=2"), gap: 643 },
+    },
+    /** Tinggi ubin & ukuran lukisan sumber (px). */
+    h: 135,
+    srcW: 1512,
+    srcH: 2688,
   },
 } as const;
 
 export type PageTone = "cream" | "white" | "red";
 
-const TONE_RANK: Record<PageTone, number> = { cream: 0, white: 1, red: 2 };
-
 export type PageOrnamentVariant = "songket" | "cover" | "minimal";
 
 /**
- * Pita ukir emas di batas halaman: muncul tenang dengan kurva ease-out (1.15s)
- * di area tepi pergantian halaman, lalu kilau emas menyapu perlahan.
- * `backing`: tekstur pengisi celah ukiran pita — dipakai bila pita menumpang di halaman
- * putih, agar putihnya tidak tembus di sela ukiran emas.
+ * Pembatas halaman bergaya lukisan: barisan tumpal songket halaman sebelumnya, menghadap ke
+ * atas, duduk tepat di atas garis batas. Bingkai halaman baru membawa tumpalnya sendiri yang
+ * menggantung ke bawah dari garis yang sama, jadi keduanya bertemu pangkal-ke-pangkal seperti
+ * tepi kain songket. Skalanya mengikuti bingkai (object-cover setinggi layar) dan ubinnya
+ * diselaraskan dengan tumpal bingkai halaman baru. Muncul tenang dari tengah ke tepi.
  */
-function SongketDivider({ flip, backing }: { flip: boolean; backing?: PageTone }) {
+function SongketDivider({ from, to }: { from: PageTone; to: PageTone }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
-  const d = PAGE_TEXTURE.divider;
-  const hidden = { clipPath: "inset(0% 50% 0% 50%)", opacity: 0, scaleY: 0.92 };
+  const s = PAGE_TEXTURE.songket;
+  // Skala bingkai = max(lebar/srcW, tinggi layar/srcH) → tinggi pita dalam skala yang sama.
+  const band = `max(calc(100cqw * ${s.h / s.srcW}), calc(100svh * ${s.h / s.srcH}))`;
+  // Pangkal ubin di celah tumpal bingkai halaman baru, relatif ke tengah bingkai.
+  const phase = `calc(50cqw + ${band} * ${(s.tile[to].gap - s.srcW / 2) / s.h})`;
+  const hidden = { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 };
 
   return (
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-10 select-none"
-      style={{ transform: `translateY(-${flip ? 100 - d.line : d.line}%)` }}
+      className="pointer-events-none absolute inset-x-0 top-0 z-10 -translate-y-full select-none [container-type:inline-size]"
     >
       <motion.div
-        style={{ transformOrigin: `50% ${flip ? 100 - d.line : d.line}%` }}
         initial={reduce ? false : hidden}
-        animate={inView || reduce ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scaleY: 1 } : hidden}
-        transition={{
-          clipPath: { duration: 1.15, ease: CALM_EASE },
-          opacity: { duration: 0.85, ease: CALM_EASE },
-          scaleY: { duration: 1.05, delay: 0.15, ease: CALM_EASE },
+        animate={inView || reduce ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : hidden}
+        transition={{ clipPath: { duration: 1.15, ease: CALM_EASE }, opacity: { duration: 0.85, ease: CALM_EASE } }}
+        style={{
+          height: band,
+          backgroundImage: `url(${s.tile[from].src})`,
+          backgroundRepeat: "repeat-x",
+          backgroundSize: "auto 100%",
+          backgroundPositionX: phase,
+          // Tepi atas (kertas di atas bunga tumpal) melebur ke halaman sebelumnya.
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 14%)",
+          maskImage: "linear-gradient(to bottom, transparent, #000 14%)",
         }}
-      >
-        <div className="relative" style={flip ? { transform: "scaleY(-1)" } : undefined}>
-          {backing && (
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundColor: PAGE_TEXTURE[backing].base,
-                backgroundImage: `url(${PAGE_TEXTURE[backing].tile})`,
-                backgroundSize: PAGE_TEXTURE.size,
-                WebkitMaskImage: `url(${d.holes})`,
-                maskImage: `url(${d.holes})`,
-                WebkitMaskSize: "100% 100%",
-                maskSize: "100% 100%",
-                maskMode: "luminance",
-              }}
-            />
-          )}
-          <Image
-            src={d.src}
-            alt=""
-            width={d.w}
-            height={d.h}
-            sizes="500px"
-            draggable={false}
-            className="relative h-auto w-full drop-shadow-[0_2px_3px_rgba(40,10,8,0.28)]"
-          />
-          <div
-            className="frame-glint absolute inset-0"
-            style={{ WebkitMaskImage: `url(${d.src})`, maskImage: `url(${d.src})`, WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }}
-          />
-        </div>
-      </motion.div>
+      />
     </div>
   );
 }
@@ -232,34 +224,38 @@ export function CreamPage({
 
   const textured = backgroundStyle !== "songketMalam";
   const isRed = textured && tone === "red";
-  const isWhite = textured && tone === "white";
   const divider = textured && prev !== undefined && prev !== tone;
-  /** Pita dibalik bila halaman ini lebih terang dari sebelumnya; pita menumpang di halaman yang lebih gelap. */
-  const flip = divider && TONE_RANK[tone] < TONE_RANK[prev];
-  const bandTone = flip ? prev : tone;
-  const showSideGarlands = ornament === "songket" && !divider;
-  const showBotanical = textured && tone !== "red" && ornament !== "cover" && index !== undefined;
+  // Bingkai lukisan sudah membawa dedaunan & bunga di sudut, jadi untaian sudut lama hanya
+  // untuk gaya latar tanpa bingkai.
+  const showSideGarlands = !textured && ornament === "songket" && !divider;
+  const frame = PAGE_TEXTURE.frame[tone];
 
-  const pageStyle = !textured
-    ? { backgroundColor: t.base }
-    : isRed
-      ? { backgroundColor: PAGE_TEXTURE.red.base, backgroundImage: `url(${PAGE_TEXTURE.red.tile})`, backgroundSize: PAGE_TEXTURE.size }
-      : undefined;
+  const pageStyle = !textured ? { backgroundColor: t.base } : { backgroundColor: frame.paper };
 
   return (
     <div ref={ref} className={`relative isolate overflow-x-clip ${isRed ? "palembang-dark" : ""}`} style={pageStyle}>
-      {divider && <SongketDivider flip={flip} backing={bandTone === "white" ? (flip ? tone : prev) : undefined} />}
+      {divider && <SongketDivider from={prev} to={tone} />}
+      {/* Bingkai lukisan dipaku di layar selama halaman ini dibaca (sticky), lalu ikut tergulir
+          keluar bersama halamannya; halaman berikutnya membawa bingkainya sendiri. overflow-clip
+          (bukan hidden) agar sticky tetap bekerja. */}
+      {textured && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
+          <div className="sticky top-0 h-svh w-full">
+            <div className="relative h-full w-full">
+              <Image
+                src={frame.src}
+                alt=""
+                fill
+                sizes="(max-width: 500px) 100vw, 500px"
+                draggable={false}
+                priority={index === 0}
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      )}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        {isWhite && (
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundColor: PAGE_TEXTURE.white.base,
-              backgroundImage: `url(${PAGE_TEXTURE.white.tile})`,
-              backgroundSize: PAGE_TEXTURE.size,
-            }}
-          />
-        )}
         {!textured && (
           <>
             <div
@@ -295,9 +291,6 @@ export function CreamPage({
           </>
         )}
 
-        {/* Rangkaian cat air di sudut bawah: pakis -> teratai -> kuntum & kelopak */}
-        {showBotanical && <BotanicalCorner variant={Math.floor(index / 2)} side={index % 2 ? "right" : "left"} />}
-
         {t.edgeFade && !textured && (
           <div
             className="absolute inset-0"
@@ -308,7 +301,25 @@ export function CreamPage({
         )}
       </div>
       <div data-page-out>
-        <div data-page-in>{children}</div>
+        <div data-page-in>
+          {textured ? (
+            // Panel berbingkai emas ganda di atas lukisan: isian kertas tembus pandang + blur
+            // agar teks terbaca jelas, sementara ornamen di tepi luar panel tetap tajam.
+            // Jarak pakai padding (bukan margin) agar tak "bocor" keluar halaman lewat margin
+            // collapse dan membuka celah di antara halaman.
+            <div className={`px-3 pb-16 ${divider ? "pt-14" : index === 0 ? "pt-6" : "pt-12"}`}>
+              <div
+                className="relative rounded-[28px] border border-gold/60 shadow-[0_10px_30px_-12px_rgba(60,20,12,0.35)] backdrop-blur-[3px]"
+                style={{ backgroundColor: `color-mix(in srgb, ${frame.paper} ${isRed ? 80 : 84}%, transparent)` }}
+              >
+                <div aria-hidden className="pointer-events-none absolute inset-[5px] rounded-[23px] border border-gold/35" />
+                {children}
+              </div>
+            </div>
+          ) : (
+            children
+          )}
+        </div>
       </div>
     </div>
   );

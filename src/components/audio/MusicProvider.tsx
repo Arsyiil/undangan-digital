@@ -222,7 +222,7 @@ export function MusicProvider({ src, children }: { src: string; children: ReactN
         setMode("file");
         setPlaying(true);
         void ctxRef.current?.suspend();
-        fadeAudio(audio, TARGET_VOLUME, 2800);
+        fadeAudio(audio, TARGET_VOLUME, 1200);
       })
       .catch(startSynth);
   }, [started, src, startSynth, fadeAudio]);

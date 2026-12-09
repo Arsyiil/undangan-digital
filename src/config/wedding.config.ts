@@ -299,7 +299,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.",
   verseSource: "QS. Ar-Rum : 21",
   defaultGuestName: "Tamu Undangan",
-  musicUrl: asset("/audio/wedding-theme.mp3"),
+  musicUrl: asset("/audio/look-at-me.mp4"),
 
   story: [
     {

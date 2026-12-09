@@ -409,3 +409,27 @@ body {
 @media (prefers-reduced-transparency: reduce) {
   .photo-film::after { display: none; }
 }
+
+/* Layar muat sampul: muncul tanpa menunggu JavaScript (dirender di HTML statis). */
+@keyframes opening-loader-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Tombol "Buka Undangan" melayang pelan (translate, agar tak bentrok dengan scale saat hover). */
+@keyframes opening-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="opening-float"] {
+    animation: none !important;
+  }
+}

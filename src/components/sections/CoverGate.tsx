@@ -5,15 +5,16 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer
 import { DoorOpen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FlowerSweep } from "@/components/motion/FlowerSweep";
-import { LimasArt, LimasArtCover } from "@/components/motion/LimasArt";
+import { GateArt } from "@/components/motion/GateArt";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { LIMAS_GATE } from "@/config/limasGate";
 import { useWedding } from "@/context/WeddingContext";
 import { asset } from "@/lib/asset";
 
 /**
- * Sampul pembuka bergaya "Crimson": ilustrasi rumah limas, kartu tamu dengan segel lilin,
- * dan bunga yang tumbuh di sudut. Saat dibuka, kamera mulai dekat di pintu rumah limas
- * lalu mundur perlahan memperlihatkan seluruh rumah, kemudian larut ke undangan.
+ * Sampul pembuka bergaya "Crimson": lukisan rumah limas dengan ornamen yang bergoyang (GateArt)
+ * dan kartu tamu bersegel lilin. Saat dibuka, ornamen terbang melewati kamera, lalu kamera mulai
+ * dekat di pintu rumah limas dan mundur sementara ornamen kembali ke tempatnya.
  * Warna & huruf mengikuti tema undangan ini (config.theme), tombolnya tombol bawaan tema.
  */
 
@@ -44,11 +45,11 @@ const T = {
 };
 /** Skala awal (dekat) & titik fokus kamera: pintu & tangga rumah limas. */
 const ZOOM_FROM = 2.4;
-const FOCUS = "50% 56%";
-/** Warna kertas cat air ilustrasi, agar tepi gambar menyatu dengan latar. */
-const PAPER = "#FCFBF6";
+const FOCUS = LIMAS_GATE.door;
+/** Warna kertas langit lukisan, agar tepi gambar menyatu dengan latar. */
+const PAPER = LIMAS_GATE.paper;
 
-// Ilustrasi rumah limas (berikut bunganya yang bergoyang) ada di LimasArt / src/config/limasFlowers.ts.
+// Lukisan rumah limas & ornamennya ada di GateArt / src/config/limasGate.ts.
 const ART = {
   floralCorner: asset("/images/floral_corner_crimson.webp"),
 };
@@ -164,7 +165,7 @@ function FloralBlooms({ delay, left, right }: { delay: number; left: string; rig
 
 /* ---------- Sampul ---------- */
 
-function Cover({ onOpen }: { onOpen: () => void }) {
+function Cover({ onOpen, opening }: { onOpen: () => void; opening: boolean }) {
   const { config, guestName } = useWedding();
   const reduce = useReducedMotion();
   const anim = reduce ? {} : { initial: "hidden", animate: "show" };
@@ -206,14 +207,16 @@ function Cover({ onOpen }: { onOpen: () => void }) {
     <div>
       {/* ---------- Ponsel / tablet ---------- */}
       <motion.div {...anim} className="relative mx-auto flex min-h-svh w-full max-w-md flex-col justify-between overflow-hidden bg-bg1 lg:hidden">
-        <motion.div variants={house} className="pointer-events-none absolute inset-0">
-          <LimasArtCover alt="Ilustrasi Rumah Adat Limas Palembang" className="absolute inset-0" />
+        <motion.div variants={house} className="pointer-events-none absolute inset-0" style={{ background: PAPER }}>
+          <GateArt mode={opening ? "out" : "idle"} timing={{ delay: 0, duration: T.push * 1.1 }} className="absolute inset-0" />
         </motion.div>
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-bg1/40 via-transparent to-bg1/50" />
-        {/* Pudar krem di atas agar nama & tanggal tetap terbaca di depan atap rumah */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[42%] bg-linear-to-b from-bg1 via-bg1/85 to-transparent" />
+        {/* Cahaya krem lembut di balik nama & tanggal, tanpa menutupi pita songket & dedaunan */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `radial-gradient(ellipse 58% 17% at 50% 17%, color-mix(in srgb, ${PAPER} 88%, transparent) 0%, transparent 100%)` }}
+        />
 
-        <motion.header variants={stagger} className="relative z-10 flex flex-col items-center gap-1 px-6 pt-12 text-center">
+        <motion.header variants={stagger} className="relative z-10 flex flex-col items-center gap-1 px-6 pt-16 text-center">
           <motion.span variants={item} className="font-sans text-[12px] tracking-widest text-gold uppercase">
             Undangan Pernikahan
           </motion.span>
@@ -239,12 +242,11 @@ function Cover({ onOpen }: { onOpen: () => void }) {
             <span className="font-sans text-[11px] text-ink2/80 italic">Mohon maaf apabila ada kesalahan penulisan nama atau gelar.</span>
           </motion.div>
           {button}
-          <motion.p variants={item} className="font-sans text-[11px] text-ink2">
+          <motion.p variants={item} className="rounded-full bg-bg2/85 px-3 py-0.5 font-sans text-[11px] text-ink2 shadow-sm">
             {config.hashtag}
           </motion.p>
         </motion.section>
 
-        <FloralBlooms delay={0.6} left="bottom-16 -left-4 h-32 w-32" right="bottom-16 -right-4 h-32 w-32" />
       </motion.div>
 
       {/* ---------- Desktop ---------- */}
@@ -255,7 +257,7 @@ function Cover({ onOpen }: { onOpen: () => void }) {
             <div className="w-full max-w-md rounded-t-full rounded-b-3xl border-2 border-gold/70 bg-bg2 p-2 shadow-xl ring-1 ring-gold/30 ring-inset">
               <div className="overflow-hidden rounded-t-full rounded-b-[20px] border border-gold/40 bg-bg1">
                 <motion.div variants={house} className="relative aspect-3/4 max-h-[70svh] w-full">
-                  <LimasArtCover alt="Ilustrasi Rumah Adat Limas Palembang" className="absolute inset-0" />
+                  <GateArt fit="cover" className="absolute inset-0" />
                 </motion.div>
               </div>
             </div>
@@ -302,8 +304,9 @@ function Cover({ onOpen }: { onOpen: () => void }) {
 
 /**
  * Rumah limas memenuhi layar: muncul dalam posisi dekat (pintu & tangga), lalu kamera mundur
- * perlahan sampai seluruh rumah terlihat di atas kertas cat air. Gambar diukur "contain" agar
- * di akhir seluruh rumah tampak, baik di ponsel maupun desktop; tepi kertasnya menyatu dengan latar.
+ * perlahan sampai seluruh lukisan terlihat, sementara ornamen terbang kembali ke tempatnya.
+ * Lukisan diukur setinggi layar: di ponsel sisi kiri-kanan sedikit terpotong, di desktop
+ * tampil utuh di tengah dengan latar sewarna kertasnya.
  * Animasi memakai string `transform` agar dikerjakan GPU dan tetap mulus.
  */
 function LimasZoom() {
@@ -316,14 +319,15 @@ function LimasZoom() {
       animate={{ opacity: 1 }}
       transition={{ duration: T.houseIn, delay: T.houseAt, ease: "easeOut" }}
     >
+      {/* Lukisan setinggi layar, jadi titik fokus lukisan = titik fokus layar */}
       <motion.div
-        className="relative aspect-[895/1200] w-[min(100vw,calc(100svh*895/1200))] will-change-transform"
+        className="absolute inset-0 will-change-transform"
         style={{ transformOrigin: FOCUS }}
         initial={{ transform: `scale(${ZOOM_FROM})` }}
         animate={{ transform: "scale(1)" }}
         transition={{ duration: T.zoom, delay: T.zoomAt, ease: PULL_BACK }}
       >
-        <LimasArt className="size-full" />
+        <GateArt mode="in" timing={{ delay: T.zoomAt - 0.15, duration: T.zoom * 0.72 }} className="absolute inset-0" />
       </motion.div>
     </motion.div>
   );
@@ -373,7 +377,7 @@ export function CoverGate({ onStart, onDone }: { onStart: () => void; onDone: ()
             animate={opening && !reduce ? { opacity: [1, 1, 0], transform: "scale(1.16)" } : { opacity: 1, transform: "scale(1)" }}
             transition={{ duration: T.push, ease: PUSH_IN, opacity: { duration: T.push, times: [0, 0.4, 1], ease: "easeIn" } }}
           >
-            <Cover onOpen={open} />
+            <Cover onOpen={open} opening={opening} />
           </motion.div>
 
           {opening && !reduce && <LimasZoom />}

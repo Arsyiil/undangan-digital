@@ -2,7 +2,6 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import { FlowerColumn } from "@/components/motion/FlowerColumn";
 import { PopOrnament } from "@/components/motion/PopOrnament";
 import { Monogram } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -28,9 +27,6 @@ export function Closing() {
 
   return (
     <section ref={sectionRef} id="thanks" className="relative overflow-hidden px-6 pt-48 pb-28 text-center">
-      {/* Ornamen sudut bertahap (tepi/sudut atas) */}
-      <FlowerColumn delay={0.1} className="absolute top-0 left-0 w-[24%] max-w-[8rem]" />
-      <FlowerColumn mirror delay={0.28} className="absolute top-0 right-0 w-[24%] max-w-[8rem]" />
 
       {/* Kelopak melati & kilau emas lembut yang jatuh perlahan */}
       {!reduce && inView && (

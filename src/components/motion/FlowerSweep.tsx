@@ -30,20 +30,21 @@ interface Piece {
   delay: number;
 }
 
+/** Potongan dari lukisan bingkai halaman (lihat scripts/painted-pieces.cjs): bunga sepatu, kipas
+ *  palem & dedaunan merah yang sama dengan sampul dan latar halaman. */
 const ART = {
-  corner: asset("/images/floral_corner_crimson.webp"),
-  bouquet: asset("/images/floral_bottom_crimson.webp"),
-  garland: asset("/ornaments/palembang/floral-crescent.webp"),
+  corner: asset("/images/painted/sweep-corner.webp?v=1"),
+  bottom: asset("/images/painted/sweep-bottom.webp?v=1"),
+  bottomCorner: asset("/images/painted/sweep-bottom-corner.webp?v=1"),
 };
 
 const PIECES: Piece[] = [
-  // belakang: untaian di atas, buket di bawah, rumpun mawar di keempat sudut
-  { src: ART.garland, anchor: "top", width: "max(105vw, 62vh)", delay: 0.08 },
-  { src: ART.bouquet, anchor: "bottom", width: "max(120vw, 72vh)", delay: 0 },
-  { src: ART.corner, anchor: "tl", width: "max(62vw, 52vh)", delay: 0.1 },
-  { src: ART.corner, anchor: "tr", width: "max(62vw, 52vh)", flip: { x: true }, delay: 0.14 },
-  { src: ART.corner, anchor: "bl", width: "max(66vw, 55vh)", flip: { y: true }, delay: 0.02 },
-  { src: ART.corner, anchor: "br", width: "max(66vw, 55vh)", flip: { x: true, y: true }, delay: 0.06 },
+  // belakang: hamparan dedaunan di bawah, rumpun bunga sepatu & palem di keempat sudut
+  { src: ART.bottom, anchor: "bottom", width: "max(120vw, 72vh)", delay: 0 },
+  { src: ART.corner, anchor: "tl", width: "max(62vw, 50vh)", delay: 0.1 },
+  { src: ART.corner, anchor: "tr", width: "max(62vw, 50vh)", flip: { x: true }, delay: 0.14 },
+  { src: ART.bottomCorner, anchor: "bl", width: "max(70vw, 50vh)", near: true, delay: 0.04 },
+  { src: ART.bottomCorner, anchor: "br", width: "max(70vw, 50vh)", flip: { x: true }, near: true, delay: 0.08 },
 ];
 
 /** Posisi, titik pusat skala, arah keluar (x,y; dalam % ukuran elemen) & geser dasar tiap jangkar. */
