@@ -169,7 +169,6 @@ body {
     box-shadow 0.4s var(--ease-soft),
     background-color 0.4s var(--ease-soft),
     color 0.4s var(--ease-soft);
-  will-change: transform;
   -webkit-tap-highlight-color: transparent;
 }
 .btn:active {

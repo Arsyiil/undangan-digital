@@ -279,6 +279,10 @@ export function CreamPage({
   const inView = useInView(ref, { once: true, amount: 0.08 });
   // Bunga bingkai hanya digambar & bergoyang selama halaman ini (hampir) terlihat.
   const nearView = useInView(ref, { margin: "200px 0px" });
+  // Bingkai lukisan (lapisan sticky setinggi layar) hanya dipasang untuk halaman yang terlihat
+  // atau berjarak ≤ 1 layar. Memasang ke-14 bingkai sekaligus menghabiskan memori Safari iOS.
+  // Di luar jangkauan itu halaman cukup berwarna dasar kertas yang sama (pageStyle).
+  const frameView = useInView(ref, { margin: "100% 0px" });
   const show = active ?? inView;
 
   const textured = backgroundStyle !== "songketMalam";
@@ -309,7 +313,7 @@ export function CreamPage({
       {/* Bingkai lukisan dipaku di layar selama halaman ini dibaca (sticky), lalu ikut tergulir
           keluar bersama halamannya; halaman berikutnya membawa bingkainya sendiri. overflow-clip
           (bukan hidden) agar sticky tetap bekerja. */}
-      {textured && (
+      {textured && (frameView || index === 0) && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
           <div className="sticky top-0 h-svh w-full">
             <div className="relative h-full w-full">
@@ -323,6 +327,24 @@ export function CreamPage({
                 className="object-cover"
               />
               {nearView && <FrameFlowers src={frameSplit.flowers} />}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Pita songket di tepi atas bingkai digambar ulang DI DEPAN isi halaman, jadi foto & teks
+          masuk ke balik pita saat digulir (bukan menimpanya). Gambarnya sama persis dengan kertas
+          di belakang (kotak setinggi layar, object-cover di tengah), hanya dipotong setinggi pita:
+          pita = 6% tinggi gambar (diukur dari page-frames/*-paper.webp), tinggi gambar =
+          max(tinggi layar, lebar × 16/9), dikurangi bagian atas yang terpotong object-cover.
+          Halaman pertama dikecualikan: garis emas panelnya memang duduk di atas pita. */}
+      {textured && index !== 0 && frameView && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[5] overflow-clip [container-type:inline-size]">
+          <div
+            className="sticky top-0 w-full overflow-hidden"
+            style={{ height: "max(0px, calc(max(100svh, 177.78cqw) * 0.06 - (max(100svh, 177.78cqw) - 100svh) / 2))" }}
+          >
+            <div className="absolute inset-x-0 top-0 h-svh">
+              <Image src={frameSplit.paper} alt="" fill sizes="(max-width: 500px) 100vw, 500px" draggable={false} className="object-cover" />
             </div>
           </div>
         </div>
@@ -379,7 +401,7 @@ export function CreamPage({
             // lukisan tetap terlihat utuh (tidak tertutup panel).
             // Jarak pakai padding (bukan margin) agar tak "bocor" keluar halaman lewat margin
             // collapse dan membuka celah di antara halaman.
-            <div className={`px-3 pb-16 ${divider ? "pt-14" : index === 0 ? "pt-6" : "pt-12"}`}>
+            <div className={`px-3 pb-16 ${index === 0 ? "pt-6" : "pt-14"}`}>
               <div
                 className="page-panel relative rounded-[28px] border border-gold/60"
                 style={{ "--panel-paper": frame.paper } as CSSProperties}

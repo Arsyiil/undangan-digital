@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, type Transition } from "framer-motion";
+import type { ReactNode } from "react";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -33,14 +33,16 @@ export const popTransition = (delay = 0): Transition => ({
   delay,
 });
 
-/** Jarak gulir (persen tinggi layar) dari teks mulai muncul sampai terlihat penuh. */
-const SCROLL_SPAN = 14;
-
 /**
- * Reveal yang mengikuti gulir: teks naik dari bawah sambil menebal (fade in) seiring posisinya
- * bergerak dari tepi bawah layar ke atas, dan kembali memudar bila digulir balik.
- * Hanya transform + opacity (ramah GPU), dihaluskan pegas agar tidak tersendat.
- * `index`/`delay` menggeser titik mulai sedikit agar teks berurutan muncul bergantian.
+ * Reveal sekali jalan: teks naik dari bawah sambil memudar masuk saat pertama kali masuk layar.
+ * `index`/`delay` menambah jeda agar elemen berurutan muncul bergantian.
+ *
+ * Catatan untuk ponsel:
+ * - TANPA will-change. Reveal dipakai di ±200 elemen; will-change permanen membuat Safari iOS
+ *   menyediakan lapisan GPU untuk tiap elemen, dan halaman crash ("Terjadi masalah berulang kali").
+ * - TIDAK terikat posisi gulir (useScroll + pegas per elemen). ±200 animasi yang dihitung ulang
+ *   di setiap gerakan gulir membuat scroll tersendat di iPhone. IntersectionObserver
+ *   (whileInView) hanya bekerja sekali saat elemen masuk layar.
  */
 export function Reveal({
   children,
@@ -54,44 +56,36 @@ export function Reveal({
 }: RevealProps) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
-  const ref = useRef<HTMLElement>(null);
-  // Titik mulai: tepi bawah layar, digeser sedikit per urutan (maks. 4% layar) agar tetap sigap
-  const shift = Math.min(4, (index + delay / STAGGER_STEP) * 1.2 + amount * 4);
-  const start = 100 - shift;
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: [`start ${start}%`, `start ${start - SCROLL_SPAN}%`],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 320, damping: 36, restDelta: 0.001 });
   const lift = Math.max(y, 22);
-  const translate = useTransform(progress, [0, 1], [lift, 0]);
-  const maskTranslate = useTransform(progress, [0, 1], ["100%", "0%"]);
+  const viewport = { once: true, amount: Math.min(amount, 0.5), margin: "0px 0px -6% 0px" };
+  const transition = popTransition(staggerDelay(index, delay));
 
   if (reduce) {
-    // Tetap pasang ref (useScroll membutuhkan elemen target), tanpa animasi
-    return (
-      <span ref={ref} className={`block ${className}`}>
-        {children}
-      </span>
-    );
+    return <span className={`block ${className}`}>{children}</span>;
   }
 
   if (mask) {
     return (
-      <span ref={ref} className={`block overflow-hidden pb-[0.08em] ${className}`}>
-        <motion.span className="block will-change-transform" style={{ y: maskTranslate, opacity: progress }}>
+      // Yang dipantau wadah luarnya: teks di dalam mula-mula tergeser penuh ke balik mask
+      // (tak pernah "terlihat"), jadi pemicunya harus elemen luar lewat variants.
+      <motion.span className={`block overflow-hidden pb-[0.08em] ${className}`} initial="hidden" whileInView="show" viewport={viewport}>
+        <motion.span
+          className="block"
+          variants={{ hidden: { y: "100%", opacity: 0 }, show: { y: "0%", opacity: 1, transition } }}
+        >
           {children}
         </motion.span>
-      </span>
+      </motion.span>
     );
   }
 
   return (
     <Comp
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ref={ref as any}
-      className={`will-change-transform ${className}`}
-      style={{ y: translate, opacity: progress }}
+      className={className}
+      initial={{ y: lift, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={viewport}
+      transition={transition}
     >
       {children}
     </Comp>
