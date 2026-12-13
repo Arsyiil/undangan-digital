@@ -127,6 +127,11 @@ export interface WeddingPhotos {
   gate: string;
   /** Foto cover utama (hero + panel kiri desktop). */
   cover: string;
+  /**
+   * Foto panel kiri versi desktop (opsional; kosong = pakai `cover`). `position` = object-position
+   * foto di panel, `zoomOrigin` = titik tuju zoom saat undangan dibuka.
+   */
+  desktopCover?: { src: string; position: string; zoomOrigin: string };
   groom: string;
   bride: string;
 }
@@ -405,6 +410,8 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   photos: {
     gate: asset("/images/gate-rumah-limas.webp"),
     cover: asset("/images/cover.webp?v=4"),
+    // Versi duduk (DSC_1219 hasil edit), mahkota & wajah di sepertiga atas foto
+    desktopCover: { src: asset("/images/cover-duduk.webp?v=1"), position: "50% 25%", zoomOrigin: "50% 12%" },
     groom: asset("/images/groom.webp?v=2"),
     bride: asset("/images/bride.webp?v=1"),
   },

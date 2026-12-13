@@ -10,6 +10,7 @@ import { zoomInTarget, zoomInTransition } from "@/lib/zoomIn";
 /** Panel kiri (desktop) — foto cover tetap dengan judul editorial besar. */
 export function DesktopCover() {
   const { config, opened, guestName } = useWedding();
+  const desktop = config.photos.desktopCover;
   // Panel ini hanya tampil di layar lebar; di ponsel tidak dirender sama sekali
   // agar foto besarnya tidak ikut diunduh.
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -29,12 +30,21 @@ export function DesktopCover() {
       {/* Foto memperbesar perlahan ke wajah pasangan */}
       <motion.div
         className="absolute inset-0"
-        style={{ transformOrigin: "46% 14%" }}
+        style={{ transformOrigin: desktop?.zoomOrigin ?? "46% 14%" }}
         initial={{ scale: 1 }}
         animate={opened && !reduce ? zoomInTarget(1.28) : { scale: 1 }}
         transition={zoomInTransition(0.5)}
       >
-        <Image src={config.photos.cover} alt="Foto pasangan" fill sizes="60vw" className="object-cover" loading="eager" fetchPriority="high" />
+        <Image
+          src={desktop?.src ?? config.photos.cover}
+          alt="Foto pasangan"
+          fill
+          sizes="60vw"
+          className="object-cover"
+          style={desktop ? { objectPosition: desktop.position } : undefined}
+          loading="eager"
+          fetchPriority="high"
+        />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-bg3/95 via-bg3/25 to-bg3/40" />
       <Ornament name="lakuerCorner" origin="0% 0%" sway={0.8} duration={7.2} className="absolute top-6 left-6 z-[1] w-36 opacity-85" sizes="160px" />
