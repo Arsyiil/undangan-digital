@@ -16,18 +16,12 @@ function Digit({ value, label }: { value: string; label: string }) {
     <div className="flex flex-col items-center">
       <div className="card-paper relative grid h-20 w-[4.4rem] place-items-center overflow-hidden rounded-2xl">
         <span className="pointer-events-none absolute inset-1.5 rounded-xl border border-gold/20" aria-hidden />
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={value}
-            initial={{ y: "-55%", opacity: 0 }}
-            animate={{ y: "0%", opacity: 1 }}
-            exit={{ y: "55%", opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="tabular font-display text-[calc(2.3rem*var(--heading-scale))] leading-none font-medium text-ink will-change-transform"
-          >
-            {value}
-          </motion.span>
-        </AnimatePresence>
+        {/* Angka berganti langsung, TANPA animasi geser. Animasi transform yang berulang tiap
+            detik membuat Safari iOS memberi lapisan GPU tersendiri pada semua elemen yang tergambar
+            sesudahnya (±450 MB, diukur di WebKit) dan halaman crash "Terjadi masalah berulang kali". */}
+        <span className="tabular font-display text-[calc(2.3rem*var(--heading-scale))] leading-none font-medium text-ink">
+          {value}
+        </span>
         <span className="absolute inset-x-3 top-1/2 h-px bg-gold/15" />
       </div>
       <span className="t-eyebrow mt-2 text-ink2">{label}</span>

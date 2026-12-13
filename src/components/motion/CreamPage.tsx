@@ -229,7 +229,11 @@ function FrameFlowers({ src }: { src: string }) {
         return (
           <div
             key={c.origin}
-            className={`limas-sway absolute ${c.pos} h-[60%] w-[60%]`}
+            // overflow-hidden: gambar di dalamnya seukuran bingkai penuh (166,7%) dan tanpa ini
+            // lapisan GPU tiap sudut (dan lapisan mask-nya) ikut seukuran layar penuh di Safari:
+            // ±8 lapisan layar penuh per halaman. Tepinya sudah transparan oleh mask, jadi
+            // pemotongan ini tidak terlihat.
+            className={`limas-sway absolute ${c.pos} h-[60%] w-[60%] overflow-hidden`}
             style={
               {
                 transformOrigin: c.origin,
