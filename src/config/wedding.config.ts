@@ -379,7 +379,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
 
   dresscode: {
     title: "Dresscode",
-    note: "Dengan penuh hormat, kami mengundang Anda mengenakan busana bernuansa earth tone agar momen kebersamaan ini terasa serasi.",
+    note: "Dengan penuh hormat, kami mengundang Anda mengenakan busana formal yang rapi dan sopan.",
     maleLabel: "Men",
     maleAttire: "Batik lengan panjang atau kemeja formal dengan celana bahan gelap.",
     femaleLabel: "Women",
