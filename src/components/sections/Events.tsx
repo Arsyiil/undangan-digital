@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Clock, MapPin } from "lucide-react";
+import { CalendarDays, Clock, Info, MapPin } from "lucide-react";
 import { AmperaBridgeMotion } from "@/components/motion/AmperaBridgeMotion";
 import { Ornament } from "@/components/motion/Ornament";
 import { Reveal } from "@/components/ui/Reveal";
@@ -83,10 +83,18 @@ export function Events() {
                     {e.city}
                   </p>
                 </Reveal>
+                {e.note && (
+                  <Reveal index={8} delay={0.08}>
+                    <p className="t-small mt-3 flex items-start gap-2 rounded-xl border border-gold/30 bg-bg2/60 px-3 py-2.5 font-medium text-ink">
+                      <Info className="mt-0.5 size-3.5 shrink-0 text-gold" strokeWidth={2} />
+                      <span>{e.note}</span>
+                    </p>
+                  </Reveal>
+                )}
               </div>
             </div>
 
-            <Reveal index={8} delay={0.08} className="col-span-2">
+            <Reveal index={9} delay={0.08} className="col-span-2">
               <a href={e.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full rounded-[1.35rem] py-4">
                 <MapPin className="size-4" />
                 View Map

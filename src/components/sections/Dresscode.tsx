@@ -13,17 +13,19 @@ export function Dresscode() {
     <section id="dresscode" className="relative px-6 py-24">
       <SectionHeading eyebrow="Busana" title={d.title} subtitle={d.note} />
 
-      <div className="mt-10 flex justify-center gap-2">
-        {d.palette.map((c, idx) => (
-          <Reveal key={c} index={idx} y={10}>
-            <span
-              title={c}
-              className="block size-10 rounded-full border-4 border-bg1 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] ring-1 ring-gold/30"
-              style={{ background: c }}
-            />
-          </Reveal>
-        ))}
-      </div>
+      {d.palette.length > 0 && (
+        <div className="mt-10 flex justify-center gap-2">
+          {d.palette.map((c, idx) => (
+            <Reveal key={c} index={idx} y={10}>
+              <span
+                title={c}
+                className="block size-10 rounded-full border-4 border-bg1 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] ring-1 ring-gold/30"
+                style={{ background: c }}
+              />
+            </Reveal>
+          ))}
+        </div>
+      )}
 
       <div className="mt-10 grid grid-cols-2 gap-3">
         {[

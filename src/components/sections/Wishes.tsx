@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircleHeart, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useToast } from "@/components/ui/Toast";
@@ -10,6 +10,7 @@ import { useWedding } from "@/context/WeddingContext";
 import type { Wish } from "@/config/wedding.config";
 import { initials, timeAgo } from "@/lib/format";
 import { useNow } from "@/lib/useNow";
+import { fetchWishes, sendWish } from "@/lib/sheets";
 
 const PAGE = 4;
 const BADGE: Record<Wish["attendance"], string> = {
@@ -22,11 +23,27 @@ export function Wishes() {
   const { config, guestName } = useWedding();
   const toast = useToast();
   const now = useNow();
-  const [wishes, setWishes] = useState<Wish[]>(config.initialWishes);
+  const sheetsUrl = config.sheetsUrl;
+  // Tersambung ke Google Sheets: daftar diambil dari sheet. Belum: pakai ucapan contoh.
+  const [wishes, setWishes] = useState<Wish[]>(sheetsUrl ? [] : config.initialWishes);
+  const [loading, setLoading] = useState(Boolean(sheetsUrl));
+  const [sending, setSending] = useState(false);
   const [visible, setVisible] = useState(PAGE);
   const [name, setName] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [attendance, setAttendance] = useState<Wish["attendance"]>("hadir");
+
+  useEffect(() => {
+    if (!sheetsUrl) return;
+    let alive = true;
+    fetchWishes(sheetsUrl)
+      .then((list) => alive && setWishes(list))
+      .catch(() => {})
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [sheetsUrl]);
 
   const nameValue = name ?? (guestName === config.defaultGuestName ? "" : guestName);
   const stats = {
@@ -34,20 +51,32 @@ export function Wishes() {
     hadir: wishes.filter((w) => w.attendance === "hadir").length,
   };
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     if (!nameValue.trim() || message.trim().length < 3) {
       toast("Mohon isi nama dan ucapan Anda", "info");
       return;
     }
-    const wish: Wish = {
+    let wish: Wish = {
       id: `w-${Date.now()}`,
       name: nameValue.trim().slice(0, 80),
       message: message.trim().slice(0, 500),
       attendance,
       createdAt: new Date().toISOString(),
     };
-    setWishes((list) => [wish, ...list]);
+    if (sheetsUrl) {
+      setSending(true);
+      try {
+        wish = (await sendWish(sheetsUrl, { name: wish.name, message: wish.message, attendance, guest: guestName })) ?? wish;
+      } catch {
+        toast("Gagal mengirim ucapan. Periksa koneksi lalu coba lagi.", "info");
+        return;
+      } finally {
+        setSending(false);
+      }
+    }
+    setWishes((list) => [wish, ...list.filter((w) => w.id !== wish.id)]);
     setVisible((v) => v + 1);
     setMessage("");
     toast("Ucapan Anda telah ditambahkan");
@@ -101,9 +130,13 @@ export function Wishes() {
               <option value="tidak">Tidak Hadir</option>
               <option value="ragu">Masih Ragu</option>
             </select>
-            <button type="submit" className="btn btn-primary shrink-0">
-              <Send className="size-4" />
-              Send
+            <button type="submit" className="btn btn-primary shrink-0" disabled={sending}>
+              {sending ? (
+                <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              ) : (
+                <Send className="size-4" />
+              )}
+              {sending ? "Sending..." : "Send"}
             </button>
           </Reveal>
         </form>
@@ -140,7 +173,9 @@ export function Wishes() {
         </AnimatePresence>
       </ul>
 
-      {visible < wishes.length ? (
+      {loading ? (
+        <p className="t-small mt-6 text-center text-ink2 italic">Memuat ucapan...</p>
+      ) : visible < wishes.length ? (
         <Reveal className="mt-6 text-center">
           <button type="button" className="btn btn-ghost" onClick={() => setVisible((v) => v + PAGE)}>
             <MessageCircleHeart className="size-4" />
@@ -149,7 +184,9 @@ export function Wishes() {
         </Reveal>
       ) : (
         <Reveal>
-          <p className="t-small mt-6 text-center text-ink2 italic">Semua ucapan telah ditampilkan</p>
+          <p className="t-small mt-6 text-center text-ink2 italic">
+            {wishes.length ? "Semua ucapan telah ditampilkan" : "Belum ada ucapan. Jadilah yang pertama!"}
+          </p>
         </Reveal>
       )}
     </section>

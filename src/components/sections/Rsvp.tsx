@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
+import { rsvpDeviceId, sendRsvp } from "@/lib/sheets";
 
 type Status = "hadir" | "tidak" | "ragu";
 
@@ -31,19 +32,28 @@ export function Rsvp() {
 
   if (!config.rsvpEnabled) return null;
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!nameValue.trim()) {
       toast("Mohon isi nama Anda", "info");
       return;
     }
+    const entry = { name: nameValue.trim().slice(0, 80), count: status === "tidak" ? 0 : count, status };
     setSending(true);
-    // Simulasi pengiriman — sambungkan ke API/Google Sheet sesuai kebutuhan.
-    setTimeout(() => {
-      setSending(false);
-      setSent({ name: nameValue.trim(), count, status });
+    try {
+      if (config.sheetsUrl) {
+        await sendRsvp(config.sheetsUrl, { id: rsvpDeviceId(), guest: guestName, ...entry });
+      } else {
+        // Mode contoh (sheetsUrl kosong): tidak dikirim ke mana pun.
+        await new Promise((r) => setTimeout(r, 900));
+      }
+      setSent(entry);
       toast("Konfirmasi kehadiran terkirim. Terima kasih!");
-    }, 900);
+    } catch {
+      toast("Gagal mengirim. Periksa koneksi lalu coba lagi.", "info");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (

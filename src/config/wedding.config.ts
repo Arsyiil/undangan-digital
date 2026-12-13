@@ -54,6 +54,8 @@ export interface WeddingEvent {
   address: string;
   city: string;
   mapUrl: string;
+  /** Keterangan tambahan di bawah alamat (mis. syarat masuk kawasan). Kosong = tidak tampil. */
+  note?: string;
 }
 
 export interface Dresscode {
@@ -209,6 +211,12 @@ export interface WeddingConfig {
   gifts: GiftAccount[];
   giftAddress: string;
   rsvpEnabled: boolean;
+  /**
+   * URL Web App Google Apps Script (berakhiran /exec), lihat tools/google-sheets/README.md.
+   * Kosong = mode contoh: RSVP tidak dikirim ke mana pun, ucapan diambil dari initialWishes.
+   */
+  sheetsUrl: string;
+  /** Ucapan contoh, hanya tampil selama sheetsUrl kosong. */
   initialWishes: Wish[];
 
   // Penutup
@@ -354,6 +362,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       address: "Jl. Komp. Pusri, Sei Selayur, Kec. Kalidoni",
       city: "Kota Palembang, Sumatera Selatan",
       mapUrl: "https://share.google/m6hlh1Sp1jCufNYDu",
+      note: "Membawa Kartu Identitas, Menggunakan Plat Nomor Lengkap & Helm Untuk Memasuki Kawasan Gedung Pusri",
     },
     {
       id: "resepsi",
@@ -364,6 +373,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       address: "Jl. Komp. Pusri, Sei Selayur, Kec. Kalidoni",
       city: "Kota Palembang, Sumatera Selatan",
       mapUrl: "https://share.google/m6hlh1Sp1jCufNYDu",
+      note: "Membawa Kartu Identitas, Menggunakan Plat Nomor Lengkap & Helm Untuk Memasuki Kawasan Gedung Pusri",
     },
   ],
 
@@ -374,7 +384,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     maleAttire: "Batik lengan panjang atau kemeja formal dengan celana bahan gelap.",
     femaleLabel: "Women",
     femaleAttire: "Kebaya, gaun, atau busana muslim formal dengan warna lembut.",
-    palette: ["#8A9A7B", "#C8B79A", "#A47551", "#5E6B54", "#E8DCC8"],
+    palette: [], // kosong = lingkaran warna disembunyikan; contoh: ["#8A9A7B", "#C8B79A"]
   },
   rundown: [
     { time: "07.00", title: "Akad Nikah", description: "Prosesi ijab kabul disaksikan keluarga inti." },
@@ -481,19 +491,20 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       id: "bca",
       bankName: "Bank Central Asia",
       bankCode: "BCA",
-      accountNumber: "1234567890",
+      accountNumber: "7105325045",
       accountHolder: "Caessa Fretila Permata",
     },
     {
       id: "mandiri",
       bankName: "Bank Mandiri",
       bankCode: "MANDIRI",
-      accountNumber: "1370012345678",
+      accountNumber: "1130018299929",
       accountHolder: "Arsyiil Shiddik",
     },
   ],
   giftAddress: "", // kosong = kartu "Kirim Kado" disembunyikan
   rsvpEnabled: true,
+  sheetsUrl: "https://script.google.com/macros/s/AKfycbymDNOmm6yTKFsem7hHCYdQP6YK-jkCvFJMGswXLvh7FPTk67Z237OYSwEnpIUGdtKM/exec", // lihat tools/google-sheets/README.md
   initialWishes: [
     {
       id: "w1",
