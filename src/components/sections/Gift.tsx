@@ -1,5 +1,6 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- logo bank berupa SVG kecil, tidak perlu dioptimasi */
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, MapPin } from "lucide-react";
 import { useState } from "react";
@@ -86,7 +87,14 @@ export function Gift() {
                 <BungaTanjungIcon className="size-4 opacity-90" />
               </span>
               <Reveal index={0} delay={0.08} y={8}>
-                <span className="font-display text-xl font-semibold tracking-widest text-gold italic">{g.bankCode}</span>
+                {g.logo ? (
+                  // Label krem: warna resmi logo tidak terbaca langsung di atas marun.
+                  <span className="grid h-10 w-28 place-items-center rounded-[3px] bg-[#FBF6EC]">
+                    <img src={g.logo} alt={g.bankName} className="h-6 w-[5.25rem] object-contain" />
+                  </span>
+                ) : (
+                  <span className="font-display text-xl font-semibold tracking-widest text-gold italic">{g.bankCode}</span>
+                )}
               </Reveal>
             </div>
             <Reveal index={1} delay={0.08} y={10}>

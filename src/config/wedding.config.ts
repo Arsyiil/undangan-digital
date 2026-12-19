@@ -102,6 +102,8 @@ export interface GiftAccount {
   id: string;
   bankName: string;
   bankCode: string;
+  /** Logo bank (opsional); kosong = `bankCode` ditulis sebagai teks. */
+  logo?: string;
   accountNumber: string;
   accountHolder: string;
 }
@@ -498,6 +500,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       id: "bca",
       bankName: "Bank Central Asia",
       bankCode: "BCA",
+      logo: asset("/images/banks/bca.svg"),
       accountNumber: "7105325045",
       accountHolder: "Caessa Fretila Permata",
     },
@@ -505,6 +508,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
       id: "mandiri",
       bankName: "Bank Mandiri",
       bankCode: "MANDIRI",
+      logo: asset("/images/banks/mandiri.svg"),
       accountNumber: "1130018299929",
       accountHolder: "Arsyiil Shiddik",
     },
