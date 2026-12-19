@@ -3,8 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarPlus } from "lucide-react";
 import { useState } from "react";
-import { PopOrnament } from "@/components/motion/PopOrnament";
 import { Reveal } from "@/components/ui/Reveal";
+import { SONGKET } from "@/components/ui/Songket";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
 import { downloadIcs, googleCalendarUrl } from "@/lib/calendar";
@@ -14,8 +14,7 @@ import { useNow } from "@/lib/useNow";
 function Digit({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="card-paper relative grid h-20 w-[4.4rem] place-items-center overflow-hidden rounded-2xl">
-        <span className="pointer-events-none absolute inset-1.5 rounded-xl border border-gold/20" aria-hidden />
+      <div className="card-paper relative grid h-20 w-full place-items-center [--corner:14px]!">
         {/* Angka berganti langsung, TANPA animasi geser. Animasi transform yang berulang tiap
             detik membuat Safari iOS memberi lapisan GPU tersendiri pada semua elemen yang tergambar
             sesudahnya (±450 MB, diukur di WebKit) dan halaman crash "Terjadi masalah berulang kali". */}
@@ -24,7 +23,7 @@ function Digit({ value, label }: { value: string; label: string }) {
         </span>
         <span className="absolute inset-x-3 top-1/2 h-px bg-gold/15" />
       </div>
-      <span className="t-eyebrow mt-2 text-ink2">{label}</span>
+      <span className="t-eyebrow mt-2 tracking-[0.2em]! text-ink2 max-[374px]:tracking-[0.06em]!">{label}</span>
     </div>
   );
 }
@@ -52,7 +51,7 @@ export function Countdown() {
   ];
 
   return (
-    <section id="countdown" className="relative isolate overflow-hidden px-6 py-24 text-center">
+    <section id="countdown" className="relative isolate overflow-hidden px-6 py-24 text-center max-[374px]:px-3">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -61,7 +60,10 @@ export function Countdown() {
             "radial-gradient(ellipse 75% 55% at 50% 48%, rgba(197, 160, 89, 0.1) 0%, transparent 72%)",
         }}
       />
-      <PopOrnament name="songketPediment" origin="50% 100%" sway={0.5} className="mx-auto w-60" sizes="260px" />
+      <Reveal index={0} y={10}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ornamen dekoratif statis */}
+        <img src={SONGKET.tumpal} alt="" width={976} height={296} draggable={false} className="mx-auto h-auto w-[74%] max-w-xs" />
+      </Reveal>
       <Reveal index={0}>
         <p className="t-eyebrow mt-4 text-gold">Menuju Hari Bahagia</p>
       </Reveal>
@@ -69,9 +71,9 @@ export function Countdown() {
         <Reveal mask index={1}>Save the Date</Reveal>
       </h2>
 
-      <div className="tabular mt-10 flex justify-center gap-2.5" aria-live="off" aria-label="Hitung mundur">
+      <div className="tabular mt-10 flex justify-center gap-2.5 max-[374px]:gap-1.5" aria-live="off" aria-label="Hitung mundur">
         {cells.map((c, idx) => (
-          <Reveal key={c.l} index={idx + 2} y={16}>
+          <Reveal key={c.l} index={idx + 2} y={16} className="max-w-[4.4rem] min-w-0 flex-1">
             <Digit value={c.v} label={c.l} />
           </Reveal>
         ))}
@@ -95,7 +97,7 @@ export function Countdown() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.97 }}
               transition={{ duration: 0.25 }}
-              className="card-paper absolute top-full left-1/2 z-20 mt-3 w-60 -translate-x-1/2 overflow-hidden rounded-2xl text-left"
+              className="card-paper absolute top-full left-1/2 z-20 mt-3 w-60 -translate-x-1/2 overflow-hidden text-left"
             >
               <a
                 href={googleCalendarUrl(config)}

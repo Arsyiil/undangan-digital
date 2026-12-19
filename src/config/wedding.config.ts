@@ -94,6 +94,7 @@ export interface Footage {
 export interface WeddingFilter {
   title: string;
   description: string;
+  /** Tautan langsung ke efek Instagram. Kosong = halaman Wedding Filter disembunyikan. */
   filterUrl: string;
   previewImage: string;
 }
@@ -491,7 +492,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     title: "Wedding Filter",
     description:
       "Abadikan kehadiranmu dengan filter Instagram eksklusif kami, lalu tandai akun kami di story agar kami bisa ikut merayakan bersamamu.",
-    filterUrl: "https://www.instagram.com/",
+    filterUrl: "", // isi tautan filter (& ganti previewImage) untuk menampilkan halamannya
     previewImage: unsplash("1532712938310-34cb3982ef74", 800),
   },
 

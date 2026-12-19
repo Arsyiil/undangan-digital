@@ -89,7 +89,7 @@ export function Couple() {
     <section id="couple" className="relative px-6 py-24">
       <div className="text-center">
         <Reveal index={0}>
-          <p className="t-serif-italic text-xl text-gold">{config.greeting}</p>
+          <p className="t-serif-italic mx-auto max-w-xs text-xl text-gold">{config.greeting}</p>
         </Reveal>
         <h2 className="t-h1 mx-auto mt-4 max-w-xs text-ink">
           <Reveal mask index={1}>{config.coupleHeadline}</Reveal>

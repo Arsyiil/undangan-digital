@@ -87,18 +87,18 @@ export function Wishes() {
       <SectionHeading eyebrow="Ucapan & Doa" title="Wedding Wishes" subtitle="Kirimkan doa dan ucapan terbaik untuk kami." />
 
       <div className="tabular mt-8 grid grid-cols-2 gap-3 text-center">
-        <Reveal index={0} y={14} className="card-paper rounded-2xl py-4">
+        <Reveal index={0} y={14} className="card-paper py-4">
           <p className="font-display text-3xl text-ink">{stats.total}</p>
           <p className="t-eyebrow text-ink2">Ucapan</p>
         </Reveal>
-        <Reveal index={1} y={14} className="card-paper rounded-2xl py-4">
+        <Reveal index={1} y={14} className="card-paper py-4">
           <p className="font-display text-3xl text-ink">{stats.hadir}</p>
           <p className="t-eyebrow text-ink2">Akan Hadir</p>
         </Reveal>
       </div>
 
       <Reveal y={16}>
-        <form onSubmit={submit} className="card-paper mt-4 space-y-3 rounded-3xl p-5">
+        <form onSubmit={submit} className="card-paper mt-4 space-y-3 p-5">
           <Reveal index={0} y={10}>
             <input
               className="field"
@@ -153,7 +153,7 @@ export function Wishes() {
               viewport={{ once: true, amount: 0.1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: Math.min(idx % PAGE, 3) * 0.12 }}
-              className="card-paper flex gap-3 rounded-2xl p-4"
+              className="card-paper flex gap-3 p-4"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-btn1 font-display text-btn1-ink">
                 {initials(w.name)}

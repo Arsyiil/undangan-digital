@@ -2,10 +2,10 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import { PopOrnament } from "@/components/motion/PopOrnament";
-import { Monogram } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
+import { MonogramCrest } from "@/components/ui/Songket";
 import { useWedding } from "@/context/WeddingContext";
+import { ribbonDate } from "@/lib/format";
 
 /** Kelopak melati & serbuk emas ringan (maks 8 partikel, dijeda di luar layar). */
 const PETALS = [
@@ -77,11 +77,9 @@ export function Closing() {
         <p className="t-serif-italic mt-6 text-xl text-gold">Wassalamualaikum Warahmatullahi Wabarakatuh</p>
       </Reveal>
 
-      {/* Mahkota Aesan Gede di atas monogram */}
-      <PopOrnament name="aesanCrown" from="above" delay={0.22} sway={0.8} className="relative z-10 mx-auto mt-12 w-40" sizes="170px" />
-      <div className="relative mx-auto -mt-4 size-32">
-        <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="relative size-full text-ink" />
-      </div>
+      <Reveal index={0} y={18} className="mx-auto mt-12 w-60">
+        <MonogramCrest a={config.brideNickname.charAt(0)} b={config.groomNickname.charAt(0)} ribbon={ribbonDate(config.eventDateIso)} className="w-full" />
+      </Reveal>
 
       <Reveal index={0}>
         <p className="t-eyebrow mt-10 text-ink2">Kami yang berbahagia</p>

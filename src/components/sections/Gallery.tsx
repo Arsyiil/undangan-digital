@@ -67,8 +67,8 @@ export function Gallery() {
     <section ref={sectionRef} id="gallery" className="relative px-4 py-24">
       <SectionHeading eyebrow="Galeri" title="Portraits of Us" subtitle="Foto pre-wedding kami, potongan cerita yang ingin kami bagikan." />
 
-      {/* Potret dalam bingkai emas lengkung, berdiri melingkar & berputar pelan */}
-      <div className="-mx-4 mt-10 overflow-hidden">
+      {/* Potret dalam gapura kecil, berdiri melingkar & berputar pelan; tepinya memudar ke balik tiang latar */}
+      <div className="-mx-4 mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_9%,#000_91%,transparent)]">
         <Carousel3D
           slides={photos.map((p) => ({ id: p.id, src: p.thumb ?? p.url, caption: p.caption }))}
           paused={index !== null}

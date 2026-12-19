@@ -8,6 +8,9 @@ import {
 } from "@/config/wedding.config";
 import { themeToCssVars } from "@/config/theme.presets";
 
+/** Layar muat → sampul → adegan pembuka berjalan → selesai (gulir dibuka). Lihat OpeningScene. */
+export type OpeningPhase = "loading" | "cover" | "play" | "done";
+
 interface WeddingContextValue {
   config: WeddingConfig;
   guestName: string;
@@ -15,6 +18,8 @@ interface WeddingContextValue {
   /** Gerbang pembuka sudah dibuka. */
   opened: boolean;
   setOpened: (v: boolean) => void;
+  phase: OpeningPhase;
+  setPhase: (p: OpeningPhase) => void;
   /** Gaya latar Adat Palembang yang aktif. */
   backgroundStyle: PalembangBackgroundKey;
   setBackgroundStyle: (bg: PalembangBackgroundKey) => void;
@@ -31,6 +36,7 @@ export function WeddingProvider({
 }) {
   const [guestName, setGuestName] = useState(config.defaultGuestName);
   const [opened, setOpened] = useState(false);
+  const [phase, setPhase] = useState<OpeningPhase>("loading");
   const [backgroundStyle, setBackgroundStyle] = useState<PalembangBackgroundKey>(
     config.theme.backgroundStyle ?? "songketGading",
   );
@@ -43,8 +49,8 @@ export function WeddingProvider({
   }, [config.theme]);
 
   const value = useMemo<WeddingContextValue>(
-    () => ({ config, guestName, setGuestName, opened, setOpened, backgroundStyle, setBackgroundStyle }),
-    [config, guestName, opened, backgroundStyle],
+    () => ({ config, guestName, setGuestName, opened, setOpened, phase, setPhase, backgroundStyle, setBackgroundStyle }),
+    [config, guestName, opened, phase, backgroundStyle],
   );
 
   return <WeddingContext.Provider value={value}>{children}</WeddingContext.Provider>;

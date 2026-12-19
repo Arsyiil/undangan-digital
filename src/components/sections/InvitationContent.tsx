@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CreamPage, PAGE_TEXTURE, type PageOrnamentVariant, type PageTone } from "@/components/motion/CreamPage";
+import { CreamPage, PAGE_PAPER, type PageOrnamentVariant, type PageTone } from "@/components/motion/CreamPage";
 import { useWedding } from "@/context/WeddingContext";
 import { Closing } from "./Closing";
 import { Countdown } from "./Countdown";
@@ -15,6 +15,7 @@ import { Footage } from "./Footage";
 import { Gallery } from "./Gallery";
 import { Gift } from "./Gift";
 import { Hero } from "./Hero";
+import { OpeningScene } from "./OpeningScene";
 import { Rsvp } from "./Rsvp";
 import { Story } from "./Story";
 import { Verse } from "./Verse";
@@ -22,24 +23,24 @@ import { WeddingFilter } from "./WeddingFilter";
 import { Wishes } from "./Wishes";
 
 /**
- * Urutan halaman & warnanya: warna dicampur, tapi dirangkai agar melebur:
- *   - putih hanya bersebelahan dengan krem (tak pernah langsung bertemu marun);
- *   - marun hadir berpasangan & selalu diapit krem, jadi pergantian terang↔gelap tidak terlalu sering.
- *   Krem (bunga tanjung emas), Putih (bunga teratai emas), Marun (bunga cempaka emas).
- * Penutup marun sebagai akhir. Setiap pergantian warna diberi pita songket (lihat CreamPage).
+ * Urutan halaman & warnanya. Info yang paling dibutuhkan tamu (hitung mundur, waktu & tempat,
+ * busana) langsung menyusul perkenalan mempelai; cerita, galeri & formulir sesudahnya.
+ * Warna berselang-seling supaya tidak monoton: halaman terang berbingkai bunga, halaman merah
+ * bergapura senja.
  */
-const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornament: PageOrnamentVariant; medallion?: boolean }[] = [
+const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornament: PageOrnamentVariant; medallion?: boolean; wordy?: boolean }[] = [
   { id: "hero", Section: Hero, tone: "cream", ornament: "cover", medallion: true },
-  { id: "couple", Section: Couple, tone: "white", ornament: "songket", medallion: true },
-  { id: "story", Section: Story, tone: "cream", ornament: "songket" },
+  { id: "couple", Section: Couple, tone: "red", ornament: "songket", medallion: true, wordy: true },
+  { id: "countdown", Section: Countdown, tone: "cream", ornament: "songket", medallion: true },
+  { id: "events", Section: Events, tone: "red", ornament: "songket" },
+  { id: "dresscode", Section: Dresscode, tone: "cream", ornament: "songket" },
+  { id: "story", Section: Story, tone: "red", ornament: "songket", wordy: true },
+  { id: "verse", Section: Verse, tone: "cream", ornament: "minimal" },
   { id: "gallery", Section: Gallery, tone: "red", ornament: "minimal" },
   { id: "footage", Section: Footage, tone: "red", ornament: "minimal" },
-  { id: "verse", Section: Verse, tone: "cream", ornament: "minimal" },
-  { id: "events", Section: Events, tone: "white", ornament: "songket" },
-  { id: "dresscode", Section: Dresscode, tone: "cream", ornament: "songket" },
-  { id: "countdown", Section: Countdown, tone: "red", ornament: "songket", medallion: true },
-  { id: "rsvp", Section: Rsvp, tone: "red", ornament: "songket" },
-  { id: "gift", Section: Gift, tone: "cream", ornament: "songket", medallion: true },
+  { id: "rsvp", Section: Rsvp, tone: "cream", ornament: "songket" },
+  { id: "gift", Section: Gift, tone: "red", ornament: "songket", medallion: true },
+  // Disembunyikan selama weddingFilter.filterUrl kosong.
   { id: "filter", Section: WeddingFilter, tone: "white", ornament: "minimal" },
   { id: "wishes", Section: Wishes, tone: "cream", ornament: "songket" },
   { id: "closing", Section: Closing, tone: "red", ornament: "cover", medallion: true },
@@ -51,7 +52,8 @@ const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornam
  * dan parallax halus latar ([data-bg-parallax], <= 12px).
  */
 export function InvitationContent() {
-  const { opened, backgroundStyle } = useWedding();
+  const { config, opened, backgroundStyle } = useWedding();
+  const pages = PAGES.filter((p) => p.id !== "filter" || config.weddingFilter.filterUrl);
   const mainRef = useRef<HTMLElement>(null);
   const isDarkBg = backgroundStyle === "songketMalam";
 
@@ -166,18 +168,18 @@ export function InvitationContent() {
         style={
           isDarkBg
             ? undefined
-            : { backgroundColor: PAGE_TEXTURE.cream.base, backgroundImage: `url(${PAGE_TEXTURE.cream.tile})`, backgroundSize: PAGE_TEXTURE.size }
+            : { backgroundColor: PAGE_PAPER.cream }
         }
       >
-        {PAGES.map(({ id, Section, tone, ornament, medallion }, i) => (
+        <OpeningScene />
+        {pages.map(({ id, Section, tone, ornament, medallion, wordy }, i) => (
           <CreamPage
             key={id}
             tone={tone}
             ornament={ornament}
             medallion={medallion}
-            prev={PAGES[i - 1]?.tone}
+            wordy={wordy}
             index={i}
-            active={i === 0 ? opened : undefined}
           >
             <Section />
           </CreamPage>

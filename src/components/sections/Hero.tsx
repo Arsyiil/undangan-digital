@@ -1,14 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { useRef } from "react";
 import { OrnateFrame } from "@/components/motion/OrnateFrame";
-import { PopOrnament } from "@/components/motion/PopOrnament";
-import { Monogram } from "@/components/ui/icons";
 import { useWedding } from "@/context/WeddingContext";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-/** Isi cover mulai muncul selagi sampul (rumah limas) larut, agar tidak ada jeda kosong. */
+/** Jeda singkat sebelum isi cover muncul saat halaman ini digulir masuk. */
 const OPEN = 0.2;
 
 /**
@@ -18,7 +17,9 @@ const OPEN = 0.2;
 export function Hero() {
   const { config, opened } = useWedding();
   const reduce = useReducedMotion();
-  const active = opened;
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const active = opened && inView;
   const d = new Date(config.eventDateIso);
   const fmt = (o: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("id-ID", { ...o, timeZone: "Asia/Jakarta" }).format(d);
@@ -34,28 +35,14 @@ export function Hero() {
 
   return (
     <motion.section
+      ref={ref}
       id="home"
       className="relative flex min-h-svh flex-col items-center overflow-hidden px-6 pt-16 pb-10 text-center"
-      // Kamera terus mundur pelan, menyambung gerak mundur rumah limas di sampul
       style={{ transformOrigin: "50% 35%" }}
       initial={reduce ? false : { scale: 1.06 }}
       animate={active || reduce ? { scale: 1 } : { scale: 1.06 }}
       transition={{ duration: 2.6, delay: 0.3, ease: [0.25, 0.1, 0.2, 1] }}
     >
-      {/* Lapisan cahaya lembut (statis di balik teks inti agar nama & tanggal langsung terbaca) */}
-      <div aria-hidden className="aurora" />
-
-      {/* Lapisan 2 (+220ms): Mahkota Aesan Gede di atas monogram */}
-      <PopOrnament name="aesanCrown" active={active} delay={0.37 + OPEN} from="above" origin="50% 100%" sway={0.8} eager className="relative z-10 w-36" sizes="160px" />
-      <motion.div
-        className="relative -mt-3 size-24"
-        initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-        animate={active || reduce ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-        transition={{ duration: 1.0, ease: EASE, delay: 0.12 + OPEN }}
-      >
-        <Monogram a={config.brideNickname[0] ?? "A"} b={config.groomNickname[0] ?? "B"} className="absolute inset-2 text-ink" />
-      </motion.div>
-
       <motion.p className="t-eyebrow mt-3 text-gold" {...reveal(0.14, -6)}>
         Wedding Invitation
       </motion.p>
@@ -76,28 +63,17 @@ export function Hero() {
         {config.hashtag}
       </motion.p>
 
-      {/* Bingkai pintu ukir Rumah Limas -> disusul kuntum/untaian bunga sabit (+250ms) */}
-      <div className="relative mt-6 flex w-[88%] max-w-[21rem] flex-col items-center">
+      {/* Foto di dalam pendopo ukir; lebarnya pas di dalam garis bingkai halaman */}
+      <div className="relative mt-8 w-full">
         <OrnateFrame
-          frame="limasCarved"
+          frame="pendopo"
           photo={config.photos.cover}
           alt={`${config.brideNickname} & ${config.groomNickname}`}
-          walk={{ origin: "53.5% 33%", zoom: 1.55 }}
+          walk={{ origin: "52% 22%", zoom: 1.2 }}
           eager
           active={active}
           delay={0.42 + OPEN}
           className="w-full"
-        />
-        <PopOrnament
-          name="floralCrescent"
-          active={active}
-          delay={1.4 + OPEN}
-          origin="50% 20%"
-          sway={0.9}
-          pop
-          eager
-          className="relative z-10 -mt-[30%] w-[108%]"
-          sizes="380px"
         />
       </div>
 

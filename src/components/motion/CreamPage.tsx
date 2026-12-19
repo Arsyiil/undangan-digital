@@ -1,14 +1,11 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { useInView } from "framer-motion";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { SongketCornerGarland } from "@/components/motion/StaggeredPalembangOrnaments";
 import { asset } from "@/lib/asset";
 import type { PalembangBackgroundKey } from "@/config/wedding.config";
 import { useWedding } from "@/context/WeddingContext";
-
-const CALM_EASE = [0.22, 1, 0.36, 1] as const;
 
 interface ToneSpec {
   base: string;
@@ -117,162 +114,57 @@ const PRESETS: Record<PalembangBackgroundKey, Record<"cream" | "red", ToneSpec>>
   },
 };
 
-export const PAGE_TEXTURE = {
-  cream: { base: "#F8EBD4", tile: asset("/images/damask-cream.webp?v=1") },
-  white: { base: "#FFFFFF", tile: asset("/images/damask-white.webp?v=1") },
-  red: { base: "#5A1C17", tile: asset("/images/songket-red.webp?v=1") },
-  size: "300px 300px",
-  /**
-   * Bingkai lukisan 9:16 tiap warna halaman (scripts/page-frames.cjs) + warna bidang tengahnya.
-   * Dipaku di layar selama halaman itu dibaca (lihat CreamPage).
-   */
-  frame: {
-    cream: { src: asset("/images/page-frames/cream.webp?v=2"), paper: "#FAF5EF" },
-    white: { src: asset("/images/page-frames/white.webp?v=2"), paper: "#F9F8F4" },
-    red: { src: asset("/images/page-frames/red.webp?v=2"), paper: "#5A201A" },
-  },
-  /**
-   * Bingkai yang sama dipisah (scripts/frame-flowers.cjs): kertas + pita songket (diam) dan
-   * bunga transparan yang bergoyang di atasnya (lihat FrameFlowers).
-   */
-  frameSplit: {
-    cream: { paper: asset("/images/page-frames/cream-paper.webp?v=1"), flowers: asset("/images/page-frames/cream-flowers.webp?v=1") },
-    white: { paper: asset("/images/page-frames/white-paper.webp?v=1"), flowers: asset("/images/page-frames/white-flowers.webp?v=1") },
-    red: { paper: asset("/images/page-frames/red-paper.webp?v=1"), flowers: asset("/images/page-frames/red-flowers.webp?v=1") },
-  },
-  /**
-   * Barisan tumpal songket dari tepi atas tiap lukisan (scripts/painted-pieces.cjs), sudah
-   * dibalik menghadap ke atas. `gap`: x celah antar-tumpal di lukisan sumber, tempat ubin
-   * dipotong; dipakai menyelaraskan ubin dengan tumpal bingkai halaman di bawahnya.
-   */
-  songket: {
-    tile: {
-      cream: { src: asset("/images/painted/songket-cream.webp?v=2"), gap: 577 },
-      white: { src: asset("/images/painted/songket-white.webp?v=2"), gap: 576 },
-      red: { src: asset("/images/painted/songket-red.webp?v=2"), gap: 643 },
-    },
-    /** Tinggi ubin & ukuran lukisan sumber (px). */
-    h: 135,
-    srcW: 1512,
-    srcH: 2688,
-  },
-} as const;
+/** Warna kertas tiap halaman, senada dengan lukisan bingkainya. */
+export const PAGE_PAPER = { cream: "#FAF6EC", white: "#FAF6EC", red: "#451417" } as const;
 
+/**
+ * Bingkai halaman (scripts/content-frames.cjs) sebagai border-image, jadi sudut & gapuranya
+ * selalu berukuran wajar berapa pun tinggi halamannya. Lebar gambar 1170px = 100cqw.
+ */
+const cqw = (px: number) => `${((px / 1170) * 100).toFixed(2)}cqw`;
+/** Bunga di keempat sudut; hanya kisi sisi kiri-kanan yang diulang. */
+const FLORAL_FRAME: CSSProperties = {
+  borderStyle: "solid",
+  borderWidth: 0,
+  borderImageSource: `url(${asset("/images/page-frames/floral.webp?v=1")})`,
+  borderImageSlice: "638 566 660 566",
+  borderImageWidth: `${cqw(638)} ${cqw(566)} ${cqw(660)} ${cqw(566)}`,
+  borderImageRepeat: "stretch round",
+};
+/** Gapura & langit di atas, pagar teratai di bawah; hanya bidang air di tengah yang menyesuaikan. */
+const GAPURA_FRAME: CSSProperties = {
+  borderStyle: "solid",
+  borderWidth: 0,
+  borderImageSource: `url(${asset("/images/page-frames/gapura.webp?v=1")})`,
+  borderImageSlice: "978 0 598 0 fill",
+  borderImageWidth: `${cqw(978)} 0 ${cqw(598)} 0`,
+  borderImageRepeat: "stretch",
+};
+
+/** cream & white: kertas terang berbunga; red: gapura senja. */
 export type PageTone = "cream" | "white" | "red";
 
+/** Halaman berparagraf panjang: tengah gapura digelapkan, tiang & ukiran tepinya tetap jelas. */
+const READING_SHADE = "linear-gradient(to right, transparent 7%, rgba(52, 14, 17, 0.62) 20%, rgba(52, 14, 17, 0.62) 80%, transparent 93%)";
+
 export type PageOrnamentVariant = "songket" | "cover" | "minimal";
-
-/**
- * Pembatas halaman bergaya lukisan: barisan tumpal songket halaman sebelumnya, menghadap ke
- * atas, duduk tepat di atas garis batas. Bingkai halaman baru membawa tumpalnya sendiri yang
- * menggantung ke bawah dari garis yang sama, jadi keduanya bertemu pangkal-ke-pangkal seperti
- * tepi kain songket. Skalanya mengikuti bingkai (object-cover setinggi layar) dan ubinnya
- * diselaraskan dengan tumpal bingkai halaman baru. Muncul tenang dari tengah ke tepi.
- */
-function SongketDivider({ from, to }: { from: PageTone; to: PageTone }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const s = PAGE_TEXTURE.songket;
-  // Skala bingkai = max(lebar/srcW, tinggi layar/srcH) → tinggi pita dalam skala yang sama.
-  const band = `max(calc(100cqw * ${s.h / s.srcW}), calc(100svh * ${s.h / s.srcH}))`;
-  // Pangkal ubin di celah tumpal bingkai halaman baru, relatif ke tengah bingkai.
-  const phase = `calc(50cqw + ${band} * ${(s.tile[to].gap - s.srcW / 2) / s.h})`;
-  const hidden = { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 };
-
-  return (
-    <div
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-10 -translate-y-full select-none [container-type:inline-size]"
-    >
-      <motion.div
-        initial={reduce ? false : hidden}
-        animate={inView || reduce ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : hidden}
-        transition={{ clipPath: { duration: 1.15, ease: CALM_EASE }, opacity: { duration: 0.85, ease: CALM_EASE } }}
-        style={{
-          height: band,
-          backgroundImage: `url(${s.tile[from].src})`,
-          backgroundRepeat: "repeat-x",
-          backgroundSize: "auto 100%",
-          backgroundPositionX: phase,
-          // Tepi atas (kertas di atas bunga tumpal) melebur ke halaman sebelumnya.
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 14%)",
-          maskImage: "linear-gradient(to bottom, transparent, #000 14%)",
-        }}
-      />
-    </div>
-  );
-}
-
-/**
- * Bunga bingkai lukisan bergoyang pelan dari keempat sudutnya. Tiap sudut hanya menggambar
- * 60% × 60% bingkai (hemat memori di ponsel) dan memudar di sambungan tengah. Arah ayunnya
- * dicerminkan (kiri-atas & kanan-bawah searah, dua lainnya berlawanan) dan serempak, sehingga
- * sulur yang melintasi sambungan (bingkai marun) bergerak seiring tanpa tampak terputus.
- */
-const FLOWER_CORNERS = [
-  { pos: "top-0 left-0", inner: "top-0 left-0", origin: "0% 0%", dir: 1, fade: ["to right", "to bottom"] },
-  { pos: "top-0 right-0", inner: "top-0 right-0", origin: "100% 0%", dir: -1, fade: ["to left", "to bottom"] },
-  { pos: "bottom-0 left-0", inner: "bottom-0 left-0", origin: "0% 100%", dir: -1, fade: ["to right", "to top"] },
-  { pos: "bottom-0 right-0", inner: "bottom-0 right-0", origin: "100% 100%", dir: 1, fade: ["to left", "to top"] },
-] as const;
-const FLOWER_SWAY = 0.8;
-const FLOWER_SWAY_SECONDS = 7;
-
-function FrameFlowers({ src }: { src: string }) {
-  return (
-    <>
-      {FLOWER_CORNERS.map((c) => {
-        // Pudar di 40–60% bingkai = 67–100% potongan selebar 60%.
-        const mask = c.fade.map((dir) => `linear-gradient(${dir}, #000 66.7%, transparent 100%)`).join(", ");
-        return (
-          <div
-            key={c.origin}
-            // overflow-hidden: gambar di dalamnya seukuran bingkai penuh (166,7%) dan tanpa ini
-            // lapisan GPU tiap sudut (dan lapisan mask-nya) ikut seukuran layar penuh di Safari:
-            // ±8 lapisan layar penuh per halaman. Tepinya sudah transparan oleh mask, jadi
-            // pemotongan ini tidak terlihat.
-            className={`limas-sway absolute ${c.pos} h-[60%] w-[60%] overflow-hidden`}
-            style={
-              {
-                transformOrigin: c.origin,
-                animationDuration: `${FLOWER_SWAY_SECONDS}s`,
-                "--sway": `${c.dir * FLOWER_SWAY}deg`,
-                WebkitMaskImage: mask,
-                maskImage: mask,
-                WebkitMaskComposite: "source-in",
-                maskComposite: "intersect",
-              } as CSSProperties
-            }
-          >
-            {/* Gambar seukuran bingkai penuh, ditambatkan ke sudutnya agar sejajar dengan kertas */}
-            <div className={`absolute ${c.inner} h-[166.667%] w-[166.667%]`}>
-              <Image src={src} alt="" fill sizes="(max-width: 500px) 100vw, 500px" draggable={false} className="object-cover" />
-            </div>
-          </div>
-        );
-      })}
-    </>
-  );
-}
 
 export function CreamPage({
   children,
   tone = "cream",
   ornament = "songket",
   medallion: _medallion = false,
+  wordy = false,
   active,
-  prev,
   index,
 }: {
   children: ReactNode;
   tone?: PageTone;
   ornament?: PageOrnamentVariant;
   medallion?: boolean;
+  /** Berisi paragraf panjang (lihat READING_SHADE). */
+  wordy?: boolean;
   active?: boolean;
-  /** Warna halaman sebelumnya: bila berbeda, pita ukir emas dipasang di puncak halaman ini. */
-  prev?: PageTone;
   /** Urutan halaman: menentukan sudut (kiri/kanan bergantian) & rangkaian botani di halaman terang. */
   index?: number;
 }) {
@@ -281,76 +173,36 @@ export function CreamPage({
   const t = PRESETS[backgroundStyle][tone === "red" ? "red" : "cream"];
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.08 });
-  // Bunga bingkai hanya digambar & bergoyang selama halaman ini (hampir) terlihat.
-  const nearView = useInView(ref, { margin: "200px 0px" });
-  // Bingkai lukisan (lapisan sticky setinggi layar) hanya dipasang untuk halaman yang terlihat
-  // atau berjarak ≤ 1 layar. Memasang ke-14 bingkai sekaligus menghabiskan memori Safari iOS.
+  // Bingkai hanya dipasang untuk halaman yang terlihat
+  // atau berjarak ≤ 1 layar. Memasang semuanya sekaligus menghabiskan memori Safari iOS.
   // Di luar jangkauan itu halaman cukup berwarna dasar kertas yang sama (pageStyle).
   const frameView = useInView(ref, { margin: "100% 0px" });
   const show = active ?? inView;
 
   const textured = backgroundStyle !== "songketMalam";
   const isRed = textured && tone === "red";
-  const divider = textured && prev !== undefined && prev !== tone;
   // Bingkai lukisan sudah membawa dedaunan & bunga di sudut, jadi untaian sudut lama hanya
   // untuk gaya latar tanpa bingkai.
-  const showSideGarlands = !textured && ornament === "songket" && !divider;
-  const frame = PAGE_TEXTURE.frame[tone];
-  const frameSplit = PAGE_TEXTURE.frameSplit[tone];
+  const showSideGarlands = !textured && ornament === "songket";
+  const paper = PAGE_PAPER[tone];
 
-  const pageStyle = !textured ? { backgroundColor: t.base } : { backgroundColor: frame.paper };
+  const pageStyle = !textured ? { backgroundColor: t.base } : { backgroundColor: paper };
 
   return (
     <div ref={ref} className={`relative isolate overflow-x-clip ${isRed ? "palembang-dark" : ""}`} style={pageStyle}>
-      {divider && <SongketDivider from={prev} to={tone} />}
-      {/* Terang ↔ marun: garis pertemuan dua pita songket dilebur dengan gradasi warna tengah */}
-      {divider && (prev === "red") !== (tone === "red") && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 -top-8 z-[11] h-16"
-          style={{
-            background: `linear-gradient(to bottom, transparent 0%, color-mix(in srgb, ${PAGE_TEXTURE.frame[prev].paper} 55%, ${frame.paper}) 50%, transparent 100%)`,
-            opacity: 0.8,
-          }}
-        />
-      )}
-      {/* Bingkai lukisan dipaku di layar selama halaman ini dibaca (sticky), lalu ikut tergulir
-          keluar bersama halamannya; halaman berikutnya membawa bingkainya sendiri. overflow-clip
-          (bukan hidden) agar sticky tetap bekerja. */}
       {textured && (frameView || index === 0) && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
-          <div className="sticky top-0 h-svh w-full">
-            <div className="relative h-full w-full">
-              <Image
-                src={frameSplit.paper}
-                alt=""
-                fill
-                sizes="(max-width: 500px) 100vw, 500px"
-                draggable={false}
-                priority={index === 0}
-                className="object-cover"
-              />
-              {nearView && <FrameFlowers src={frameSplit.flowers} />}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip [container-type:inline-size]">
+          {isRed ? (
+            // Gapura senja dipaku setinggi layar selama halamannya dibaca (sticky butuh overflow-clip,
+            // bukan hidden); lapisan gelap tipis menjaga teks terang terbaca di atas langitnya.
+            <div className="sticky top-0 h-[min(100%,100svh)] w-full">
+              <div className="absolute inset-0" style={GAPURA_FRAME} />
+              <div className="absolute inset-0 bg-[#2E0B0E]/25" />
+              {wordy && <div className="absolute inset-0" style={{ background: READING_SHADE }} />}
             </div>
-          </div>
-        </div>
-      )}
-      {/* Pita songket di tepi atas bingkai digambar ulang DI DEPAN isi halaman, jadi foto & teks
-          masuk ke balik pita saat digulir (bukan menimpanya). Gambarnya sama persis dengan kertas
-          di belakang (kotak setinggi layar, object-cover di tengah), hanya dipotong setinggi pita:
-          pita = 6% tinggi gambar (diukur dari page-frames/*-paper.webp), tinggi gambar =
-          max(tinggi layar, lebar × 16/9), dikurangi bagian atas yang terpotong object-cover.
-          Halaman pertama dikecualikan: garis emas panelnya memang duduk di atas pita. */}
-      {textured && index !== 0 && frameView && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[5] overflow-clip [container-type:inline-size]">
-          <div
-            className="sticky top-0 w-full overflow-hidden"
-            style={{ height: "max(0px, calc(max(100svh, 177.78cqw) * 0.06 - (max(100svh, 177.78cqw) - 100svh) / 2))" }}
-          >
-            <div className="absolute inset-x-0 top-0 h-svh">
-              <Image src={frameSplit.paper} alt="" fill sizes="(max-width: 500px) 100vw, 500px" draggable={false} className="object-cover" />
-            </div>
-          </div>
+          ) : (
+            <div className="absolute inset-0" style={FLORAL_FRAME} />
+          )}
         </div>
       )}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -401,18 +253,11 @@ export function CreamPage({
       <div data-page-out>
         <div data-page-in>
           {textured ? (
-            // Panel berbingkai emas ganda di atas lukisan, tanpa isian: bunga di sudut bingkai
-            // lukisan tetap terlihat utuh (tidak tertutup panel).
+            // Ruang atas & bawah halaman berbunga mengikuti tinggi bunga sudut bingkainya.
             // Jarak pakai padding (bukan margin) agar tak "bocor" keluar halaman lewat margin
             // collapse dan membuka celah di antara halaman.
-            <div className={`px-3 pb-16 ${index === 0 ? "pt-6" : "pt-14"}`}>
-              <div
-                className="page-panel relative rounded-[28px] border border-gold/60"
-                style={{ "--panel-paper": frame.paper } as CSSProperties}
-              >
-                <div aria-hidden className="pointer-events-none absolute inset-[5px] rounded-[23px] border border-gold/35" />
-                {children}
-              </div>
+            <div className={`page-panel px-[18px] ${isRed ? "py-10" : "pt-16 pb-24"}`} style={{ "--panel-paper": paper } as CSSProperties}>
+              {children}
             </div>
           ) : (
             children

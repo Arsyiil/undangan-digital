@@ -1,10 +1,11 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import type { ReactNode } from "react";
 import { FlipReveal } from "@/components/motion/FlipReveal";
-import { OrnateFrame } from "@/components/motion/OrnateFrame";
-import { BungaTanjungIcon } from "@/components/ui/icons";
+import { MonogramCrest } from "@/components/ui/Songket";
 import { useWedding } from "@/context/WeddingContext";
+import { ribbonDate } from "@/lib/format";
 
 /** Teks ayat muncul membesar & memantul (pop up) setelah kartu selesai berputar. */
 const POP: Variants = {
@@ -17,47 +18,43 @@ const POP: Variants = {
   },
 };
 
+/** Kartu polos: bingkai bunga halamannya sudah membingkai ayat. */
+function VerseCard({ children }: { children: ReactNode }) {
+  return <div className="flex min-h-[21rem] w-full flex-col items-center justify-center px-3">{children}</div>;
+}
+
 export function Verse() {
   const { config } = useWedding();
 
   return (
-    <section className="relative overflow-hidden px-5 py-24 text-center">
-      {/* Kartu ayat: mula-mula sisi belakang (lengkung emas berlambang bunga tanjung), lalu
-          berbalik ke kanan memperlihatkan lengkung ukir Rumah Limas, lalu ayat suci muncul (pop up). */}
+    <section className="relative overflow-hidden px-4 py-20 text-center">
+      {/* Kartu ayat: mula-mula sisi belakang berlambang monogram, lalu berbalik menuju
+          ayat suci yang muncul (pop up). */}
       <FlipReveal
         className="mx-auto w-full max-w-[25rem]"
         back={
-          <OrnateFrame frame="limasArch" fill="bg-bg2/75" className="w-full">
-            <div className="flex size-full flex-col items-center justify-center gap-[4cqw] pt-[18%]">
-              <span className="hairline w-[30cqw]" />
-              <BungaTanjungIcon className="size-[16cqw] opacity-90" />
-              <span className="hairline w-[30cqw]" />
-            </div>
-          </OrnateFrame>
+          <VerseCard>
+            <MonogramCrest a={config.brideNickname.charAt(0)} b={config.groomNickname.charAt(0)} ribbon={ribbonDate(config.eventDateIso)} className="w-56" />
+          </VerseCard>
         }
       >
         {(landed) => (
-          <OrnateFrame frame="limasArch" fill="bg-bg2/75" className="w-full">
+          <VerseCard>
             <motion.div
-              className="flex size-full flex-col items-center justify-center px-[8%] pt-[24%] pb-[7%]"
+              className="relative"
               initial={false}
               animate={landed ? "show" : "hide"}
               variants={{ show: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } }, hide: {} }}
             >
-              <motion.div variants={POP} className="flex items-center justify-center gap-2" aria-hidden>
-                <span className="hairline w-8" />
-                <BungaTanjungIcon className="size-3.5" />
-                <span className="hairline w-8" />
-              </motion.div>
-              <motion.blockquote variants={POP} className="t-serif-italic mt-2 text-[6.1cqw] leading-[1.42] text-ink">
+              <motion.blockquote variants={POP} className="t-serif-italic text-[17px] leading-[1.5] text-ink">
                 “{config.verseText}”
               </motion.blockquote>
-              <motion.div variants={POP} className="hairline mx-auto mt-3 w-16" />
-              <motion.p variants={POP} className="t-eyebrow mt-2 text-[3.6cqw] text-gold">
+              <motion.div variants={POP} className="hairline mx-auto mt-4 w-16" />
+              <motion.p variants={POP} className="t-eyebrow mt-3 text-gold">
                 {config.verseSource}
               </motion.p>
             </motion.div>
-          </OrnateFrame>
+          </VerseCard>
         )}
       </FlipReveal>
     </section>

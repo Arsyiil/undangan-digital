@@ -30,3 +30,9 @@ export function initials(name: string) {
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
 }
+
+/** Tanggal acara singkat untuk pita monogram, mis. "03 · 01 · 2027" (WIB). */
+export function ribbonDate(iso: string) {
+  const p = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Jakarta" }).formatToParts(new Date(iso));
+  return p.filter((x) => x.type !== "literal").map((x) => x.value).join(" · ");
+}

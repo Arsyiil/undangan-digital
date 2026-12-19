@@ -23,7 +23,7 @@ function Experience() {
     window.scrollTo(0, 0);
     lenis.current?.scrollTo(0, { immediate: true, force: true });
   };
-  // Tirai sampul mulai naik: buka undangan. Identitas stabil agar timer sampul tidak ter-reset.
+  // Adegan pembuka berjalan: buka undangan. Identitas stabil agar timer sampul tidak ter-reset.
   const reveal = useCallback(() => setOpened(true), [setOpened]);
 
   return (
@@ -32,7 +32,7 @@ function Experience() {
         <GuestNameSync />
       </Suspense>
       <InvitationContent />
-      {/* Sampul berlapis dengan pembuka tirai. Sampul sebelumnya (CoverGate, EnvelopeGate) masih ada bila ingin kembali. */}
+      {/* Teks & tombol sampul di atas adegan pembuka (OpeningScene). Sampul sebelumnya (CoverGate, EnvelopeGate) masih ada bila ingin kembali. */}
       <OpeningCover onStart={start} onDone={reveal} />
       <PaperGrain />
       <MusicToggle />
@@ -41,9 +41,9 @@ function Experience() {
 }
 
 function Shell() {
-  const { config, opened } = useWedding();
+  const { config, phase } = useWedding();
   return (
-    <SmoothScrollProvider locked={!opened}>
+    <SmoothScrollProvider locked={phase !== "done"}>
       <MusicProvider src={config.musicUrl}>
         <ToastProvider>
           <Experience />

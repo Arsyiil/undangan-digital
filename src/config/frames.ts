@@ -7,6 +7,14 @@ import { asset } from "@/lib/asset";
  * (lihat scripts/cutout-ornaments.meta.json bila gambar diganti).
  */
 export const FRAMES = {
+  /** Pendopo ukir (foto cover), dibuat oleh scripts/songket-ornaments.cjs. */
+  pendopo: {
+    src: asset("/ornaments/songket/pendopo.webp?v=1"),
+    mask: asset("/ornaments/songket/pendopo-hole.png?v=1"),
+    w: 973,
+    h: 958,
+    hole: { left: 25.69, top: 40.81, width: 48.51, height: 52.61 },
+  },
   /** Pintu ukir Rumah Limas bermahkota (foto cover). */
   limasCarved: {
     src: asset("/ornaments/palembang/limas-carved-frame.webp?v=2"),

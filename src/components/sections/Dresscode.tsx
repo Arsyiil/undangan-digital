@@ -32,7 +32,7 @@ export function Dresscode() {
           { label: d.maleLabel, text: d.maleAttire, Icon: Shirt },
           { label: d.femaleLabel, text: d.femaleAttire, Icon: Sparkles },
         ].map(({ label, text, Icon }, idx) => (
-          <Reveal key={label} index={idx} y={16} className="card-paper rounded-3xl p-5 text-center">
+          <Reveal key={label} index={idx} y={16} className="card-paper p-5 text-center">
             <Reveal index={0} delay={idx * 0.14} y={10}>
               <span className="mx-auto grid size-11 place-items-center rounded-full bg-bg2 text-gold">
                 <Icon className="size-5" strokeWidth={1.5} />

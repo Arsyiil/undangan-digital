@@ -3,8 +3,7 @@
 import { Maximize2, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMusic } from "@/components/audio/MusicProvider";
-import { Ornament } from "@/components/motion/Ornament";
-import { GildedFrame } from "@/components/ui/GildedFrame";
+import { CarvedFrame } from "@/components/ui/CarvedFrame";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
 
@@ -98,27 +97,10 @@ export function Footage() {
 
   return (
     <section id="footage" className="relative overflow-hidden px-6 py-28">
-      <Ornament
-        name="lakuerCorner"
-        origin="0% 0%"
-        sway={0.5}
-        duration={7.2}
-        className="absolute top-6 left-4 w-16 opacity-60"
-        sizes="80px"
-      />
-      <Ornament
-        name="lakuerCorner"
-        mirror
-        origin="100% 0%"
-        sway={0.5}
-        duration={7.2}
-        className="absolute top-6 right-4 w-16 opacity-60"
-        sizes="80px"
-      />
       <SectionHeading eyebrow="Video Kenangan" title={f.title} subtitle={f.subtitle} />
 
       <div data-reveal className="mx-auto mt-12 w-full max-w-3xl">
-        <GildedFrame shape="rect" className="aspect-video w-full">
+        <CarvedFrame className="aspect-video w-full">
           {yt ? (
             <iframe
               src={yt}
@@ -151,7 +133,7 @@ export function Footage() {
               </div>
             </>
           )}
-        </GildedFrame>
+        </CarvedFrame>
       </div>
     </section>
   );
