@@ -417,22 +417,6 @@ body {
   }
 }
 
-/* Tombol "Buka Undangan" melayang pelan (translate, agar tak bentrok dengan scale saat hover). */
-@keyframes opening-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -4px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  [style*="opening-float"] {
-    animation: none !important;
-  }
-}
-
 /* Panel isi halaman tanpa isian (bunga bingkai lukisan tetap terlihat): teks diberi pendar
    tipis sewarna kertas agar tetap terbaca saat melintas di atas bunga & pita songket. */
 .page-panel :where(h1, h2, h3, h4, p, span, li, a, dt, dd, label, time, blockquote) {

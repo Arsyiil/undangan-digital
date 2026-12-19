@@ -32,7 +32,7 @@ export function DesktopCover() {
         className="absolute inset-0"
         style={{ transformOrigin: desktop?.zoomOrigin ?? "46% 14%" }}
         initial={{ scale: 1 }}
-        animate={opened && !reduce ? zoomInTarget(1.28) : { scale: 1 }}
+        animate={opened && !reduce ? zoomInTarget(desktop ? 1.06 : 1.28) : { scale: 1 }}
         transition={zoomInTransition(0.5)}
       >
         <Image

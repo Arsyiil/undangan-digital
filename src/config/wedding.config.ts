@@ -411,7 +411,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     gate: asset("/images/gate-rumah-limas.webp"),
     cover: asset("/images/cover.webp?v=4"),
     // Versi duduk (DSC_1219 hasil edit), mahkota & wajah di sepertiga atas foto
-    desktopCover: { src: asset("/images/cover-duduk.webp?v=1"), position: "50% 25%", zoomOrigin: "50% 12%" },
+    desktopCover: { src: asset("/images/cover-duduk.webp?v=2"), position: "50% 66%", zoomOrigin: "50% 35%" },
     groom: asset("/images/groom.webp?v=2"),
     bride: asset("/images/bride.webp?v=1"),
   },

@@ -2,8 +2,9 @@
 
 /* eslint-disable @next/next/no-img-element -- lapisan lukisan sampul: gambar statis yang dianimasikan */
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { MailOpen } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
+import { PaperCard } from "@/components/ui/PaperCard";
+import { SongketButton } from "@/components/ui/SongketButton";
 import { ORN } from "@/config/ornaments";
 import { useWedding } from "@/context/WeddingContext";
 import { asset } from "@/lib/asset";
@@ -16,7 +17,7 @@ import { asset } from "@/lib/asset";
  *   C. pita songket & rumpun bunga sudut atas     (z-20, menempel di atas)
  *   D. hamparan bunga & daun latar depan          (z-30, menempel di bawah)
  *   E. gerbang janur kuning kiri & kanan          (z-35)
- *   UI. monogram + nama di atas atap, kartu tamu kaca di atas bunga (z-40)
+ *   UI. monogram + nama di atas atap, kartu tamu kertas krem di atas bunga (z-40)
  *
  * Diawali layar muat: rumah limas yang sama terisi warna dari bawah ke atas mengikuti
  * gambar yang termuat. Lalu layar muat memudar dan rumah tetap di tempatnya, sementara
@@ -364,20 +365,14 @@ function CoverScreen({ opening, onOpen }: { opening: boolean; onOpen: () => void
 
           <motion.section
             variants={rise}
-            className="absolute bottom-[max(6.5rem,13cqh)] left-1/2 flex w-[min(76cqw,330px)] -translate-x-1/2 flex-col items-center gap-1 rounded-2xl border border-[#C7A462]/80 bg-[#FBF6EE]/65 px-5 pt-5 pb-5 text-center shadow-[0_12px_32px_-10px_rgba(70,20,15,0.45)] ring-1 ring-white/50 ring-inset backdrop-blur-md"
+            className="absolute bottom-[max(6.5rem,13cqh)] left-1/2 flex w-[min(76cqw,330px)] -translate-x-1/2 isolate flex-col items-center gap-1 px-5 pt-6 pb-6 text-center"
           >
+            <PaperCard />
             <span className="font-sans text-[12px] leading-[18px] text-[#6B5236]">Kepada Yth. Bapak/Ibu/Saudara/i</span>
             <p className="min-h-[1lh] font-display text-[24px] leading-8 font-semibold text-[#8A6327] italic">{guestName}</p>
-            <button
-              type="button"
-              onClick={onOpen}
-              aria-label="Buka undangan"
-              style={{ animation: "opening-float 3.5s ease-in-out infinite" }}
-              className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#9A2328_0%,#6E1418_100%)] px-6 py-2.5 font-display text-[17px] font-semibold text-[#F7E9CC] shadow-[0_6px_16px_-6px_rgba(90,15,15,0.7)] ring-2 ring-[#D4AE63] ring-offset-2 ring-offset-[#F3E7D3]/60 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
-            >
+            <SongketButton onClick={onOpen} ariaLabel="Buka undangan" className="mt-3">
               Buka Undangan
-              <MailOpen className="size-[18px]" strokeWidth={1.6} />
-            </button>
+            </SongketButton>
           </motion.section>
         </motion.div>
       </div>
