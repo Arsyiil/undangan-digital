@@ -42,3 +42,6 @@ next-env.d.ts
 
 # lokal
 /.claude/
+
+# disalin dari node_modules oleh scripts/copy-face-wasm.cjs
+/public/filter/wasm/

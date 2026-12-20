@@ -40,7 +40,7 @@ const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornam
   { id: "footage", Section: Footage, tone: "red", ornament: "minimal" },
   { id: "rsvp", Section: Rsvp, tone: "cream", ornament: "songket" },
   { id: "gift", Section: Gift, tone: "red", ornament: "songket", medallion: true },
-  // Disembunyikan selama weddingFilter.filterUrl kosong.
+  // Bisa disembunyikan lewat weddingFilter.enabled.
   { id: "filter", Section: WeddingFilter, tone: "white", ornament: "minimal" },
   { id: "wishes", Section: Wishes, tone: "cream", ornament: "songket" },
   { id: "closing", Section: Closing, tone: "red", ornament: "cover", medallion: true },
@@ -53,7 +53,7 @@ const PAGES: { id: string; Section: () => React.ReactNode; tone: PageTone; ornam
  */
 export function InvitationContent() {
   const { config, opened, backgroundStyle } = useWedding();
-  const pages = PAGES.filter((p) => p.id !== "filter" || config.weddingFilter.filterUrl);
+  const pages = PAGES.filter((p) => p.id !== "filter" || config.weddingFilter.enabled);
   const mainRef = useRef<HTMLElement>(null);
   const isDarkBg = backgroundStyle === "songketMalam";
 

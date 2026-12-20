@@ -94,11 +94,13 @@ export interface Footage {
 }
 
 export interface WeddingFilter {
+  /** false = halaman Wedding Filter disembunyikan. */
+  enabled: boolean;
   title: string;
   description: string;
-  /** Tautan langsung ke efek Instagram. Kosong = halaman Wedding Filter disembunyikan. */
-  filterUrl: string;
-  previewImage: string;
+  /** Foto contoh di dalam bingkai filter. */
+  /** Contoh hasil: kiri, kanan. */
+  previewImages: [string, string];
 }
 
 export interface GiftAccount {
@@ -306,7 +308,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   },
   coupleTitle: "The Wedding of",
   coupleHeadline: "Two souls intertwined, a love that will bind",
-  hashtag: "#CAESSAyloveyouARSYIIL",
+  hashtag: "#CAESSAloveyouARSYIIL",
 
   greeting: "Assalamualaikum Warahmatullahi Wabarakatuh",
   introText:
@@ -490,11 +492,11 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     ],
   },
   weddingFilter: {
+    enabled: true,
     title: "Wedding Filter",
     description:
-      "Abadikan kehadiranmu dengan filter Instagram eksklusif kami, lalu tandai akun kami di story agar kami bisa ikut merayakan bersamamu.",
-    filterUrl: "", // isi tautan filter (& ganti previewImage) untuk menampilkan halamannya
-    previewImage: unsplash("1532712938310-34cb3982ef74", 800),
+      "Pilih bingkai Ampera atau Songket, ambil foto, lalu bagikan ke Story Instagram Anda.",
+    previewImages: [asset("/images/filter/ampera.webp"), asset("/images/filter/songket.webp?v=2")],
   },
 
   gifts: [

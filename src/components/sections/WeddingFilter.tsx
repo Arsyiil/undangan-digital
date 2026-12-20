@@ -1,62 +1,57 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Camera } from "lucide-react";
-import Image from "next/image";
-import { InstagramIcon } from "@/components/ui/icons";
+/* eslint-disable @next/next/no-img-element -- gambar contoh sudah seukuran tampilannya */
+import { Camera, ShieldCheck } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useCallback, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
 
+// Kamera & pelacak wajahnya baru diunduh saat tombol ditekan.
+const FilterCamera = dynamic(() => import("@/components/filter/FilterCamera").then((m) => m.FilterCamera), { ssr: false });
+
+const PREVIEW_POSE = ["-rotate-[4deg]", "mt-7 rotate-[4deg]"];
+
+/** Wedding Filter: kamera dengan dua bingkai pilihan langsung di undangan, hasilnya siap untuk Story. */
 export function WeddingFilter() {
   const { config } = useWedding();
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
   const f = config.weddingFilter;
 
   return (
     <section id="filter" className="relative overflow-hidden px-6 py-24 text-center">
-      <Reveal index={0}>
-        <p className="t-eyebrow text-gold">Instagram</p>
-      </Reveal>
-      <h2 className="t-h1 mt-3 text-ink">
-        <Reveal mask index={1}>{f.title}</Reveal>
-      </h2>
+      <SectionHeading eyebrow="Foto Kenangan" title={f.title} subtitle={f.description} />
 
-      {/* Mockup ponsel dengan bingkai filter */}
-      <motion.div
-        data-reveal
-        className="relative mx-auto mt-10 w-52 rounded-[2.4rem] border-[6px] border-ink bg-ink p-1 shadow-[0_40px_70px_-35px_rgba(0,0,0,0.7)]"
-        whileHover={{ rotate: -2, y: -6 }}
-        transition={{ type: "spring", stiffness: 160, damping: 14 }}
-      >
-        <div className="relative aspect-[9/17] overflow-hidden rounded-[1.9rem]">
-          <Image src={f.previewImage} alt="Pratinjau filter" fill sizes="210px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/50" />
-          <div className="absolute inset-x-0 bottom-10 text-center text-white">
-            <p className="font-script text-3xl">
-              {config.brideNickname} &amp; {config.groomNickname}
-            </p>
-            <p className="t-eyebrow mt-1 text-white/80">{config.hashtag}</p>
-          </div>
-          <span className="absolute top-2 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-black" />
-          <span className="absolute bottom-3 left-1/2 grid size-9 -translate-x-1/2 place-items-center rounded-full border-2 border-white">
-            <span className="size-6 rounded-full bg-white/80" />
-          </span>
-        </div>
-      </motion.div>
+      {/* Contoh hasil kedua bingkai */}
+      <div data-reveal className="mx-auto mt-10 grid max-w-[19rem] grid-cols-2 gap-3">
+        {f.previewImages.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={i ? "" : "Contoh foto dengan Wedding Filter"}
+            width={540}
+            height={960}
+            loading="lazy"
+            className={`w-full rounded-[10px] shadow-[0_22px_40px_-18px_rgba(60,15,12,0.65)] outline outline-1 outline-[#C9A55A]/80 ${PREVIEW_POSE[i]}`}
+          />
+        ))}
+      </div>
 
       <Reveal index={0}>
-        <p className="t-body mx-auto mt-8 max-w-xs text-ink2">{f.description}</p>
+        <button type="button" onClick={() => setOpen(true)} className="btn mt-9 border border-[#C9A55A] bg-[#7A262B] py-4 text-[#FBEBD3] outline outline-1 -outline-offset-5 outline-[#C9A55A]/70 hover:bg-[#8A2E33]">
+          <Camera className="size-4" />
+          Buka Filter
+        </button>
       </Reveal>
       <Reveal index={1}>
-        <a href={f.filterUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
-          <InstagramIcon className="size-4" />
-          Use Filter
-        </a>
-      </Reveal>
-      <Reveal index={2}>
-        <p className="t-small mt-4 inline-flex items-center gap-1.5 text-ink2">
-          <Camera className="size-3.5 text-gold" /> Tandai kami di story dengan {config.hashtag}
+        <p className="t-small mx-auto mt-4 max-w-[17rem] text-ink2">
+          <ShieldCheck aria-hidden className="mr-1.5 -mt-0.5 inline size-3.5 text-gold" />
+          Foto diproses di ponsel Anda dan tidak dikirim ke mana pun.
         </p>
       </Reveal>
+      {open && <FilterCamera onClose={close} />}
     </section>
   );
 }

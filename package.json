@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-face-wasm.cjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-face-wasm.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "preview:pages": "node scripts/serve-out.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "framer-motion": "^14.14.0",
     "gsap": "^3.15.1",
     "lenis": "^1.3.28",
