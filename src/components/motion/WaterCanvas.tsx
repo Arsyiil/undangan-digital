@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 
-/** Air mulai dari pecahan tinggi lukisan ini (lihat scripts/ampera-senja.cjs). */
+/** Air mulai dari pecahan tinggi lukisan ini (lihat scripts/ampera-marun.cjs). */
 const TOP = 0.71015625;
 /** Kotak seukuran lukisan 9:16 dengan letak yang sama seperti object-cover 42% 38% pada panggung. */
 const WIDTH = "max(100cqw, 56.25cqh)";
@@ -44,7 +44,7 @@ void main(){
   float k = noise(vec2(uv.x * 17. + t * .22 + drift * .3, row * 78. - t * 1.5)) * noise(vec2(uv.x * 29. - t * .3, row * 112. - t * 2.3) + 9.);
   float beam = exp(-pow((uv.x - .522) / (.06 + uv.y * .13), 2.));
   float glint = smoothstep(.3, .6, k) * (.14 + .72 * beam) * m;
-  col = mix(col, vec3(1., .87, .6), glint);
+  col = mix(col, vec3(.85, .6, .49), glint * .75);
   gl_FragColor = vec4(col * m, m);
 }`;
 

@@ -1,18 +1,18 @@
 /**
- * Lukisan Ampera menjadi suasana senja + mask airnya (untuk WaterCanvas).
- *   node scripts/ampera-senja.cjs [folder]
- *   → public/images/cover/ampera-senja.webp, ampera-water-mask.webp
- * Goresan tinta & tekstur cat air dipertahankan; hanya warna kertasnya yang diganti gradasi senja.
+ * Lukisan Ampera bernada marun, sewarna halaman merah (page-frames/gapura.webp), + mask airnya (untuk WaterCanvas).
+ *   node scripts/ampera-marun.cjs [folder]
+ *   → public/images/cover/ampera-marun.webp, ampera-water-mask.webp
+ * Goresan tinta & tekstur cat air dipertahankan; hanya warna kertasnya yang diganti gradasi marun.
  */
 const sharp = require("sharp");
 const path = require("path");
 const dir = path.join(__dirname, "../public/images/cover/");
 const out = process.argv[2] ? process.argv[2] + "/" : dir;
 
-/** Gradasi dari atas ke bawah: ungu-marun, mawar, jingga, emas di cakrawala, lalu pantulannya di air. */
+/** Gradasi dari atas ke bawah: marun gelap, memudar di cakrawala, lalu air yang kembali gelap. */
 const STOPS = [
-  [0, "#5a2b4b"], [0.14, "#7d3a53"], [0.28, "#a94d55"], [0.41, "#d4705a"], [0.53, "#eb9a62"], [0.63, "#f8c27a"], [0.685, "#fdd795"],
-  [0.7, "#f3bd80"], [0.78, "#dd9270"], [0.88, "#b5635f"], [1, "#7d3d54"],
+  [0, "#4a1a20"], [0.2, "#5c262b"], [0.4, "#723935"], [0.56, "#8a5046"], [0.66, "#a26b59"], [0.69, "#a6715c"],
+  [0.71, "#86504a"], [0.78, "#69322f"], [0.88, "#4c1b1e"], [1, "#3a1014"],
 ].map(([at, hex]) => [at, [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]);
 const SUN = { x: 752, y: 1520, r: 62 };
 /** Tepi air pada lukisan 1440×2560: mengikuti sisi bawah jembatan dan kaki tiap pilar. */
@@ -43,7 +43,7 @@ function sky(t) {
       const red = smooth(48, 105, r - g);
       const ink = Math.min(1, l / 238);
       const air = y / H < 0.69;
-      // Awan & sapuan cat: lebih terang dari sekitarnya = tersorot matahari, lebih gelap = bayangan ungu.
+      // Awan & sapuan cat: lebih terang dari sekitarnya = tersorot cahaya, lebih gelap = bayangan.
       const d = (l - soft[i]) / 255;
       const lit = air ? Math.max(0, d) * 2.6 : Math.max(0, d) * 1.1;
       const dx = x - SUN.x, dy = (y - SUN.y) * 1.15, dist = Math.hypot(dx, dy);
@@ -52,20 +52,20 @@ function sky(t) {
       // Jalur cahaya matahari di permukaan air, melebar ke arah kita.
       const path = air ? 0 : Math.exp(-((dx / (70 + (y - 0.69 * H) * 0.28)) ** 2)) * 0.5 * smooth(0.69, 0.74, y / H);
       const tone = Math.pow(ink, 1.25);
-      const glow = [255, 226, 160], core = [255, 246, 214];
+      const glow = [202, 148, 116], core = [226, 178, 146];
       for (let c = 0; c < 3; c++) {
         let v = base[c];
         v += (glow[c] - v) * Math.min(1, halo + path);
         v += (core[c] - v) * disc;
-        v += ([255, 214, 170][c] - v) * Math.min(0.55, lit);
+        v += ([196, 138, 116][c] - v) * Math.min(0.4, lit);
         v *= tone;
-        // Jembatan & pantulannya tetap merah, sedikit tenggelam dalam cahaya senja.
-        const bridge = px[p + c] * (0.62 + (0.38 * base[c]) / 255) * [0.98, 0.86, 0.9][c];
+        // Jembatan & pantulannya tetap merah, diredupkan agar menyatu dengan marun.
+        const bridge = px[p + c] * (0.5 + (0.3 * base[c]) / 255) * [0.94, 0.9, 0.95][c];
         px[p + c] = Math.max(0, Math.min(255, v + (bridge - v) * red));
       }
     }
   }
-  const a = await sharp(px, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 84 }).toFile(out + "ampera-senja.webp");
+  const a = await sharp(px, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 84 }).toFile(out + "ampera-marun.webp");
   // Mask menyusut ke dalam agar riak tidak menyeret tepi pilar.
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%"/><polygon points="${WATER}" fill="#fff"/></svg>`;
   const top = Math.round(H * 0.71);

@@ -8,7 +8,7 @@ import { MonogramCrest } from "@/components/ui/Songket";
 import { CoverButton } from "@/components/ui/CoverButton";
 import { useWedding } from "@/context/WeddingContext";
 import { ribbonDate } from "@/lib/format";
-import { ART, BACKDROP_FIT, DUSK, SCENE_PRELOAD } from "./OpeningScene";
+import { ART, BACKDROP_FIT, SKY, SCENE_PRELOAD } from "./OpeningScene";
 
 /**
  * Layar muat + teks, kartu tamu & tombol "Buka Undangan" di atas adegan pembuka (OpeningScene),
@@ -40,7 +40,7 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 1.1, ease: EASE } },
 };
 
-/** Teks emas muda bergradasi, seperti tersorot matahari senja. */
+/** Teks emas muda bergradasi, agar terbaca di atas lukisan marun. */
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#FFF3D2_0%,#F8DDA0_55%,#EDC47A_100%)] bg-clip-text text-transparent drop-shadow-[0_1px_3px_rgba(60,16,30,0.55)]";
 
 function Flourish({ flip }: { flip?: boolean }) {
@@ -136,7 +136,7 @@ function Loader({ progress }: { progress: number }) {
       aria-live="polite"
       aria-label={`Memuat undangan ${pct}%`}
       className="fixed inset-0 z-[71] overflow-hidden"
-      style={{ backgroundColor: DUSK }}
+      style={{ backgroundColor: SKY }}
       exit={{ opacity: 0, transition: { duration: 0.9, ease: "easeInOut" } }}
     >
       <div className={STAGE}>

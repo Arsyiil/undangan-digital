@@ -1,6 +1,6 @@
 /**
  * Menghapus dedaunan merah muda di tepi atas lukisan Ampera (digantikan daun tropis terpisah).
- *   node scripts/ampera-sky.cjs   → scripts/art/ampera-sky.webp (lalu jalankan ampera-senja.cjs)
+ *   node scripts/ampera-sky.cjs   → scripts/art/ampera-sky.webp (lalu jalankan ampera-marun.cjs)
  * Bidang di dalam mask diisi warna langit sekitarnya (difusi), lalu diberi butir kertas tipis.
  */
 const sharp = require("sharp");

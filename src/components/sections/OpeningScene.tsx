@@ -29,8 +29,8 @@ import { ribbonDate } from "@/lib/format";
  */
 
 export const ART = {
-  /** Jembatan Ampera saat senja di atas Sungai Musi: satu lukisan utuh setinggi layar, dan bidang airnya (scripts/ampera-senja.cjs). */
-  backdrop: asset("/images/cover/ampera-senja.webp?v=1"),
+  /** Jembatan Ampera di atas Sungai Musi, semarun halaman isi: satu lukisan utuh setinggi layar, dan bidang airnya (scripts/ampera-marun.cjs). */
+  backdrop: asset("/images/cover/ampera-marun.webp?v=1"),
   water: asset("/images/cover/ampera-water-mask.webp?v=1"),
   /** Gapura ukir & bunga sudut, senada dengan bingkai isi undangan (scripts/opening-gate.cjs). */
   gate: asset("/images/cover/gate.webp?v=1"),
@@ -38,8 +38,8 @@ export const ART = {
 };
 /** Gambar yang ditunggu layar muat. */
 export const SCENE_PRELOAD = [...Object.values(ART), SONGKET.cartouche, GOLD_BORDER];
-/** Warna langit senja, tampil sebelum gambar latar termuat. */
-export const DUSK = "#6B3350";
+/** Warna langitnya, tampil sebelum gambar latar termuat. */
+export const SKY = "#4A1A20";
 /** Letak lukisan di panggung (dipakai juga oleh layar muat agar sambungannya tak terlihat). */
 export const BACKDROP_FIT = "absolute inset-0 h-full w-full object-cover object-[42%_38%]";
 /** Panel sudah memenuhi layar & nama terbaca: gulir dibuka. */
@@ -237,7 +237,7 @@ export function OpeningScene() {
         id="opening"
         aria-label="Pembuka undangan"
         className={`relative isolate h-svh overflow-hidden [container-type:size] ${inView ? "" : "[&_*]:[animation-play-state:paused]!"}`}
-        style={{ backgroundColor: DUSK }}
+        style={{ backgroundColor: SKY }}
         initial="loading"
         animate={playing ? "play" : phase}
       >
