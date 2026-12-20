@@ -4,6 +4,7 @@ import { Suspense, useCallback } from "react";
 import { MusicProvider, useMusic } from "@/components/audio/MusicProvider";
 import { MusicToggle } from "@/components/audio/MusicToggle";
 import { SmoothScrollProvider, useLenis } from "@/components/motion/SmoothScrollProvider";
+import { FilterShortcut } from "@/components/filter/FilterShortcut";
 import { AutoScroll } from "@/components/motion/AutoScroll";
 import { PaperGrain } from "@/components/motion/PaperGrain";
 import { OpeningCover } from "@/components/sections/OpeningCover";
@@ -36,6 +37,7 @@ function Experience() {
       {/* Teks & tombol sampul di atas adegan pembuka (OpeningScene). Sampul sebelumnya (CoverGate, EnvelopeGate) masih ada bila ingin kembali. */}
       <OpeningCover onStart={start} onDone={reveal} />
       <PaperGrain />
+      <FilterShortcut />
       <AutoScroll />
       <MusicToggle />
     </>

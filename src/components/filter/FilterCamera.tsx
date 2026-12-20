@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- hasil foto berupa blob di perangkat tamu */
 import type { FaceLandmarker, NormalizedLandmark } from "@mediapipe/tasks-vision";
-import { Crown, Download, FlipHorizontal2, Image as ImageIcon, Info, RotateCcw, Share2, Sparkle, Sparkles, SwitchCamera, X } from "lucide-react";
+import { Crown, Download, FlipHorizontal2, Image as ImageIcon, Info, RotateCcw, Sparkle, Sparkles, SwitchCamera, X } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -281,11 +281,10 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
     a.click();
     setToast(message);
   };
-  // Membuka Instagram tanpa menu berbagi. Situs web tidak bisa menaruh foto langsung di editor Story
-  // (hanya aplikasi yang bisa), jadi fotonya dititipkan: papan klip di iPhone, galeri di Android.
+  // Cadangan bila menu berbagi tidak ada: buka Instagram, fotonya dititipkan di papan klip (iPhone)
+  // atau galeri (Android), karena situs web tidak bisa menaruh foto langsung di editor Story.
   const openStory = async () => {
     if (!result) return;
-    if (!window.matchMedia("(pointer: coarse)").matches) return setToast("Instagram Story hanya bisa dibuat dari ponsel. Buka undangan ini di ponsel Anda");
     if (isAndroid()) {
       save("Foto tersimpan. Pilih foto terbaru di galeri Story");
       window.setTimeout(() => {
@@ -297,19 +296,21 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
       if (!result.png) throw new Error("salinan foto tidak ada");
       await navigator.clipboard.write([new ClipboardItem({ "image/png": result.png })]);
     } catch {
-      return setToast("Foto belum bisa disalin. Pakai tombol Bagikan, lalu pilih Instagram");
+      return setToast("Foto belum bisa disalin. Ketuk Unduh, lalu unggah dari Instagram");
     }
     setToast("Foto tersalin. Tempel di Story");
     window.location.href = "instagram://story-camera";
   };
-  /** Menu berbagi ponsel: fotonya langsung terlampir, tamu memilih aplikasinya. */
+  // Menu berbagi ponsel adalah satu-satunya jalur dari web yang membuat fotonya langsung terpasang di Story.
+  const canAttach = !!result && !!navigator.canShare?.({ files: [result.file] });
   const share = async () => {
     if (!result) return;
-    if (!navigator.canShare?.({ files: [result.file] })) return save();
+    if (!window.matchMedia("(pointer: coarse)").matches) return setToast("Instagram Story hanya bisa dibuat dari ponsel. Buka undangan ini di ponsel Anda");
+    if (!canAttach) return openStory();
     try {
       await navigator.share({ files: [result.file] });
     } catch (error) {
-      if ((error as Error).name !== "AbortError") save();
+      if ((error as Error).name !== "AbortError") void openStory();
     }
   };
 
@@ -426,18 +427,18 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">
             <img src={result.url} alt="Hasil foto Wedding Filter" className="max-h-full max-w-full rounded-2xl border border-[#C9A96E]/70 object-contain" />
           </div>
-          <div className="grid w-full max-w-md grid-cols-3 gap-2.5 text-[12px]">
-            <button type="button" onClick={openStory} className={`col-span-3 flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] ${GOLD_BUTTON}`}>
+          <div className="grid w-full max-w-md grid-cols-2 gap-2.5 text-[12px]">
+            <button type="button" onClick={share} className={`col-span-2 flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] ${GOLD_BUTTON}`}>
               <InstagramIcon className="size-[18px]" />
-              Buka Instagram Story
+              Bagikan ke Instagram Story
             </button>
-            <p className="col-span-3 text-center text-[12px] leading-snug text-[#EFE6D5]/85 pointer-fine:hidden">
-              {isAndroid() ? "Foto otomatis tersimpan. Di Story, buka galeri dan pilih foto terbaru." : "Foto otomatis tersalin. Di Story, tekan lama layar lalu pilih Tempel (Paste)."}
+            <p className="col-span-2 text-center text-[12px] leading-snug text-[#EFE6D5]/85 pointer-fine:hidden">
+              {canAttach
+                ? "Pilih Instagram, lalu Story. Fotonya langsung terpasang."
+                : isAndroid()
+                  ? "Foto otomatis tersimpan. Di Story, buka galeri dan pilih foto terbaru."
+                  : "Foto otomatis tersalin. Di Story, tekan lama layar lalu pilih Tempel (Paste)."}
             </p>
-            <button type="button" onClick={share} className={SMALL_BUTTON}>
-              <Share2 className="size-4" />
-              Bagikan
-            </button>
             <button type="button" onClick={() => save()} className={SMALL_BUTTON}>
               <Download className="size-4" />
               Unduh
@@ -462,7 +463,7 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
             <ol className="list-decimal space-y-2.5 pl-4 text-[12.5px] leading-relaxed text-[#EFE6D5] marker:font-semibold marker:text-[#E6C687]">
               <li>Pilih bingkai, nuansa warna, dan kilau yang Anda suka. Ketuk Mahkota untuk mengenakan mahkota Aesan Gede.</li>
               <li>Ketuk tombol {config.brideNickname.charAt(0)}&amp;{config.groomNickname.charAt(0)} di tengah untuk mengambil foto.</li>
-              <li>Ketuk Buka Instagram Story, lalu {isAndroid() ? "pilih foto terbaru dari galeri" : "tekan lama layar dan pilih Tempel"}. Sertakan tagar <strong className="break-all text-[#E6C687]">{config.hashtag}</strong>.</li>
+              <li>Ketuk Bagikan ke Instagram Story, pilih Instagram, lalu Story. Sertakan tagar <strong className="break-all text-[#E6C687]">{config.hashtag}</strong>.</li>
             </ol>
             <p className="mt-3 text-[11.5px] leading-relaxed text-[#EFE6D5]/75">Foto diproses di ponsel Anda dan tidak dikirim ke mana pun.</p>
             <button type="button" onClick={() => setGuide(false)} className={`mt-4 w-full rounded-xl py-2.5 text-[12.5px] ${GOLD_BUTTON}`}>

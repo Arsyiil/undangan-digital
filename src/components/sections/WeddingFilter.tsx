@@ -2,14 +2,11 @@
 
 /* eslint-disable @next/next/no-img-element -- gambar contoh sudah seukuran tampilannya */
 import { Camera, ShieldCheck } from "lucide-react";
-import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
+import { LazyFilterCamera } from "@/components/filter/LazyFilterCamera";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
-
-// Kamera & pelacak wajahnya baru diunduh saat tombol ditekan.
-const FilterCamera = dynamic(() => import("@/components/filter/FilterCamera").then((m) => m.FilterCamera), { ssr: false });
 
 const PREVIEW_POSE = ["-rotate-[4deg]", "mt-7 rotate-[4deg]"];
 
@@ -51,7 +48,7 @@ export function WeddingFilter() {
           Foto diproses di ponsel Anda dan tidak dikirim ke mana pun.
         </p>
       </Reveal>
-      {open && <FilterCamera onClose={close} />}
+      {open && <LazyFilterCamera onClose={close} />}
     </section>
   );
 }
