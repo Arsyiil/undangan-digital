@@ -3,7 +3,7 @@
 import { Maximize2, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMusic } from "@/components/audio/MusicProvider";
-import { CarvedFrame } from "@/components/ui/CarvedFrame";
+import { GoldBorder } from "@/components/ui/GoldBorder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWedding } from "@/context/WeddingContext";
 
@@ -100,40 +100,43 @@ export function Footage() {
       <SectionHeading eyebrow="Video Kenangan" title={f.title} subtitle={f.subtitle} />
 
       <div data-reveal className="mx-auto mt-12 w-full max-w-3xl">
-        <CarvedFrame className="aspect-video w-full">
-          {yt ? (
-            <iframe
-              src={yt}
-              title={f.title}
-              className="absolute inset-0 size-full"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          ) : (
-            <>
-              <video
-                ref={videoRef}
-                src={f.videoUrl}
-                poster={f.poster}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={f.title}
-                className="absolute inset-0 size-full bg-black object-cover"
+        <div className="gift-card relative rounded-[8px] p-[17px]">
+          <GoldBorder />
+          <div className="relative aspect-video w-full overflow-hidden rounded-[9px]">
+            {yt ? (
+              <iframe
+                src={yt}
+                title={f.title}
+                className="absolute inset-0 size-full"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
               />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-              <div className="absolute right-4 bottom-4 flex gap-2">
-                <button type="button" onClick={toggleSound} className={btn} aria-label={muted ? "Nyalakan suara" : "Matikan suara"}>
-                  {muted ? <VolumeX className="size-4.5" /> : <Volume2 className="size-4.5" />}
-                </button>
-                <button type="button" onClick={fullscreen} className={btn} aria-label="Layar penuh">
-                  <Maximize2 className="size-4" />
-                </button>
-              </div>
-            </>
-          )}
-        </CarvedFrame>
+            ) : (
+              <>
+                <video
+                  ref={videoRef}
+                  src={f.videoUrl}
+                  poster={f.poster}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={f.title}
+                  className="absolute inset-0 size-full bg-black object-cover"
+                />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+                <div className="absolute right-4 bottom-4 flex gap-2">
+                  <button type="button" onClick={toggleSound} className={btn} aria-label={muted ? "Nyalakan suara" : "Matikan suara"}>
+                    {muted ? <VolumeX className="size-4.5" /> : <Volume2 className="size-4.5" />}
+                  </button>
+                  <button type="button" onClick={fullscreen} className={btn} aria-label="Layar penuh">
+                    <Maximize2 className="size-4" />
+                  </button>
+                </div>
+              </>
+            )}
+        </div>
+        </div>
       </div>
     </section>
   );

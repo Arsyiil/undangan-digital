@@ -4,9 +4,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, MapPin } from "lucide-react";
 import { useState } from "react";
-import { BungaTanjungIcon } from "@/components/ui/icons";
-import { carvedBorder } from "@/components/ui/CarvedFrame";
 import { Reveal } from "@/components/ui/Reveal";
+import { GoldBorder } from "@/components/ui/GoldBorder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useToast } from "@/components/ui/Toast";
 import { useWedding } from "@/context/WeddingContext";
@@ -35,7 +34,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <button
       type="button"
-      className="btn btn-secondary !px-4 !py-2.5"
+      className="btn shrink-0 !rounded-[8px] border border-[#C9A24F] bg-[#4A1619]/55 !px-3.5 !py-2 text-[#FBEBD3] hover:bg-[#4A1619]/85"
       onClick={async () => {
         if (await copyText(text)) {
           setCopied(true);
@@ -60,6 +59,27 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
+/** Chip kartu bank: pelat emas dengan alur kontak. */
+function CardChip() {
+  return (
+    <svg viewBox="0 0 46 38" aria-hidden className="h-9 w-auto" fill="none">
+      <defs>
+        <linearGradient id="chip-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#F3DC9C" />
+          <stop offset="0.5" stopColor="#D9B25A" />
+          <stop offset="1" stopColor="#B98A35" />
+        </linearGradient>
+      </defs>
+      <rect x="0.5" y="0.5" width="45" height="37" rx="6" fill="url(#chip-gold)" stroke="#8A6424" />
+      <path
+        d="M17 1v7q0 3-3 3M29 1v7q0 3 3 3M17 37v-7q0-3-3-3M29 37v-7q0-3 3-3M1 13h10q3 0 3 3v6q0 3-3 3H1M45 13H35q-3 0-3 3v6q0 3 3 3h10M1 19h13M32 19h13M18 11h10q4 0 4 4v8q0 4-4 4H18q-4 0-4-4v-8q0-4 4-4Z"
+        stroke="#7A571E"
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
 export function Gift() {
   const { config } = useWedding();
 
@@ -77,20 +97,16 @@ export function Gift() {
             key={g.id}
             index={i}
             y={18}
-            className="gift-card dark-scope bg-bg3 text-left"
+            className="gift-card dark-scope relative rounded-[8px] text-left"
           >
-            <div className="relative overflow-hidden p-5" style={carvedBorder(13)}>
-              {/* Kilau & segel songket pada amplop hadiah */}
-              <div className="songket-watermark pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden />
-              <span className="pointer-events-none absolute -top-32 -right-32 size-56 rounded-full bg-gold/10 blur-2xl" />
-              <div className="relative flex items-start justify-between">
-                <span className="grid h-8 w-11 place-items-center rounded-md bg-gradient-to-br from-gold/90 to-gold/50">
-                  <BungaTanjungIcon className="size-4 opacity-90" />
-                </span>
+            <GoldBorder />
+            <div className="relative px-6 pt-6 pb-5">
+              <div className="relative flex items-center justify-between">
+                <CardChip />
                 <Reveal index={0} delay={0.08} y={8}>
                   {g.logo ? (
-                    // Label krem: warna resmi logo tidak terbaca langsung di atas marun.
-                    <span className="grid h-10 w-28 place-items-center rounded-[3px] bg-[#FBF6EC]">
+                    // Pelat krem: warna resmi logo tidak terbaca langsung di atas marun.
+                    <span className="grid h-10 w-28 place-items-center rounded-[6px] bg-[#FBF6EC]">
                       <img src={g.logo} alt={g.bankName} className="h-6 w-[5.25rem] object-contain" />
                     </span>
                   ) : (
@@ -99,20 +115,20 @@ export function Gift() {
                 </Reveal>
               </div>
               <Reveal index={1} delay={0.08} y={10}>
-                <p className="tabular on-dark relative mt-6 font-display text-[calc(1.6rem*var(--heading-scale))] font-semibold tracking-[0.12em] whitespace-nowrap max-[374px]:text-[1.3rem] max-[374px]:tracking-[0.06em]">
+                <p className="tabular relative mt-4 font-display text-[calc(1.7rem*var(--heading-scale))] leading-tight font-bold tracking-[0.1em] text-ink whitespace-nowrap max-[374px]:text-[1.3rem] max-[374px]:tracking-[0.06em]">
                   {g.accountNumber.replace(/(\d{4})(?=\d)/g, "$1 ")}
                 </p>
               </Reveal>
-              <div className="relative mt-4 flex items-end justify-between gap-3">
+              <div className="relative mt-3 flex items-end justify-between gap-2">
                 <div>
                   <Reveal index={2} delay={0.08} y={8}>
-                    <p className="t-eyebrow text-gold">a.n.</p>
+                    <p className="t-label !text-[0.66rem] !font-bold !tracking-[0.12em] text-[#E0BC63]">a.n.</p>
                   </Reveal>
                   <Reveal index={3} delay={0.08} y={8}>
-                    <p className="t-body on-dark font-semibold">{g.accountHolder}</p>
+                    <p className="text-[0.9rem] leading-snug font-semibold text-[#FBEBD3] min-[375px]:whitespace-nowrap">{g.accountHolder}</p>
                   </Reveal>
                   <Reveal index={4} delay={0.08} y={8}>
-                    <p className="t-small on-dark opacity-85">{g.bankName}</p>
+                    <p className="text-[0.78rem] leading-snug text-[#FBEBD3]/85">{g.bankName}</p>
                   </Reveal>
                 </div>
                 <Reveal index={5} delay={0.08} y={8}>

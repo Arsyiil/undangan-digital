@@ -57,14 +57,14 @@ export function Rsvp() {
   };
 
   return (
-    <section id="rsvp" className="relative px-6 py-24">
+    <section id="rsvp" className="relative px-6 pt-24 pb-32">
       <SectionHeading
         eyebrow="Konfirmasi Kehadiran"
         title="RSVP"
         subtitle="Mohon konfirmasi kehadiran Anda untuk membantu kami mempersiapkan acara dengan baik."
       />
 
-      <Reveal y={18} className="card-paper relative mt-10 overflow-hidden p-6">
+      <Reveal y={18} className="card-paper relative mx-1.5 mt-10 overflow-hidden px-7 pt-9 pb-10 max-[374px]:px-5">
         <AnimatePresence mode="wait" initial={false}>
           {sent ? (
             <motion.div
@@ -121,12 +121,12 @@ export function Rsvp() {
                         type="button"
                         onClick={() => setStatus(o.value)}
                         aria-pressed={status === o.value}
-                        className={`page-choice t-small relative border px-2 py-3 font-medium transition ${
+                        className={`t-small relative rounded-[1.1rem] border px-2 py-3 font-medium transition ${
                           status === o.value ? "border-btn1 text-btn1-ink" : "border-gold/30 text-ink"
                         }`}
                       >
                         {status === o.value && (
-                          <motion.span layoutId="rsvp-pill" className="absolute inset-0 rounded-[2px] bg-btn1" transition={{ type: "spring", stiffness: 300, damping: 28 }} />
+                          <motion.span layoutId="rsvp-pill" className="absolute inset-0 rounded-[1.05rem] bg-btn1" transition={{ type: "spring", stiffness: 300, damping: 28 }} />
                         )}
                         <span className="relative">{o.label}</span>
                       </button>
@@ -140,7 +140,7 @@ export function Rsvp() {
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                     <Reveal index={2} y={10}>
                       <span className="t-eyebrow text-ink2">Jumlah Tamu</span>
-                      <div className="mt-2 flex items-center justify-between rounded-[3px] border border-[#8B3A36]/30 p-1.5">
+                      <div className="mt-2 flex items-center justify-between border-b border-[#B98B3C]/60 p-1.5">
                         <button type="button" aria-label="Kurangi" onClick={() => setCount((c) => Math.max(1, c - 1))} className="grid size-10 place-items-center rounded-lg bg-bg2 text-ink">
                           <Minus className="size-4" />
                         </button>

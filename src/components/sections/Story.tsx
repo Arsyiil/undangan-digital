@@ -37,7 +37,8 @@ export function Story() {
             <Reveal index={0}>
               <p className="t-eyebrow text-gold">{s.dateLabel}</p>
             </Reveal>
-            {s.photo && <StoryFrame photo={s.photo} alt={s.title} className="mt-4 mb-5 w-[84%] max-w-[17rem]" />}
+            {/* Foto di sumbu halaman, bukan di sumbu kolom teks yang menjorok pl-10 */}
+            {s.photo && <StoryFrame photo={s.photo} position={s.photoPosition} alt={s.title} className="mt-4 mb-6 ml-[calc(50%-7.5rem)] w-[12.5rem]" />}
             <h3 className="t-h3 mt-2 text-ink">
               <Reveal mask index={1}>{s.title}</Reveal>
             </h3>
@@ -46,7 +47,7 @@ export function Story() {
             </Reveal>
             {s.quote && (
               <Reveal index={3}>
-                <p className="t-serif-italic mt-3 border-l border-gold/50 pl-3 text-lg text-ink">“{s.quote}”</p>
+                <p className="t-serif-italic mt-3 text-lg text-ink">“{s.quote}”</p>
               </Reveal>
             )}
           </li>

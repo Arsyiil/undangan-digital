@@ -83,22 +83,22 @@ export function Wishes() {
   };
 
   return (
-    <section id="wishes" className="relative px-6 py-24">
+    <section id="wishes" className="relative px-6 pt-24 pb-32">
       <SectionHeading eyebrow="Ucapan & Doa" title="Wedding Wishes" subtitle="Kirimkan doa dan ucapan terbaik untuk kami." />
 
-      <div className="tabular mt-8 grid grid-cols-2 gap-3 text-center">
-        <Reveal index={0} y={14} className="card-paper py-4">
+      <div className="tabular mt-6 grid grid-cols-2 divide-x divide-[#B98B3C]/50 text-center">
+        <Reveal index={0} y={14} className="py-1">
           <p className="font-display text-3xl text-ink">{stats.total}</p>
           <p className="t-eyebrow text-ink2">Ucapan</p>
         </Reveal>
-        <Reveal index={1} y={14} className="card-paper py-4">
+        <Reveal index={1} y={14} className="py-1">
           <p className="font-display text-3xl text-ink">{stats.hadir}</p>
           <p className="t-eyebrow text-ink2">Akan Hadir</p>
         </Reveal>
       </div>
 
       <Reveal y={16}>
-        <form onSubmit={submit} className="card-paper mt-4 space-y-3 p-5">
+        <form onSubmit={submit} className="card-paper mx-1.5 mt-8 space-y-4 px-7 pt-8 pb-9">
           <Reveal index={0} y={10}>
             <input
               className="field"
@@ -119,7 +119,7 @@ export function Wishes() {
               aria-label="Ucapan"
             />
           </Reveal>
-          <Reveal index={2} y={10} className="flex gap-2">
+          <Reveal index={2} y={10} className="flex items-end gap-4 max-[374px]:flex-col max-[374px]:items-stretch">
             <select
               className="field flex-1"
               value={attendance}

@@ -16,14 +16,14 @@ import {
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { GATE_RATIO, PhotoGate } from "@/components/ui/CarvedFrame";
+import { CAPSULE_RATIO, CapsuleFrame } from "@/components/ui/CapsuleFrame";
 
 export type CarouselSlide = { id: string; src: string; caption: string };
 
 /** Lebar satu bingkai (px) & jumlah slot minimum di lingkaran (slide diulang agar sudutnya landai). */
-const SLIDE_W = 216;
-/** Tinggi gapura kecil pembingkai foto. */
-const SLIDE_H = Math.round(SLIDE_W / GATE_RATIO);
+const SLIDE_W = 204;
+/** Tinggi bingkai kapsul. */
+const SLIDE_H = Math.round(SLIDE_W / CAPSULE_RATIO);
 const MIN_SLOTS = 8;
 /** Batas jumlah bingkai di lingkaran: bila foto lebih banyak, bingkai di belakang berganti foto diam-diam. */
 const MAX_SLOTS = 10;
@@ -110,7 +110,7 @@ function Slot({
         WebkitBoxReflect: "below 6px linear-gradient(transparent 66%, rgba(255,255,255,0.42))",
       }}
     >
-      <PhotoGate>
+      <CapsuleFrame mat>
         <motion.div className="absolute inset-y-0 -inset-x-[12%]" style={{ x: photoX }}>
           <Image src={slide.src} alt={slide.caption} fill sizes="280px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         </motion.div>
@@ -119,13 +119,13 @@ function Slot({
         <span className="absolute bottom-4 left-1/2 z-[3] grid size-8 -translate-x-1/2 place-items-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition group-hover:scale-110">
           <Expand className="size-3.5" />
         </span>
-      </PhotoGate>
+      </CapsuleFrame>
     </motion.button>
   );
 }
 
 /**
- * Korsel 3D: gapura-gapura kecil berisi foto berdiri melingkar (dilihat sedikit dari atas), memantul
+ * Korsel 3D: bingkai-bingkai kapsul emas berdiri melingkar (dilihat sedikit dari atas), memantul
  * di lantai mengilap, dan berputar sendiri tiap beberapa detik (berhenti saat disentuh, di luar layar,
  * atau saat `paused`). Bingkai berayun mengikuti laju putaran, foto bergeser paralaks, dan debu emas
  * melayang di bawah sorot cahaya. Geser untuk memutar; ketuk bingkai depan → `onOpen(indeks)`,

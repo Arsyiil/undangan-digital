@@ -21,7 +21,6 @@ function Digit({ value, label }: { value: string; label: string }) {
         <span className="tabular font-display text-[calc(2.3rem*var(--heading-scale))] leading-none font-medium text-ink">
           {value}
         </span>
-        <span className="absolute inset-x-3 top-1/2 h-px bg-gold/15" />
       </div>
       <span className="t-eyebrow mt-2 tracking-[0.2em]! text-ink2 max-[374px]:tracking-[0.06em]!">{label}</span>
     </div>

@@ -1,33 +1,57 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { asset } from "@/lib/asset";
 
-/** Lengkung gapura latar, dipipihkan untuk kartu selebar 300 satuan. */
-const HALF = [[150, 0], [137.9, 8.8], [118.1, 13], [96.2, 16.5], [80.5, 20], [63.2, 26.8], [54.4, 38.9], [49.5, 46.6], [46.7, 54.6], [33, 54.8], [22, 61.8], [5, 74.1], [1.1, 91.7], [0, 102], [0, 114]];
-const FOOT = 120;
+/** Separuh puncak bergelombang (pucuk, dua lekuk, bahu) untuk kartu selebar 300 satuan: titik awal, lalu pasangan kendali-ujung. */
+const HALF = [[150, 0], [138.2, 11.3], [116.5, 18.3], [85.8, 23.5], [70.5, 30.9], [54, 38.8], [48.8, 51.8], [27, 51.8], [19.6, 71.4], [0.9, 72.3], [0, 91.9]];
+const FOOT = 98;
+const INSET = 6;
 
-/** Garis lengkung berjarak `inset` satuan dari tepi kartu. */
+/** Garis puncak berjarak `inset` satuan dari tepi kartu. */
 function arch(inset: number) {
   const k = (300 - inset * 2) / 300;
   const pt = (x: number, y: number) => `${(inset + x * k).toFixed(1)} ${(inset * 1.3 + y * k).toFixed(1)}`;
   const curve = (pts: number[][]) => pts.slice(1).reduce((d, [x, y], i) => d + (i % 2 ? ` ${pt(x, y)}` : ` Q${pt(x, y)}`), "");
   const right = HALF.map(([x, y]) => [300 - x, y]);
-  const back = [...HALF].reverse();
-  return `M${inset} ${FOOT} L${pt(0, 114)}${curve(back)}${curve(right)} L${300 - inset} ${FOOT}`;
+  return `M${inset} ${FOOT} L${pt(0, 91.9)}${curve([...HALF].reverse())}${curve(right)} L${300 - inset} ${FOOT}`;
 }
-const INSET = 6;
-const INNER = `${(INSET / 300) * 100}cqw`;
 
-/** Kartu kertas krem berpuncak lengkung gapura, bergaris ganda tembaga & marun. */
+const cqw = (units: number) => `${(units / 3).toFixed(3)}cqw`;
+const shape = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 ${FOOT}' preserveAspectRatio='none'><path d='${arch(0)}Z'/></svg>`)}")`;
+/** Kaca marun dipotong mengikuti puncak; badan kartunya persegi penuh. */
+const GLASS: CSSProperties = {
+  maskImage: `${shape}, linear-gradient(#000, #000)`,
+  maskSize: `100% ${cqw(FOOT)}, 100% calc(100% - ${cqw(FOOT)} + 1px)`,
+  maskPosition: "top, bottom",
+  maskRepeat: "no-repeat",
+};
+
+/** Kartu kaca marun berpuncak gapura, bergaris ganda emas dengan sulur di kedua sudut bawah. */
 export function GateCard({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
     <div className={`relative isolate ${className}`}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 flex flex-col drop-shadow-[0_18px_22px_rgba(20,4,5,0.45)] [container-type:inline-size]">
-        <svg viewBox={`0 0 300 ${FOOT}`} className="block w-full shrink-0 overflow-visible" fill="none">
-          <path d={arch(0)} fill="#FBF5EA" stroke="#C98B68" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-          <path d={arch(INSET)} stroke="#9A4A43" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <div className="relative -mt-px flex-1 bg-[#FBF5EA]">
-          <span className="absolute inset-y-0 -inset-x-px border-x-2 border-b-2 border-[#C98B68]" />
-          <span className="absolute top-0 border-x border-b border-[#9A4A43]" style={{ left: INNER, right: INNER, bottom: INNER }} />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [container-type:inline-size]">
+        <div className="gate-glass absolute inset-0 rounded-b-[14px]" style={GLASS} />
+        <div className="absolute inset-0 flex flex-col">
+          <svg viewBox={`0 0 300 ${FOOT}`} className="block w-full shrink-0 overflow-visible" fill="none" stroke="#C9A55A">
+            <path d={arch(0)} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <path d={arch(INSET)} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="relative -mt-px flex-1">
+            <span className="absolute inset-y-0 -inset-x-px rounded-b-[14px] border-x-2 border-b-2 border-[#C9A55A]" />
+            <span className="absolute top-0 rounded-b-[9px] border-x border-b border-[#C9A55A]" style={{ left: cqw(INSET), right: cqw(INSET), bottom: cqw(INSET) }} />
+            {["left", "right"].map((side) => (
+              <span
+                key={side}
+                className="absolute h-[27px] w-[26px] bg-contain bg-no-repeat"
+                style={{
+                  [side]: `calc(${cqw(INSET)} + 3px)`,
+                  bottom: `calc(${cqw(INSET)} + 3px)`,
+                  transform: side === "right" ? "scaleX(-1)" : undefined,
+                  backgroundImage: `url("${asset("/images/page-frames/gold-sprig.webp?v=1")}")`,
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
       {children}

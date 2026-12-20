@@ -43,6 +43,8 @@ export interface StoryItem {
   quote?: string;
   /** Foto momen (opsional), tampil dalam bingkai lengkung emas. */
   photo?: string;
+  /** Geser potongan foto (object-position) agar pasangan di tengah bingkai. */
+  photoPosition?: string;
 }
 
 export interface WeddingEvent {
@@ -319,6 +321,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     {
       id: "first-meet",
       photo: asset("/images/story/story-putih-1.webp?v=1"),
+      photoPosition: "20% 50%",
       title: "First Meet",
       dateLabel: "Juli 2022",
       story:
@@ -418,62 +421,60 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
     groom: asset("/images/groom.webp?v=2"),
     bride: asset("/images/bride.webp?v=1"),
   },
-  // Semua foto pre-wedding hasil edit (51), dikelompokkan per tema (public/images/gallery, versi kecil di gallery/thumb)
+  // Semua foto pre-wedding hasil edit (51), temanya sengaja diacak: dua foto bersebelahan selalu beda busana
+  // (versi kecil di public/images/gallery/thumb).
   gallery: [
-    // Adat Palembang (Aesan Gede)
-    gallery("1038", "Raja dan ratu sehari"),
-    gallery("0798", "Ratu sehari"),
-    gallery("0877", "Bersanding dalam kemegahan"),
-    gallery("0864", "Dua hati, satu adat"),
-    gallery("0764", "Anggun dalam Aesan Gede"),
-    gallery("1172", "Kemilau emas Palembang"),
-    gallery("1121", "Saling menatap, saling menjaga"),
-    gallery("0894", "Genggaman yang menguatkan"),
-    gallery("0993", "Di antara warisan leluhur"),
-    gallery("1060", "Gagah dalam songket"),
-    gallery("1285", "Menanti sang permaisuri"),
-    gallery("1219", "Restu yang kami jaga"),
-    gallery("1029", "Di bawah tirai doa"),
-    gallery("0906", "Melangkah berdua"),
-    gallery("1111", "Senyum yang dinanti"),
-    gallery("1129", "Bersanding penuh syukur"),
-    gallery("1312", "Waktu seakan berhenti"),
-    gallery("1336", "Pulang ke tempat yang sama"),
-    // Busana putih & kerudung putih
-    gallery("9033", "Putih, suci, dan tulus"),
-    gallery("0031", "Di balik kerudung putih"),
-    gallery("9145", "Pelukan paling hangat"),
-    gallery("9282", "Bergandeng tangan"),
-    gallery("9515", "Senyum untukmu"),
-    gallery("0060", "Janji di balik tudung"),
-    gallery("9081", "Bersandar padamu"),
-    gallery("9426", "Menatap hari esok"),
-    gallery("9172", "Rumah dalam dekapan"),
-    gallery("9325", "Tak ingin melepas"),
-    gallery("9509", "Sepasang yang serasi"),
-    gallery("9669", "Untukmu, sepenuh hati"),
-    gallery("9243", "Lembut seperti doa"),
-    gallery("0069", "Sedekat doa"),
-    gallery("9334", "Di sisimu, selalu"),
-    gallery("9612", "Bisikan cinta"),
-    gallery("9364", "Menjagamu dalam diam"),
-    gallery("9666", "Siap melangkah"),
-    gallery("9871", "Anggun bergaun putih"),
-    // Busana hitam
-    gallery("0244", "Tetap di sisimu"),
-    gallery("0547", "Anggun dalam hitam"),
-    gallery("0265", "Sandaran ternyaman"),
-    gallery("0436", "Jarak yang menyatukan"),
-    gallery("0156", "Dua arah, satu tujuan"),
-    gallery("0379", "Tawa kecil kita"),
-    gallery("0099", "Tatapan yang tenang"),
-    gallery("0654", "Gagah dan tenang"),
-    gallery("0294", "Menunggu dengan sabar"),
-    gallery("0303", "Saling melengkapi"),
-    gallery("0395", "Rahasia berdua"),
-    gallery("0340", "Santai bersamamu"),
-    gallery("0314", "Duduk berdua"),
-    gallery("0490", "Dekap yang erat"),
+    gallery("1038", "Raja dan ratu sehari"), // adat
+    gallery("9033", "Putih, suci, dan tulus"), // putih
+    gallery("0314", "Duduk berdua"), // hitam
+    gallery("9334", "Di sisimu, selalu"), // putih
+    gallery("1285", "Menanti sang permaisuri"), // adat
+    gallery("0547", "Anggun dalam hitam"), // hitam
+    gallery("9081", "Bersandar padamu"), // putih
+    gallery("0993", "Di antara warisan leluhur"), // adat
+    gallery("9364", "Menjagamu dalam diam"), // putih
+    gallery("0395", "Rahasia berdua"), // hitam
+    gallery("9515", "Senyum untukmu"), // putih
+    gallery("1029", "Di bawah tirai doa"), // adat
+    gallery("0490", "Dekap yang erat"), // hitam
+    gallery("9282", "Bergandeng tangan"), // putih
+    gallery("0906", "Melangkah berdua"), // adat
+    gallery("0069", "Sedekat doa"), // putih
+    gallery("0798", "Ratu sehari"), // adat
+    gallery("0379", "Tawa kecil kita"), // hitam
+    gallery("0764", "Anggun dalam Aesan Gede"), // adat
+    gallery("9612", "Bisikan cinta"), // putih
+    gallery("0099", "Tatapan yang tenang"), // hitam
+    gallery("9509", "Sepasang yang serasi"), // putih
+    gallery("0436", "Jarak yang menyatukan"), // hitam
+    gallery("1336", "Pulang ke tempat yang sama"), // adat
+    gallery("0340", "Santai bersamamu"), // hitam
+    gallery("0877", "Bersanding dalam kemegahan"), // adat
+    gallery("9666", "Siap melangkah"), // putih
+    gallery("1060", "Gagah dalam songket"), // adat
+    gallery("0654", "Gagah dan tenang"), // hitam
+    gallery("9243", "Lembut seperti doa"), // putih
+    gallery("1129", "Bersanding penuh syukur"), // adat
+    gallery("9172", "Rumah dalam dekapan"), // putih
+    gallery("1312", "Waktu seakan berhenti"), // adat
+    gallery("0244", "Tetap di sisimu"), // hitam
+    gallery("1219", "Restu yang kami jaga"), // adat
+    gallery("9426", "Menatap hari esok"), // putih
+    gallery("1111", "Senyum yang dinanti"), // adat
+    gallery("0294", "Menunggu dengan sabar"), // hitam
+    gallery("1172", "Kemilau emas Palembang"), // adat
+    gallery("0031", "Di balik kerudung putih"), // putih
+    gallery("0894", "Genggaman yang menguatkan"), // adat
+    gallery("9669", "Untukmu, sepenuh hati"), // putih
+    gallery("0303", "Saling melengkapi"), // hitam
+    gallery("9325", "Tak ingin melepas"), // putih
+    gallery("1121", "Saling menatap, saling menjaga"), // adat
+    gallery("0060", "Janji di balik tudung"), // putih
+    gallery("0265", "Sandaran ternyaman"), // hitam
+    gallery("9871", "Anggun bergaun putih"), // putih
+    gallery("0156", "Dua arah, satu tujuan"), // hitam
+    gallery("0864", "Dua hati, satu adat"), // adat
+    gallery("9145", "Pelukan paling hangat"), // putih
   ],
   footage: {
     title: "Our Footage",

@@ -27,12 +27,12 @@ export function Dresscode() {
         </div>
       )}
 
-      <div className="mt-10 grid grid-cols-2 gap-3">
+      <div className="mx-1.5 mt-10 grid grid-cols-2 gap-3 max-[374px]:mx-0 max-[374px]:gap-2">
         {[
           { label: d.maleLabel, text: d.maleAttire, Icon: Shirt },
           { label: d.femaleLabel, text: d.femaleAttire, Icon: Sparkles },
         ].map(({ label, text, Icon }, idx) => (
-          <Reveal key={label} index={idx} y={16} className="card-paper p-5 text-center">
+          <Reveal key={label} index={idx} y={16} className="card-paper px-5 py-6 text-center max-[374px]:px-2">
             <Reveal index={0} delay={idx * 0.14} y={10}>
               <span className="mx-auto grid size-11 place-items-center rounded-full bg-bg2 text-gold">
                 <Icon className="size-5" strokeWidth={1.5} />

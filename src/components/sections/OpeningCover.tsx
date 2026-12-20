@@ -3,12 +3,12 @@
 /* eslint-disable @next/next/no-img-element -- lapisan lukisan sampul: gambar statis yang dianimasikan */
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
-import { PaperCard } from "@/components/ui/PaperCard";
+import { GoldBorder } from "@/components/ui/GoldBorder";
 import { MonogramCrest } from "@/components/ui/Songket";
-import { SongketButton } from "@/components/ui/SongketButton";
+import { CoverButton } from "@/components/ui/CoverButton";
 import { useWedding } from "@/context/WeddingContext";
 import { ribbonDate } from "@/lib/format";
-import { ART, BACKDROP_FIT, PAPER, SCENE_PRELOAD } from "./OpeningScene";
+import { ART, BACKDROP_FIT, DUSK, SCENE_PRELOAD } from "./OpeningScene";
 
 /**
  * Layar muat + teks, kartu tamu & tombol "Buka Undangan" di atas adegan pembuka (OpeningScene),
@@ -40,14 +40,14 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 1.1, ease: EASE } },
 };
 
-/** Teks emas bergradasi (seperti tinta emas pada lukisan). */
-const GOLD_TEXT = "bg-[linear-gradient(180deg,#C9A458_0%,#A47C34_55%,#7E5B22_100%)] bg-clip-text text-transparent";
+/** Teks emas muda bergradasi, seperti tersorot matahari senja. */
+const GOLD_TEXT = "bg-[linear-gradient(180deg,#FFF3D2_0%,#F8DDA0_55%,#EDC47A_100%)] bg-clip-text text-transparent drop-shadow-[0_1px_3px_rgba(60,16,30,0.55)]";
 
 function Flourish({ flip }: { flip?: boolean }) {
   return (
     <svg width="44" height="10" viewBox="0 0 44 10" fill="none" aria-hidden className={flip ? "-scale-x-100" : undefined}>
-      <path d="M0 5h30" stroke="#A47C34" strokeWidth="0.8" />
-      <path d="M33 5l4-3.5L41 5l-4 3.5z" stroke="#A47C34" strokeWidth="0.8" />
+      <path d="M0 5h30" stroke="#F3D596" strokeWidth="0.8" />
+      <path d="M33 5l4-3.5L41 5l-4 3.5z" stroke="#F3D596" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -82,8 +82,6 @@ function CoverScreen({ onOpen }: { onOpen: () => void }) {
       <div className={STAGE}>
         {/* UI */}
         <motion.div variants={ui} className="absolute inset-0 z-40">
-          {/* Cahaya krem lembut di balik judul agar tetap terbaca di atas langit lukisan */}
-          <div className="absolute inset-x-0 top-[max(3.75rem,9cqh,17cqw)] h-[30cqh] bg-[radial-gradient(ellipse_46%_50%_at_50%_50%,rgba(250,246,240,0.92)_0%,rgba(250,246,240,0.6)_55%,transparent_100%)]" />
           <header className="absolute inset-x-0 top-[max(3.75rem,9cqh,17cqw)] flex flex-col items-center px-6 text-center">
             <motion.div variants={rise}>
               <MonogramCrest a={first.charAt(0)} b={second.charAt(0)} ribbon={ribbonDate(config.eventDateIso)} className="h-[14.5cqh] w-auto" />
@@ -93,11 +91,11 @@ function CoverScreen({ onOpen }: { onOpen: () => void }) {
             </motion.p>
             <motion.h1
               variants={rise}
-              className={`font-script text-[clamp(2.2rem,11cqw,3.6rem)] leading-[1.25] font-normal text-balance ${GOLD_TEXT} px-2 drop-shadow-[0_1px_0_rgba(255,250,240,0.6)]`}
+              className={`font-script text-[clamp(2.2rem,11cqw,3.6rem)] leading-[1.25] font-normal text-balance ${GOLD_TEXT} px-2`}
             >
               {first} &amp; {second}
             </motion.h1>
-            <motion.p variants={rise} className="flex items-center gap-2 font-display text-[16px] font-medium tracking-wide text-[#5E4524]">
+            <motion.p variants={rise} className="flex items-center gap-2 font-display text-[16px] font-medium tracking-wide text-[#FFEFD2] [text-shadow:0_1px_4px_rgba(60,16,30,0.6)]">
               <Flourish flip />
               {dateLabel}
               <Flourish />
@@ -106,14 +104,15 @@ function CoverScreen({ onOpen }: { onOpen: () => void }) {
 
           <motion.section
             variants={rise}
-            className="absolute bottom-[max(6.5rem,13cqh)] left-1/2 flex w-[min(76cqw,330px)] -translate-x-1/2 isolate flex-col items-center gap-1 px-5 pt-6 pb-6 text-center"
+            className="absolute bottom-[max(6.5rem,13cqh)] left-1/2 flex w-[min(76cqw,330px)] -translate-x-1/2 isolate flex-col items-center gap-1 px-6 pt-7 pb-7 text-center"
           >
-            <PaperCard />
-            <span className="font-sans text-[12px] leading-[18px] text-[#6B5236]">Kepada Yth. Bapak/Ibu/Saudara/i</span>
-            <p className="min-h-[1lh] font-display text-[24px] leading-8 font-semibold text-[#8A6327] italic">{guestName}</p>
-            <SongketButton onClick={onOpen} ariaLabel="Buka undangan" className="mt-3">
+            <span aria-hidden className="cover-glass absolute inset-0 -z-10 rounded-[8px]" />
+            <GoldBorder />
+            <span className="font-sans text-[12px] leading-[18px] text-[#F8E4C8]">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+            <p className="min-h-[1lh] font-display text-[24px] leading-8 font-semibold text-[#F4D9A6] italic">{guestName}</p>
+            <CoverButton onClick={onOpen} ariaLabel="Buka undangan" className="mt-3">
               Buka Undangan
-            </SongketButton>
+            </CoverButton>
           </motion.section>
         </motion.div>
       </div>
@@ -122,7 +121,7 @@ function CoverScreen({ onOpen }: { onOpen: () => void }) {
 }
 
 /**
- * Layar muat: lukisan Ampera pudar di atas kertas, terisi warna dari bawah ke atas mengikuti
+ * Layar muat: lukisan Ampera yang masih gelap, terisi warna dari bawah ke atas mengikuti
  * progres. Letaknya sama persis dengan sampul, jadi saat layar ini memudar lukisannya tetap diam.
  */
 function Loader({ progress }: { progress: number }) {
@@ -137,13 +136,13 @@ function Loader({ progress }: { progress: number }) {
       aria-live="polite"
       aria-label={`Memuat undangan ${pct}%`}
       className="fixed inset-0 z-[71] overflow-hidden"
-      style={{ backgroundColor: PAPER }}
+      style={{ backgroundColor: DUSK }}
       exit={{ opacity: 0, transition: { duration: 0.9, ease: "easeInOut" } }}
     >
       <div className={STAGE}>
         {/* Lukisan pudar (sketsa) + lukisan berwarna yang terisi dari bawah, di letak yang sama dengan sampul */}
         <div className="absolute inset-0" style={{ animation: "opening-loader-in 0.9s ease-out both" }}>
-          <img src={ART.backdrop} alt="" draggable={false} className={`${BACKDROP_FIT} opacity-25 grayscale-[0.85] sepia-[0.35]`} />
+          <img src={ART.backdrop} alt="" draggable={false} className={`${BACKDROP_FIT} opacity-30 grayscale-[0.7]`} />
           <img src={ART.backdrop} alt="" draggable={false} className={BACKDROP_FIT} style={{ WebkitMaskImage: fill, maskImage: fill }} />
         </div>
 
@@ -154,10 +153,10 @@ function Loader({ progress }: { progress: number }) {
           <p className={`font-script text-[clamp(1.9rem,9cqw,2.6rem)] leading-tight ${GOLD_TEXT} px-2`}>
             {config.brideNickname} &amp; {config.groomNickname}
           </p>
-          <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#C7A462]/25">
-            <div className="h-full rounded-full bg-[linear-gradient(90deg,#C9A458,#8C6A2A)]" style={{ width: `${pct}%`, transition: "width 0.3s ease-out" }} />
+          <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#F3D9A0]/25">
+            <div className="h-full rounded-full bg-[linear-gradient(90deg,#F8DDA0,#E0B466)]" style={{ width: `${pct}%`, transition: "width 0.3s ease-out" }} />
           </div>
-          <p className="font-sans text-[11px] tracking-[0.25em] text-[#7A5C33] uppercase tabular-nums">Memuat undangan · {pct}%</p>
+          <p className="font-sans text-[11px] tracking-[0.25em] text-[#FBE6C2] uppercase [text-shadow:0_1px_3px_rgba(60,16,30,0.6)] tabular-nums">Memuat undangan · {pct}%</p>
         </div>
       </div>
     </motion.div>

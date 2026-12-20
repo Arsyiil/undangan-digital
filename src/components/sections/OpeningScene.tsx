@@ -4,6 +4,8 @@
 import { motion, MotionConfig, useInView, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { WaterCanvas } from "@/components/motion/WaterCanvas";
+import { GOLD_BORDER } from "@/components/ui/GoldBorder";
 import { MonogramCrest, SONGKET } from "@/components/ui/Songket";
 import { useWedding } from "@/context/WeddingContext";
 import { asset } from "@/lib/asset";
@@ -27,16 +29,17 @@ import { ribbonDate } from "@/lib/format";
  */
 
 export const ART = {
-  /** Jembatan Ampera di atas Sungai Musi: satu lukisan utuh setinggi layar. */
-  backdrop: asset("/images/cover/ampera-sky.webp?v=1"),
+  /** Jembatan Ampera saat senja di atas Sungai Musi: satu lukisan utuh setinggi layar, dan bidang airnya (scripts/ampera-senja.cjs). */
+  backdrop: asset("/images/cover/ampera-senja.webp?v=1"),
+  water: asset("/images/cover/ampera-water-mask.webp?v=1"),
   /** Gapura ukir & bunga sudut, senada dengan bingkai isi undangan (scripts/opening-gate.cjs). */
   gate: asset("/images/cover/gate.webp?v=1"),
   peony: asset("/images/cover/peony.webp?v=1"),
 };
 /** Gambar yang ditunggu layar muat. */
-export const SCENE_PRELOAD = [...Object.values(ART), SONGKET.cartouche];
-/** Warna kertas latar, tampil sebelum gambar latar termuat. */
-export const PAPER = "#F7F2EA";
+export const SCENE_PRELOAD = [...Object.values(ART), SONGKET.cartouche, GOLD_BORDER];
+/** Warna langit senja, tampil sebelum gambar latar termuat. */
+export const DUSK = "#6B3350";
 /** Letak lukisan di panggung (dipakai juga oleh layar muat agar sambungannya tak terlihat). */
 export const BACKDROP_FIT = "absolute inset-0 h-full w-full object-cover object-[42%_38%]";
 /** Panel sudah memenuhi layar & nama terbaca: gulir dibuka. */
@@ -234,13 +237,16 @@ export function OpeningScene() {
         id="opening"
         aria-label="Pembuka undangan"
         className={`relative isolate h-svh overflow-hidden [container-type:size] ${inView ? "" : "[&_*]:[animation-play-state:paused]!"}`}
-        style={{ backgroundColor: PAPER }}
+        style={{ backgroundColor: DUSK }}
         initial="loading"
         animate={playing ? "play" : phase}
       >
         {/* Jembatan Ampera */}
         <motion.div variants={far} className="absolute inset-0" style={{ transformOrigin: "44% 62%" }}>
           <motion.img variants={backdrop} src={ART.backdrop} alt="Jembatan Ampera di atas Sungai Musi" draggable={false} className={BACKDROP_FIT} />
+          <motion.div variants={backdrop} className="absolute inset-0">
+            <WaterCanvas art={ART.backdrop} mask={ART.water} active={inView && !reduce} />
+          </motion.div>
         </motion.div>
 
         <NamePanel />

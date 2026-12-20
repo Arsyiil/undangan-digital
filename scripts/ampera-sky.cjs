@@ -1,11 +1,11 @@
 /**
  * Menghapus dedaunan merah muda di tepi atas lukisan Ampera (digantikan daun tropis terpisah).
- *   node scripts/ampera-sky.cjs   → public/images/cover/ampera-sky.webp
+ *   node scripts/ampera-sky.cjs   → scripts/art/ampera-sky.webp (lalu jalankan ampera-senja.cjs)
  * Bidang di dalam mask diisi warna langit sekitarnya (difusi), lalu diberi butir kertas tipis.
  */
 const sharp = require("sharp");
 const path = require("path");
-const dir = path.join(__dirname, "../public/images/cover/");
+const dir = path.join(__dirname, "art/");
 // Poligon dalam satuan 1/900 lebar gambar
 const POLY = [
   "0,0 450,0 445,45 360,75 290,95 262,200 190,275 150,300 160,480 70,480 66,640 0,640",
