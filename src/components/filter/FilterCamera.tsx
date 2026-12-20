@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- hasil foto berupa blob di perangkat tamu */
 import type { FaceLandmarker, NormalizedLandmark } from "@mediapipe/tasks-vision";
-import { Crown, Download, FlipHorizontal2, Image as ImageIcon, Info, Sparkle, Sparkles, SwitchCamera, X } from "lucide-react";
+import { Crown, Download, FlipHorizontal2, Image as ImageIcon, Info, RotateCcw, Share2, Sparkle, Sparkles, SwitchCamera, X } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -16,7 +16,7 @@ import { drawFrame, drawSparkles, drawStudio, drawTone, FRAMES, newCanvas, STORY
 const PREVIEW_SCALE = 2 / 3;
 
 type Photo = { image: ImageBitmap; faces: NormalizedLandmark[][] | null; dx: number; dy: number };
-type Result = { url: string; file: File };
+type Result = { url: string; file: File; png: Blob | null };
 type Look = { frame: FrameId; tone: ToneId; sparkle: boolean; crown: boolean; mirror: boolean };
 
 const ROUND = "grid shrink-0 place-items-center rounded-full border border-[#C9A96E]/60 bg-[#2B0709]/75 text-[#E6C687] transition hover:bg-[#4A0E12] disabled:opacity-40";
@@ -24,6 +24,9 @@ const PILL = "flex shrink-0 items-center gap-1 rounded-full border whitespace-no
 const PILL_ON = "border-[#F5DFA9] bg-[linear-gradient(135deg,#E6C687,#C9A96E)] font-semibold text-[#2B0709]";
 const PILL_OFF = "border-[#C9A96E]/45 bg-[#2B0709]/70 text-[#F4ECE1]";
 const GOLD_BUTTON = "bg-[linear-gradient(90deg,#E6C687,#C9A96E)] font-semibold text-[#2B0709] transition hover:brightness-105";
+const SMALL_BUTTON =
+  "flex items-center justify-center gap-1.5 rounded-xl border border-[#C9A96E]/60 bg-[#2B0709] py-3 font-medium text-[#F0DCB4] transition hover:bg-[#4A0E12]";
+const isAndroid = () => /android/i.test(navigator.userAgent);
 
 /** Baris pil yang bisa digeser bila layarnya sempit, dan tetap di tengah bila muat. */
 function PillRow({ label, children }: { label: string; children: ReactNode }) {
@@ -260,8 +263,10 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
       paint(ctx, performance.now() / 1000, true);
       const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", 0.94));
       if (!blob) throw new Error("foto gagal dibuat");
+      // iPhone: salinan PNG untuk papan klip (papan klip Safari tidak menerima JPEG).
+      const png = isAndroid() ? null : await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/png"));
       const name = `IG-Story-${config.brideNickname}-${config.groomNickname}.jpg`;
-      setResult({ url: URL.createObjectURL(blob), file: new File([blob], name, { type: "image/jpeg" }) });
+      setResult({ url: URL.createObjectURL(blob), file: new File([blob], name, { type: "image/jpeg" }), png });
     } catch {
       setToast("Foto gagal diambil. Coba sekali lagi.");
     }
@@ -276,25 +281,35 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
     a.click();
     setToast(message);
   };
-  // Situs web tidak bisa menaruh foto langsung di editor Story; hanya menu berbagi ponsel yang bisa
-  // menyerahkan fotonya ke Instagram. Tanpa menu itu: simpan fotonya, lalu buka kamera Story.
-  const openStory = () => {
-    save("Foto diunduh. Pilih foto itu dari galeri di Instagram Story");
-    const android = /android/i.test(navigator.userAgent);
-    window.setTimeout(() => {
-      window.location.href = android
-        ? "intent://story-camera#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end"
-        : "instagram://story-camera";
-    }, 1200);
-  };
-  const share = async () => {
+  // Membuka Instagram tanpa menu berbagi. Situs web tidak bisa menaruh foto langsung di editor Story
+  // (hanya aplikasi yang bisa), jadi fotonya dititipkan: papan klip di iPhone, galeri di Android.
+  const openStory = async () => {
     if (!result) return;
     if (!window.matchMedia("(pointer: coarse)").matches) return setToast("Instagram Story hanya bisa dibuat dari ponsel. Buka undangan ini di ponsel Anda");
-    if (!navigator.canShare?.({ files: [result.file] })) return openStory();
+    if (isAndroid()) {
+      save("Foto tersimpan. Pilih foto terbaru di galeri Story");
+      window.setTimeout(() => {
+        window.location.href = "intent://www.instagram.com/create/story#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end";
+      }, 1200);
+      return;
+    }
+    try {
+      if (!result.png) throw new Error("salinan foto tidak ada");
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": result.png })]);
+    } catch {
+      return setToast("Foto belum bisa disalin. Pakai tombol Bagikan, lalu pilih Instagram");
+    }
+    setToast("Foto tersalin. Tempel di Story");
+    window.location.href = "instagram://story-camera";
+  };
+  /** Menu berbagi ponsel: fotonya langsung terlampir, tamu memilih aplikasinya. */
+  const share = async () => {
+    if (!result) return;
+    if (!navigator.canShare?.({ files: [result.file] })) return save();
     try {
       await navigator.share({ files: [result.file] });
     } catch (error) {
-      if ((error as Error).name !== "AbortError") openStory();
+      if ((error as Error).name !== "AbortError") save();
     }
   };
 
@@ -411,18 +426,25 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">
             <img src={result.url} alt="Hasil foto Wedding Filter" className="max-h-full max-w-full rounded-2xl border border-[#C9A96E]/70 object-contain" />
           </div>
-          <div className="grid w-full max-w-md grid-cols-2 gap-2.5 text-[12px]">
-            <button type="button" onClick={share} className={`col-span-2 flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] ${GOLD_BUTTON}`}>
+          <div className="grid w-full max-w-md grid-cols-3 gap-2.5 text-[12px]">
+            <button type="button" onClick={openStory} className={`col-span-3 flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] ${GOLD_BUTTON}`}>
               <InstagramIcon className="size-[18px]" />
-              Bagikan ke Instagram Story
+              Buka Instagram Story
             </button>
-            <p className="col-span-2 text-center text-[12px] leading-snug pointer-fine:hidden text-[#EFE6D5]/80">Pilih Instagram di menu yang muncul, lalu Story.</p>
-            <button type="button" onClick={() => save()} className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E6C687]/75 bg-[#4A0E12] py-3 font-semibold transition hover:bg-[#62161B]">
+            <p className="col-span-3 text-center text-[12px] leading-snug text-[#EFE6D5]/85 pointer-fine:hidden">
+              {isAndroid() ? "Foto otomatis tersimpan. Di Story, buka galeri dan pilih foto terbaru." : "Foto otomatis tersalin. Di Story, tekan lama layar lalu pilih Tempel (Paste)."}
+            </p>
+            <button type="button" onClick={share} className={SMALL_BUTTON}>
+              <Share2 className="size-4" />
+              Bagikan
+            </button>
+            <button type="button" onClick={() => save()} className={SMALL_BUTTON}>
               <Download className="size-4" />
-              Unduh Foto
+              Unduh
             </button>
-            <button type="button" onClick={() => setResult(null)} className="rounded-xl border border-[#C9A96E]/40 py-3 font-medium text-[#E6C687] transition hover:bg-[#2B0709]">
-              Ambil Ulang
+            <button type="button" onClick={() => setResult(null)} className={SMALL_BUTTON}>
+              <RotateCcw className="size-4" />
+              Ulangi
             </button>
           </div>
         </div>
@@ -440,7 +462,7 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
             <ol className="list-decimal space-y-2.5 pl-4 text-[12.5px] leading-relaxed text-[#EFE6D5] marker:font-semibold marker:text-[#E6C687]">
               <li>Pilih bingkai, nuansa warna, dan kilau yang Anda suka. Ketuk Mahkota untuk mengenakan mahkota Aesan Gede.</li>
               <li>Ketuk tombol {config.brideNickname.charAt(0)}&amp;{config.groomNickname.charAt(0)} di tengah untuk mengambil foto.</li>
-              <li>Ketuk Bagikan ke Instagram Story, pilih Instagram, lalu Story. Sertakan tagar <strong className="break-all text-[#E6C687]">{config.hashtag}</strong>.</li>
+              <li>Ketuk Buka Instagram Story, lalu {isAndroid() ? "pilih foto terbaru dari galeri" : "tekan lama layar dan pilih Tempel"}. Sertakan tagar <strong className="break-all text-[#E6C687]">{config.hashtag}</strong>.</li>
             </ol>
             <p className="mt-3 text-[11.5px] leading-relaxed text-[#EFE6D5]/75">Foto diproses di ponsel Anda dan tidak dikirim ke mana pun.</p>
             <button type="button" onClick={() => setGuide(false)} className={`mt-4 w-full rounded-xl py-2.5 text-[12.5px] ${GOLD_BUTTON}`}>
