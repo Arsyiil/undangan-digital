@@ -2,7 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element -- hasil foto berupa blob di perangkat tamu */
 import type { FaceLandmarker, NormalizedLandmark } from "@mediapipe/tasks-vision";
-import { Crown, Download, FlipHorizontal2, Image as ImageIcon, Info, Share2, Sparkle, Sparkles, SwitchCamera, X } from "lucide-react";
+import { Crown, Download, FlipHorizontal2, Image as ImageIcon, Info, Sparkle, Sparkles, SwitchCamera, X } from "lucide-react";
+import { InstagramIcon } from "@/components/ui/icons";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useLenis } from "@/components/motion/SmoothScrollProvider";
@@ -267,21 +268,33 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
     setBusy(false);
   };
 
-  const save = () => {
+  const save = (message = "Foto diunduh") => {
     if (!result) return;
     const a = document.createElement("a");
     a.href = result.url;
     a.download = result.file.name;
     a.click();
-    setToast("Foto disimpan, siap diunggah ke IG Story");
+    setToast(message);
+  };
+  // Situs web tidak bisa menaruh foto langsung di editor Story; hanya menu berbagi ponsel yang bisa
+  // menyerahkan fotonya ke Instagram. Tanpa menu itu: simpan fotonya, lalu buka kamera Story.
+  const openStory = () => {
+    save("Foto diunduh. Pilih foto itu dari galeri di Instagram Story");
+    const android = /android/i.test(navigator.userAgent);
+    window.setTimeout(() => {
+      window.location.href = android
+        ? "intent://story-camera#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end"
+        : "instagram://story-camera";
+    }, 1200);
   };
   const share = async () => {
     if (!result) return;
-    if (!navigator.canShare?.({ files: [result.file] })) return setToast("Belum bisa berbagi langsung di sini. Silakan unduh.");
+    if (!window.matchMedia("(pointer: coarse)").matches) return setToast("Instagram Story hanya bisa dibuat dari ponsel. Buka undangan ini di ponsel Anda");
+    if (!navigator.canShare?.({ files: [result.file] })) return openStory();
     try {
       await navigator.share({ files: [result.file] });
     } catch (error) {
-      if ((error as Error).name !== "AbortError") setToast("Gagal membagikan. Silakan unduh fotonya.");
+      if ((error as Error).name !== "AbortError") openStory();
     }
   };
 
@@ -399,15 +412,16 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
             <img src={result.url} alt="Hasil foto Wedding Filter" className="max-h-full max-w-full rounded-2xl border border-[#C9A96E]/70 object-contain" />
           </div>
           <div className="grid w-full max-w-md grid-cols-2 gap-2.5 text-[12px]">
-            <button type="button" onClick={save} className={`flex items-center justify-center gap-1.5 rounded-xl py-3 ${GOLD_BUTTON}`}>
+            <button type="button" onClick={share} className={`col-span-2 flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] ${GOLD_BUTTON}`}>
+              <InstagramIcon className="size-[18px]" />
+              Bagikan ke Instagram Story
+            </button>
+            <p className="col-span-2 text-center text-[12px] leading-snug pointer-fine:hidden text-[#EFE6D5]/80">Pilih Instagram di menu yang muncul, lalu Story.</p>
+            <button type="button" onClick={() => save()} className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E6C687]/75 bg-[#4A0E12] py-3 font-semibold transition hover:bg-[#62161B]">
               <Download className="size-4" />
-              Unduh untuk IG Story
+              Unduh Foto
             </button>
-            <button type="button" onClick={share} className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E6C687]/75 bg-[#4A0E12] py-3 font-semibold transition hover:bg-[#62161B]">
-              <Share2 className="size-4" />
-              Bagikan
-            </button>
-            <button type="button" onClick={() => setResult(null)} className="col-span-2 rounded-xl border border-[#C9A96E]/40 py-2.5 font-medium text-[#E6C687] transition hover:bg-[#2B0709]">
+            <button type="button" onClick={() => setResult(null)} className="rounded-xl border border-[#C9A96E]/40 py-3 font-medium text-[#E6C687] transition hover:bg-[#2B0709]">
               Ambil Ulang
             </button>
           </div>
@@ -426,7 +440,7 @@ export function FilterCamera({ onClose }: { onClose: () => void }) {
             <ol className="list-decimal space-y-2.5 pl-4 text-[12.5px] leading-relaxed text-[#EFE6D5] marker:font-semibold marker:text-[#E6C687]">
               <li>Pilih bingkai, nuansa warna, dan kilau yang Anda suka. Ketuk Mahkota untuk mengenakan mahkota Aesan Gede.</li>
               <li>Ketuk tombol {config.brideNickname.charAt(0)}&amp;{config.groomNickname.charAt(0)} di tengah untuk mengambil foto.</li>
-              <li>Bagikan langsung, atau unduh lalu unggah ke Instagram Story dengan tagar <strong className="break-all text-[#E6C687]">{config.hashtag}</strong>.</li>
+              <li>Ketuk Bagikan ke Instagram Story, pilih Instagram, lalu Story. Sertakan tagar <strong className="break-all text-[#E6C687]">{config.hashtag}</strong>.</li>
             </ol>
             <p className="mt-3 text-[11.5px] leading-relaxed text-[#EFE6D5]/75">Foto diproses di ponsel Anda dan tidak dikirim ke mana pun.</p>
             <button type="button" onClick={() => setGuide(false)} className={`mt-4 w-full rounded-xl py-2.5 text-[12.5px] ${GOLD_BUTTON}`}>
