@@ -108,7 +108,7 @@ export function Closing() {
       </Reveal>
 
       <Reveal index={5 + config.closingFamilies.length}>
-        <p className="t-small mt-16 text-ink2 opacity-60">Dibuat dengan cinta · Undangan Digital</p>
+        <p className="t-small mt-16 text-ink2 opacity-60">Made With Love by Arsyiil</p>
       </Reveal>
     </section>
   );

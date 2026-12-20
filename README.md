@@ -13,10 +13,12 @@ npm run lint
 
 ## Online (GitHub Pages)
 
-Situs: **https://arsyiil.github.io/undangan-digital/** — tautan tamu: `…/undangan-digital/?to=Budi+Santoso`
+Situs: **https://pernikahan-caessa-arsyiil.online/** — tautan tamu: `https://pernikahan-caessa-arsyiil.online/?to=Budi+Santoso`
+
+Domain dibeli di Hostinger dan diarahkan ke GitHub Pages (A `@` → 185.199.108–111.153, CNAME `www` → arsyiil.github.io). Alamatnya diatur di Settings → Pages; `configure-pages` di workflow membacanya otomatis.
 
 Setiap `git push` ke `main` otomatis dibangun & diterbitkan oleh `.github/workflows/deploy.yml`.
-Gambar di `/public` dipanggil lewat `asset("/...")` (`src/lib/asset.ts`) agar alamat /undangan-digital/ ikut terpasang.
+Gambar di `/public` dipanggil lewat `asset("/...")` (`src/lib/asset.ts`) agar awalan alamat (bila situs kembali ke github.io/undangan-digital) ikut terpasang.
 
 ## Nama tamu personal
 
