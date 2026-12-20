@@ -53,8 +53,8 @@ export function CapsuleFrame({ draw = false, mat = false, className = "", childr
               {...LINE}
               initial={{ pathLength: 0 }}
               whileInView={{ pathLength: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1.9, delay: 0.25, ease: [0.4, 0, 0.2, 1] }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 1.1, delay: 0, ease: [0.4, 0, 0.2, 1] }}
             />
           ) : (
             <path key={d} d={d} {...LINE} />

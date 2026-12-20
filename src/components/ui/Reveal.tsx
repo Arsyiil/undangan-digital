@@ -5,12 +5,14 @@ import type { ReactNode } from "react";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-/** Jeda standar kemunculan teks berurutan (140ms agar terasa mengalir tenang). */
-export const STAGGER_STEP = 0.14;
+/** Jeda standar kemunculan teks berurutan. */
+export const STAGGER_STEP = 0.05;
+/** Jeda terlama: isi yang panjang pun tidak membuat tamu menunggu. */
+const MAX_DELAY = 0.25;
 
 /** Menghitung delay stagger berurutan untuk elemen ke-i dengan offset awal opsional. */
 export const staggerDelay = (index: number, baseDelay = 0): number =>
-  Number((baseDelay + index * STAGGER_STEP).toFixed(2));
+  Number(Math.min(baseDelay + index * STAGGER_STEP, MAX_DELAY).toFixed(2));
 
 interface RevealProps {
   children: ReactNode;
@@ -28,7 +30,7 @@ interface RevealProps {
 
 /** Transisi editorial halus (hanya transform & opacity, ramah GPU). */
 export const popTransition = (delay = 0): Transition => ({
-  duration: 0.95,
+  duration: 0.55,
   ease: EASE_OUT,
   delay,
 });
@@ -50,14 +52,14 @@ export function Reveal({
   delay = 0,
   index = 0,
   y = 14,
-  amount = 0.15,
+  amount = 0.05,
   mask = false,
   as = "div",
 }: RevealProps) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
   const lift = Math.max(y, 22);
-  const viewport = { once: true, amount: Math.min(amount, 0.5), margin: "0px 0px -6% 0px" };
+  const viewport = { once: true, amount: Math.min(amount, 0.5), margin: "0px 0px -2% 0px" };
   const transition = popTransition(staggerDelay(index, delay));
 
   if (reduce) {

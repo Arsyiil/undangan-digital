@@ -79,7 +79,7 @@ export function OrnateFrame({
       style={{ aspectRatio: `${f.w} / ${f.h}` }}
       initial={reduce ? false : { opacity: 0, scale: 0.95, y: 12 }}
       animate={on || reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
-      transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Isi lubang: dipotong bentuk lubang (dibalik ganda saat mirror agar foto tetap lurus) */}
       {(photo || video || fill) && (
@@ -104,7 +104,7 @@ export function OrnateFrame({
                 className="absolute inset-0 will-change-transform"
                 initial={reduce ? false : { scale: 1.08 }}
                 animate={on || reduce ? { scale: 1 } : { scale: 1.08 }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: delay + 0.1 }}
+                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay }}
               >
                 {video ? (
                   <video src={video} poster={photo} autoPlay muted loop playsInline className="absolute inset-0 size-full object-cover" />

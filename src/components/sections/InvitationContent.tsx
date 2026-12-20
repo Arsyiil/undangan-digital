@@ -75,23 +75,23 @@ export function InvitationContent() {
         gsap.fromTo(
           el,
           { autoAlpha: 0, y: 24 },
-          { autoAlpha: 1, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 100%", end: "top 86%", scrub: 0.3 } },
+          { autoAlpha: 1, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 100%", end: "top 92%", scrub: true } },
         ),
       );
       // Lewati daftar kosong agar GSAP tidak memperingatkan "target not found"
       if (media.length) gsap.set(media, { autoAlpha: 0, scale: 0.94, y: 16, force3D: true, transformOrigin: "50% 70%" });
 
       if (media.length) ScrollTrigger.batch(media, {
-        start: "top 92%",
+        start: "top 98%",
         once: true,
         onEnter: (batch) =>
           gsap.to(batch, {
             autoAlpha: 1,
             scale: 1,
             y: 0,
-            duration: 1.1,
+            duration: 0.6,
             ease: "power3.out",
-            stagger: 0.18,
+            stagger: 0.08,
             overwrite: true,
           }),
       });
@@ -107,7 +107,7 @@ export function InvitationContent() {
             y: 0,
             scale: 1,
             ease: "none",
-            scrollTrigger: { trigger: el.parentElement ?? el, start: "top 100%", end: "top 55%", scrub: 0.4 },
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top 100%", end: "top 65%", scrub: true },
           },
         );
       });
@@ -125,7 +125,7 @@ export function InvitationContent() {
               trigger: el.parentElement ?? el,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.4,
+              scrub: true,
             },
           },
         );

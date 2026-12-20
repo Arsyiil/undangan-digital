@@ -33,15 +33,15 @@ export function Dresscode() {
           { label: d.femaleLabel, text: d.femaleAttire, Icon: Sparkles },
         ].map(({ label, text, Icon }, idx) => (
           <Reveal key={label} index={idx} y={16} className="card-paper px-5 py-6 text-center max-[374px]:px-2">
-            <Reveal index={0} delay={idx * 0.14} y={10}>
+            <Reveal index={0} delay={idx * 0.06} y={10}>
               <span className="mx-auto grid size-11 place-items-center rounded-full bg-bg2 text-gold">
                 <Icon className="size-5" strokeWidth={1.5} />
               </span>
             </Reveal>
             <h3 className="t-h3 mt-3 text-ink">
-              <Reveal mask index={1} delay={idx * 0.14}>{label}</Reveal>
+              <Reveal mask index={1} delay={idx * 0.06}>{label}</Reveal>
             </h3>
-            <Reveal index={2} delay={idx * 0.14}>
+            <Reveal index={2} delay={idx * 0.06}>
               <p className="t-small mt-2 text-ink2">{text}</p>
             </Reveal>
           </Reveal>
@@ -69,7 +69,7 @@ export function Dresscode() {
             </li>
           ))}
         </ol>
-        <Reveal delay={0.2}>
+        <Reveal delay={0.05}>
           <p className="t-small mt-8 text-center text-ink2 italic">Waktu dapat menyesuaikan kondisi di lokasi acara.</p>
         </Reveal>
       </div>

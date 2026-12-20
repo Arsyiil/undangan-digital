@@ -77,7 +77,7 @@ export function Rsvp() {
               <motion.div
                 initial={{ scale: 1.5, rotate: -24, opacity: 0 }}
                 animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0 }}
                 className="relative mx-auto grid size-16 place-items-center rounded-full border-2 border-gold/80 bg-btn1 text-btn1-ink shadow-[0_8px_22px_-8px_rgba(122,46,46,0.65)] ring-4 ring-gold/15"
               >
                 <span className="absolute inset-1 rounded-full border border-dashed border-gold/55" aria-hidden />

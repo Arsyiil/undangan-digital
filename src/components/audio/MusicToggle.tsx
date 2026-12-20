@@ -13,6 +13,7 @@ export function MusicToggle() {
         <motion.button
           key="music-toggle"
           type="button"
+          data-keep-scroll
           onClick={toggle}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

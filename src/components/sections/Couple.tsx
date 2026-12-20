@@ -38,9 +38,9 @@ function Person({
         className="mt-2 w-[68%] max-w-[16.5rem]"
         dramatic
         turns={5}
-        delay={0.25}
-        duration={3.2}
-        amount={0.45}
+        delay={0}
+        duration={2.2}
+        amount={0.3}
         back={
           <OrnateFrame frame="ovalFloral" bloom={false} mirror={align === "right"} fill="bg-[radial-gradient(ellipse_at_50%_40%,#8a3a36_0%,#5a1d1a_70%)]" className="w-full">
             <div className="flex size-full flex-col items-center justify-center gap-[2cqw]">

@@ -8,11 +8,12 @@ import { useWedding } from "@/context/WeddingContext";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 /** Jeda singkat sebelum isi cover muncul saat halaman ini digulir masuk. */
-const OPEN = 0.2;
+/** Jeda antarelemen dipadatkan: seluruh sampul muncul dalam sekitar satu detik. */
+const PACE = 0.35;
 
 /**
  * Cover undangan Palembang: teks inti (nama mempelai & tanggal) langsung terbaca jelas,
- * sementara ornamen sudut/tepi muncul bertahap (150–300ms stagger, 0.9–1.25s ease-out).
+ * sementara ornamen sudut/tepi muncul bertahap (jeda pendek, ease-out).
  */
 export function Hero() {
   const { config, opened } = useWedding();
@@ -30,7 +31,7 @@ export function Hero() {
       : {
           initial: { opacity: 0, y },
           animate: active ? { opacity: 1, y: 0 } : { opacity: 0, y },
-          transition: { duration: 1.0, ease: EASE, delay: delay + OPEN },
+          transition: { duration: 0.6, ease: EASE, delay: delay * PACE },
         };
 
   return (
@@ -41,7 +42,7 @@ export function Hero() {
       style={{ transformOrigin: "50% 35%" }}
       initial={reduce ? false : { scale: 1.06 }}
       animate={active || reduce ? { scale: 1 } : { scale: 1.06 }}
-      transition={{ duration: 2.6, delay: 0.3, ease: [0.25, 0.1, 0.2, 1] }}
+      transition={{ duration: 1.4, ease: [0.25, 0.1, 0.2, 1] }}
     >
       <motion.p className="t-eyebrow mt-3 text-gold" {...reveal(0.14, -6)}>
         Wedding Invitation
@@ -72,7 +73,7 @@ export function Hero() {
           walk={{ origin: "52% 22%", zoom: 1.2 }}
           eager
           active={active}
-          delay={0.42 + OPEN}
+          delay={0.42 * PACE}
           className="w-full"
         />
       </div>
@@ -106,7 +107,7 @@ export function Hero() {
         className="mt-auto flex flex-col items-center gap-1 pt-9 text-ink2"
         initial={reduce ? false : { opacity: 0 }}
         animate={active || reduce ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ delay: 1.32 + OPEN, duration: 0.9, ease: EASE }}
+        transition={{ delay: 1.32 * PACE, duration: 0.6, ease: EASE }}
         aria-label="Gulir ke bawah"
       >
         <span className="t-eyebrow">Scroll</span>

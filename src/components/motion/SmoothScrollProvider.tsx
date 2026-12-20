@@ -16,7 +16,7 @@ const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 /**
  * Lenis smooth scroll yang disinkronkan dengan gsap.ticker (1 loop animasi tunggal)
- * dengan durasi 1.05s & easing out-expo agar guliran terasa halus namun tetap responsif.
+ * dengan durasi 0.7s & easing out-expo agar guliran terasa halus namun tetap responsif.
  */
 export function SmoothScrollProvider({ children, locked = false }: { children: ReactNode; locked?: boolean }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -24,7 +24,7 @@ export function SmoothScrollProvider({ children, locked = false }: { children: R
   useEffect(() => {
     const lenis = new Lenis({
       smoothWheel: true,
-      duration: 1.05,
+      duration: 0.7,
       easing: easeOutExpo,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,

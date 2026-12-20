@@ -9,7 +9,7 @@ const CALM_EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Ornamen dekoratif (mahkota, untaian bunga, pedimen) dengan fade-in tenang
- * berdurasi 1.05s dan kurva ease-out, lalu goyangan halus 7.2s.
+ * berdurasi 0.6s dan kurva ease-out, lalu goyangan halus 7.2s.
  */
 export function PopOrnament({
   name,
@@ -43,7 +43,7 @@ export function PopOrnament({
   const hidden = pop ? { opacity: 0, scale: 0.55, y: 0 } : { opacity: 0, scale: 0.92, y: from === "above" ? -14 : 14 };
   const enter = pop
     ? { opacity: { duration: 0.6, delay, ease: CALM_EASE }, scale: { type: "spring" as const, stiffness: 170, damping: 13, delay } }
-    : { duration: 1.05, delay, ease: CALM_EASE };
+    : { duration: 0.6, delay, ease: CALM_EASE };
   const load = eager ? ({ loading: "eager" } as const) : {};
 
   return (

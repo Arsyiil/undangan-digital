@@ -44,7 +44,7 @@ export function Verse() {
               className="relative"
               initial={false}
               animate={landed ? "show" : "hide"}
-              variants={{ show: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } }, hide: {} }}
+              variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0 } }, hide: {} }}
             >
               <motion.blockquote variants={POP} className="t-serif-italic text-[17px] leading-[1.5] text-ink">
                 “{config.verseText}”

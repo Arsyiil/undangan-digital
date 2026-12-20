@@ -152,7 +152,7 @@ export function Wishes() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: Math.min(idx % PAGE, 3) * 0.12 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: Math.min(idx % PAGE, 3) * 0.05 }}
               className="card-paper flex gap-3 p-4"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-btn1 font-display text-btn1-ink">

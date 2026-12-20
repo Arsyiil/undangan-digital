@@ -26,9 +26,9 @@ export function FlipReveal({
   back,
   children,
   className = "",
-  delay = 0.6,
-  duration = 1.4,
-  amount = 0.5,
+  delay = 0.15,
+  duration = 0.9,
+  amount = 0.35,
   turns = 1,
   dramatic = false,
 }: {
@@ -90,8 +90,8 @@ export function FlipReveal({
     const ok = () => turned.current;
     void (async () => {
       if (dramatic) {
-        void animate(opacity, 1, { duration: 0.45, ease: "easeOut" });
-        await animate(scale, [startScale, 1.08, 1], { duration: 0.85, times: [0, 0.6, 1], ease: [0.22, 1, 0.36, 1] });
+        void animate(opacity, 1, { duration: 0.3, ease: "easeOut" });
+        await animate(scale, [startScale, 1.08, 1], { duration: 0.5, times: [0, 0.6, 1], ease: [0.22, 1, 0.36, 1] });
         if (!ok()) return;
         // Mengecil sedikit saat berputar kencang, lalu membesar ketika mendarat
         void animate(scale, [1, 0.9, 0.92, 1.07, 1], { delay, duration: duration + 0.5, times: [0, 0.3, 0.7, 0.88, 1], ease: "easeInOut" });

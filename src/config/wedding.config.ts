@@ -189,6 +189,8 @@ export interface WeddingConfig {
   verseSource: string;
   defaultGuestName: string;
   musicUrl: string;
+  /** true = undangan bergulir pelan sendiri setelah dibuka, sampai tamu menyentuh layar. */
+  autoScroll: boolean;
 
   // Kisah cinta
   story: StoryItem[];
@@ -318,6 +320,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingConfig = {
   verseSource: "QS. Ar-Rum : 21",
   defaultGuestName: "Tamu Undangan",
   musicUrl: asset("/audio/look-at-me.mp4"),
+  autoScroll: true,
 
   story: [
     {

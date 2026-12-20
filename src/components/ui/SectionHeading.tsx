@@ -25,7 +25,7 @@ export function SectionHeading({ eyebrow, title, subtitle, dark = false, classNa
       {/* Pemisah: bunga tanjung & sulur Lakuer emas di antara dua garis tipis */}
       <div className="mt-3 flex items-center gap-3" aria-hidden>
         <span className="hairline w-10" />
-        <Ornament name="lakuerDivider" className="w-32" origin="50% 50%" sway={0.6} duration={7.2} delay={0.18} sizes="140px" />
+        <Ornament name="lakuerDivider" className="w-32" origin="50% 50%" sway={0.6} duration={7.2} delay={0.05} sizes="140px" />
         <span className="hairline w-10" />
       </div>
       {subtitle && (

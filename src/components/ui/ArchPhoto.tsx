@@ -32,7 +32,7 @@ export function ArchPhoto({ photo, alt, video, className = "", eager = false }: 
           initial={reduce ? false : { scale: 1.04 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <Image src={photo} alt={alt} fill sizes="320px" className="object-cover" {...load} />
         </motion.div>
